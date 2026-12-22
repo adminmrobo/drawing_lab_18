@@ -1,0 +1,33 @@
+# 구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 제1회 연구소 격투 대회
+
+연구소 식구들의 격투 대회를 따라가며 살아 있는 포즈의 원리 열한 가지를 배우는 해설 사이트입니다.
+
+- 사이트: https://adminmrobo.github.io/drawing_lab_18/
+- 글 · 안상선 ((주)M-Robo 대표) · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
+
+| 관 | 부 |
+|---|---|
+| 1관 버티는 몸 | 1 콘트라포스토 · 2 S자 · 3 관절과 근육 |
+| 2관 다가오는 몸 | 4 과장 원근 · 5 실루엣 · 6 무게중심 |
+| 3관 살아 있는 몸 | 7 머리와 옷 · 8 감정 포즈 · 9 액션 |
+| 4관 빛나는 몸 | 10 필살기 · 11 마법 · 12 실패 실험실 |
+| 마지막 장 | 13 실전 연습장(포즈 교정소 · 실루엣 대기실 · 필살기 문장 공방 · 진단 데스크) |
+
+## 다시 만들기
+```
+python3 build/make_requests.py   # 그림 요청 docs/gpt_jobs/jobs.jsonl
+python3 build/build.py           # 페이지 + assets/panels.js
+python3 build/check_numbers.py   # 숫자 검산
+python3 build/make_og.py         # 공유 미리보기
+python3 -m http.server 8765 &    # 아래 두 점검에 필요
+python3 build/check_pages.py     # 390·1280px 넘침, 오류
+python3 build/check_missions.py  # 연습장 미션 판정
+```
+- 본문: `build/content_a.py`(1~4부) · `content_b.py`(5~8부) · `content_c.py`(9~12부)
+- 격투 인형 엔진: `build/js_fig.js`, 실험: `js_panels1.js`·`js_panels2.js`, 연습장: `js_practice.js`
+- 그림을 받으면 `assets/img/{키}.webp`로 넣고, 실제 결과를 `build/img_notes.py`에 적습니다.
+
+## 출처
+2017년 일본 일러스트 작법서 Part 2 포즈(p.119~170)의 원리를 참고했습니다(제목·저자 확인 중). 그림·문장·도식은 옮기지 않았고 저장소에도 넣지 않았습니다. 무게중심 계산은 Winter(2009)의 몸 부위별 무게 비율을 씁니다.
+
+캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.

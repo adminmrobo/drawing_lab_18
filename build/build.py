@@ -1,0 +1,378 @@
+# -*- coding: utf-8 -*-
+"""구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 페이지 빌드.
+python3 build/build.py 로 index.html, 01~12 페이지, practice/index.html 을 다시 만든다.
+그림 파일(assets/img/{키}.webp)이 있으면 넣고, 없으면 '그림 준비 중' 자리만 둔다."""
+import json, os, html, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from make_requests import PARTS, PROMPTS
+from img_notes import ALT, RESULT
+from meta18 import CH, COLOR, ABBR, K as _K, EDGES as KG_EDGES, REFS, FLOW
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VER = "v1.0"
+DATE = "2026-12-23"
+SITE = "https://adminmrobo.github.io/drawing_lab_18/"
+BODY_SITE = "https://adminmrobo.github.io/drawing_lab_14/"
+CLOTH_SITE = "https://adminmrobo.github.io/structure_first_drawing_lab_01/"
+CONTI_SITE = "https://adminmrobo.github.io/drawing_lab_05/"
+FACE_SITE = "https://adminmrobo.github.io/drawing_lab_17/"
+REPO = "https://github.com/adminmrobo/drawing_lab_18"
+AUTHOR_URL = "https://adminmrobo.github.io/who_am_i/who_am_i.html"
+CHARREPO = "https://github.com/adminmrobo/fruitfly-lab-expressions"
+SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
+E = html.escape
+PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
+KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
+FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}부") for P in PARTS] + [("practice/index.html", "13부 실전 연습장")]
+
+def footer(pre=""):
+    links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
+    refs = "".join(f"<tr><td>[{i+1}]</td><td>{E(r['author'])} ({r['year']}). {E(r['title'])}</td><td>{E(r['note'])}</td></tr>" for i, r in enumerate(REFS))
+    return f"""<footer><div class="wrap">
+<h3>출처·참고</h3>
+<div class="tbl"><table><thead><tr><th>#</th><th>자료</th><th>어디에 썼나</th></tr></thead><tbody>{refs}</tbody></table></div>
+<h3>예시값·설명용 숫자</h3>
+<p>기울기 구간(8~22°), 옆구리 길이(30cm), S자 폭의 구간(0.12~0.26), 눈높이 구간, 다리만 드는 각(45°), 주먹 확대 구간(1.8~2.8배), 앞뒤 비율, 빈 곳 50%, 짐까지의 거리(25cm), 역삼각형 채움 식, 감정 점수, 인물 크기 구간, 앞쪽 공간 55%, 효과의 양, 밝기, 평가단 점수는 모두 원리를 보이기 위한 예시값입니다. 무게중심은 몸 부위의 무게 비율(Winter 2009)을 바탕으로 인형의 자세에서 직접 계산합니다. 실제 사람·작품·도구마다 다릅니다.</p>
+<p>등장인물은 모두 성인입니다(하루·시아·모아는 20대, 작화선생은 30대 후반, 박사는 성인 남성). 이 편의 격투는 보호 장갑과 매트를 갖춘 친선 스포츠로, 다치거나 피가 나는 장면은 그리지 않습니다. 실제 무술을 가르치는 글이 아니니 따라 하지 마세요. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
+<p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CHARREPO}">fruitfly-lab-expressions</a>.</p>
+<p>글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p>
+<p>{links}</p>
+</div></footer>
+<script src="{pre}assets/panels.js"></script>
+</body></html>
+"""
+
+def face(k, e="e13", pre="", cls=""):
+    n = CH[k][0]
+    return f'<img src="{pre}assets/chars/{k}_{e}.webp" alt="{E(n)}" width="96" height="96" loading="lazy"{(" class=%s" % cls) if cls else ""}>'
+
+def has_img(key):
+    return os.path.exists(os.path.join(ROOT, "assets", "img", key + ".webp"))
+
+def art(key, alt, ar="16/9", cap=None, pre="", cls=""):
+    if key in ALT:
+        if cap == alt:
+            cap = ALT[key]
+        alt = ALT[key]
+    cap_html = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
+    if has_img(key):
+        return f'<figure class="art {cls}" data-img="{key}"><img src="{pre}assets/img/{key}.webp" alt="{E(alt)}" loading="lazy" decoding="async">{cap_html}</figure>'
+    return (f'<figure class="art {cls}" data-img="{key}"><div class="ph-art" style="--ar:{ar}" role="img" aria-label="{E(alt)}">'
+            f'<b>그림 준비 중 · {key}</b><span>{E(alt)}</span></div>{cap_html}</figure>')
+
+def head(title, desc, og, path, pre=""):
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<meta property="og:type" content="article"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{SITE}assets/og/{og}"><meta property="og:url" content="{SITE}{path}"><meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="안상선"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}assets/lab.css">
+</head>
+<body data-root="{pre}">
+<div id="prog"></div>
+"""
+
+def nav(links, pre=""):
+    a = "".join(f'<a href="{h}">{E(t)}</a>' for h, t in links)
+    return f'<nav class="top"><div class="row"><a class="logo" href="{pre}index.html">구조 먼저 그리기 <i>· 포즈·격투 편</i></a><div class="links">{a}</div></div></nav>\n'
+
+def cover(key, cap, cast, pre=""):
+    if has_img(key):
+        return f'<div class="cover"><div class="frame" data-img="{key}"><img class="art" src="{pre}assets/img/{key}.webp" alt="{E(cap)}" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>\n'
+    # 그림이 오기 전 픽셀 대체 표지: 네모 격자 + 경기장 + 픽셀 캐릭터
+    cells = []
+    for x in range(0, 1600, 40):
+        for y in range(0, 900, 40):
+            if (x // 40 + y // 40) % 2 == 0:
+                cells.append(f'<rect x="{x}" y="{y}" width="40" height="40" fill="#f3f6fa"/>')
+    px = ['<rect x="80" y="600" width="1440" height="220" fill="#cfe0f5"/><rect x="80" y="600" width="1440" height="20" fill="#8fb0dd"/>']
+    for x in range(100, 1500, 80):
+        px.append(f'<rect x="{x}" y="{100 + (x // 80 % 2) * 20}" width="60" height="50" fill="{["#f4a9c4", "#dcd0f5", "#e6c9a0", "#a8d8c9"][x // 80 % 4]}"/>')
+    imgs = "".join(face(k, e, pre) for k, e in cast)
+    return f"""<div class="cover"><div class="frame" data-img="{key}"><svg class="grid" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" shape-rendering="crispEdges">{''.join(cells)}{''.join(px)}</svg>
+<span class="cap">{E(cap)}</span><span class="badge">표지 그림 준비 중 · {key}</span><div class="cast" style="image-rendering:pixelated">{imgs}</div></div></div>
+"""
+
+def three(a, b, c, abbr):
+    dl = "".join(f"<dt>{E(x)}</dt><dd>{E(y)}</dd>" for x, y in abbr)
+    return f"""<div class="three"><h2>처음 오신 분께 — 세 줄 요약</h2><ul>
+<li><b>무엇을</b>: {E(a)}</li><li><b>왜 알아야 하나</b>: {E(b)}</li><li><b>어디에 쓰나</b>: {E(c)}</li></ul>
+<p>그림 실력·코드·수식을 몰라도 됩니다. 실험을 눌러 보며 따라오세요.</p>
+<details class="abbr"><summary>낱말·약어 풀이 (펼치기)</summary><dl>{dl}</dl></details></div>\n"""
+
+def talk(lines, pre=""):
+    out = []
+    for k, e, t in lines:
+        side = " r" if k in ("moa", "sia", "haru", "teacher") else ""
+        out.append(f'<div class="line{side}">{face(k, e, pre)}<div class="bub"><b style="color:var(--c-{COLOR[k]})">{E(CH[k][0])}</b>{E(t)}</div></div>')
+    return '<div class="talk">' + "".join(out) + "</div>"
+
+def quiz(q, opts, ans, ok, no):
+    b = "".join(f'<button type="button">{E(o)}</button>' for o in opts)
+    return f'<div class="quiz" data-ans="{ans}"><div class="qq">확인 퀴즈 — {E(q)}</div><div class="opts">{b}</div><div class="fb" aria-live="polite"></div><span class="qok" hidden>{E(ok)}</span><span class="qno" hidden>{E(no)}</span></div>'
+
+def panel(no, i, p):
+    dp = f'data-panel="gen" data-spec="{E(json.dumps(p["spec"], ensure_ascii=False))}"' if p.get("spec") else f'data-panel="{p["key"]}"'
+    return (f'<div class="panel"><div class="ph"><b>실험 {no}-{i}</b><small>{E(p["note"])}</small></div>'
+            f'<div id="pp-{p["key"]}" {dp}></div><div class="ctrl">{p["ctrl"]}</div><div class="readout" aria-live="polite"></div></div>')
+
+def mathbox(m):
+    tries = "".join(f"<div>{E(t)}</div>" for t in m["tries"])
+    pcs = "".join(f"<tr><td class='m'>{E(a)}</td><td>{E(b)}</td></tr>" for a, b in m["pieces"])
+    return f"""<div class="box mathbox"><h4>수식이 어려운 조수가 대신 묻습니다</h4>
+<div class="q">{face('haru','e04')}<div><b>조수</b> {E(m['ask'])}</div></div>
+<div class="easy"><b>말로 하면</b> — {E(m['words'])}</div>
+<div class="try"><b>숫자로 한 번 해 보기</b>{tries}</div>
+<p><b>학교 수학으로 보면</b> — {E(m['school'])}</p>
+<div class="fx">{E(m['formula'])}</div>
+<table><thead><tr><th>식 조각</th><th>뜻</th></tr></thead><tbody>{pcs}</tbody></table>
+<div class="q">{face('haru','e16')}<div><b>조수</b> {E(m['comment'])}</div></div></div>"""
+
+def step(P, i, s):
+    no = P["no"]
+    labels = ["무엇이 문제인가", "그냥 하면 막히는 곳", "이렇게 푼다"]
+    why = "".join(f"<li><b>{labels[k]}</b> — {E(x)}</li>" for k, x in enumerate(s["why"]))
+    whybox = f'<div class="box why"><h4>왜 이렇게 하나</h4><ol>{why}</ol><div class="easy"><b>쉽게 말하면</b> — {E(s["easy"])}</div></div>'
+    calm = talk([("doctor", "e08", "여기서 한 번 멈춰도 괜찮아요. 식이 낯설면 건너뛰고 아래 실험부터 눌러 보세요. 숫자는 실험이 대신 계산해 줍니다.")])
+    duo = f'<div class="duo">{whybox}{mathbox(s["math"])}</div>{calm}' if s.get("math") else f'<div style="margin:16px 0">{whybox}</div>'
+    solve = "".join(f"<p>{E(x)}</p>" for x in s["solve"])
+    img = art(s["img"][0], s["img"][1], s["img"][2], s["img"][1], cls="tall" if s["img"][2] == "2/3" else "") if s.get("img") else ""
+    q = s["quiz"]
+    return f"""<section class="room" id="{s['id']}"><div class="wrap">
+<div class="roomno">{no}부 · {i}단계</div>
+<h2>{E(s['title'])}</h2><p class="muted">{E(s['sub'])}</p>
+<div class="tags"><span class="tag how">{E(s['how'])}</span><span class="tag day">{E(s['day'])}</span></div>
+{duo}
+<div class="pair"><div class="box"><h4>일상으로 치면</h4><p>{E(s['daily'])}</p></div><div class="box ml"><h4>그림·애니메이션 현장에서는</h4><p>{E(s['field'])}</p></div></div>
+{talk(s['talk'])}
+{panel(no, i, s['panel'])}
+<div class="solve"><h4>풀이</h4>{solve}</div>
+{img}
+<div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(s['ai'][0])}</p><details class="code"><summary>답 보기</summary><p>{E(s['ai'][1])}</p></details></div>
+<div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>
+{quiz(q[0], q[1], q[2], q[3], q[4])}
+</div></section>
+"""
+
+def judge(J, no=0, match=None):
+    rows = ""
+    for idx, item in enumerate(J["items"]):
+        a, b = J["a"][1][idx], J["b"][1][idx]
+        rows += f'<span>{E(item)}</span><span class="bar" title="{J["a"][0]} {a}"><i style="width:{a*10:.0f}%"></i></span><span class="bar" title="{J["b"][0]} {b}"><i style="width:{b*10:.0f}%;background:var(--teal)"></i></span>'
+    sa, sb = sum(J["a"][1]), sum(J["b"][1])
+    tbl = "".join(f"<tr><td>{E(it)}</td><td>{J['a'][1][k]}</td><td>{J['b'][1][k]}</td></tr>" for k, it in enumerate(J["items"]))
+    pic = art(f"match_{no:02d}", match[0], "16/9", match[0]) if match else ""
+    return f"""<section class="room" id="judge"><div class="wrap"><div class="roomno">{"오늘의 대련" if match else "평가단 채점"}</div><h2>{E(J['title'])}</h2>
+{talk(J['setup'])}{pic}
+<div class="judge"><h4>평가단 X1·X2·X3 채점</h4>
+<div class="score"><span></span><b>{E(J['a'][0])}</b><b>{E(J['b'][0])}</b>{rows}</div>
+<div class="tbl" style="margin-top:10px"><table><thead><tr><th>항목</th><th>{E(J['a'][0])}</th><th>{E(J['b'][0])}</th></tr></thead><tbody>{tbl}<tr><th>합계</th><th>{sa}</th><th>{sb}</th></tr></tbody></table></div>
+{talk(J['comments'])}</div>
+{talk(J['result'])}
+<p class="hint">점수는 이야기 속 예시입니다. 실제 그림을 평가한 값이 아닙니다.</p>
+</div></section>
+"""
+
+def summary(P):
+    rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["summary"])
+    return f"""<section id="sum"><div class="wrap"><h2>{P['no']}부 정리</h2>
+<div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
+"""
+
+def outro(P):
+    return f"""<section id="outro"><div class="wrap"><h2>다음으로</h2>{talk(P['outro'])}
+<div class="next"><a href="{P['prev'][0]}">{E(P['prev'][1])}</a><a href="{P['next'][0]}">{E(P['next'][1])}</a></div></div></section>
+"""
+
+def failcard(f):
+    note = f'<p class="hint">{E(f["note"])}</p>' if f.get("note") else ""
+    fixed = f'<div class="pair" style="margin-top:10px"><div>{art(f["key"], f["alt"], f["ar"], "실패 그림")}</div><div>{art(f["fix_key"], f["fix_alt"], f["ar"], "고친 그림 — 고치는 조각을 넣어 다시 만든 결과")}</div></div>'
+    return f"""<div class="failcard" id="{f['key'].split('_')[0]}"><h3>{E(f['title'])}</h3>
+<p><span class="chip">요청</span>{E(f['asked'])}</p>
+{fixed}
+<p><span class="chip">증상</span>{E(f['symptom'])}</p>
+{quiz(f['q'], f['opts'], f['ans'], f['ok'], f['no'])}
+<p><span class="chip">연결된 원리</span><a href="{f['link'][0]}">{E(f['link'][1])}</a></p>
+<div class="promptbox"><b>고치는 프롬프트 조각</b><pre>{E(f['fix'])}</pre><button type="button" class="btn copy">복사하기</button></div>{note}</div>"""
+
+# ---------------- 지식 색인
+def kg_block(page, pages):
+    nodes = [dict(id="lab:" + i, type=t, label=dict(ko=ko, en=en), page=p, anchor=a, definition=dict(ko=d), source="lab:work/structure_first_drawing_18")
+             for i, t, ko, en, p, a, d in KG if p in pages]
+    ids = {n["id"] for n in nodes}
+    edges = [dict(s="lab:" + s, p=p, o="lab:" + o) for s, p, o in KG_EDGES if "lab:" + s in ids and "lab:" + o in ids]
+    raw = dict(version="1.3", page=page, series=SERIES, nodes=nodes, edges=edges)
+    ld = {"@context": {"@vocab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/"},
+          "@graph": [{"@id": "urn:" + n["id"], "@type": n["type"], "skos:prefLabel": [{"@value": n["label"]["ko"], "@language": "ko"}, {"@value": n["label"]["en"], "@language": "en"}],
+                      "skos:definition": n["definition"]["ko"], "schema:url": SITE + n["page"] + n["anchor"]} for n in nodes]}
+    meta = dict(title=page, series=SERIES, creator=[dict(name="안상선", role="author", affiliation="(주)M-Robo")], date=DATE, version=VER, license="캐릭터·그림 무단 사용 금지")
+    J = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
+    return f"""<section id="kg"><div class="wrap"><h2>지식 색인 — 이 페이지의 낱말 찾기</h2>
+<p class="muted">이 페이지에 나온 개념·방법·비유·쓰임을 모았습니다. 검색하고, "설명 보러 가기"로 본문에 돌아갑니다.</p><div id="kg-mount"></div></div></section>
+<section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미 내려받기</h2>
+<p class="muted">지식 색인을 출처와 함께 파일로 내려받습니다. 서지 관리는 BibTeX·RIS, 온톨로지 편집은 Turtle, 그래프 도구는 CSV, 여러 페이지 합치기는 kg.json입니다.</p><div id="export-mount"></div></div></section>
+<script type="application/json" id="kg-raw">{J(raw)}</script>
+<script type="application/ld+json" id="kg-ld">{J(ld)}</script>
+<script type="application/json" id="refs-csl">{J(REFS)}</script>
+<script type="application/json" id="page-meta">{J(meta)}</script>
+"""
+
+REFS_DL = ["haru_anime_base.png", "sia_anime_base.png", "moa_anime_base.png", "teacher_sheet.png", "doctor_full.png", "fruitfly_sprites_6.png", "jupanbot_ref_genspark_v0.png", "pixel_style_ref_prev_cover.png"]
+KNAME = {"haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생", "doctor": "박사"}
+def resbox(t):
+    return f'<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">{E(t)}</p>' if t else ""
+def make_section(P):
+    ts = [s for s in P["steps"] if s["B"]]
+    if not ts:
+        return ""
+    refs = " · ".join(f'<a href="assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in REFS_DL)
+    out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}부 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
+<div class="box"><p>이 부에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
+<ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
+<p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>"""
+    for i, s in enumerate(ts, 1):
+        bt, balt, ben, chk = s["B"]; A = PROMPTS[s["key"]]; ar = A["ar"]; bk = s["key"] + "_b"
+        att = " · ".join(KNAME[w] + " 기준 그림" for w in s["A"][1] if w in KNAME)
+        ck = "".join(f"<li>{E(c)}</li>" for c in chk)
+        out += f"""<div class="failcard" id="make{i}"><h3>실습 {i} · {E(s['title'])}</h3><p>연결된 원리: <a href="#{s['id']}">{s['id'][1:]}단계로 가기</a></p>
+<div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: {E(att)}</p><pre>{E(A['prompt'])}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(s['key'], A['alt'], ar, "A 결과")}</div></div>
+<div class="pair"><div class="promptbox"><b>{E(bt)}</b><p class="hint">첨부: A 결과 그림 + {E(att)}</p><pre>{E("Same image as the attached first picture. Change only: " + ben + ". Keep the same character, outfit and framing.")}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(bk, balt, ar, "B 결과")}</div></div>
+<h4>결과에서 확인할 것</h4><ol>{ck}</ol>{resbox(RESULT.get(s['key']) or "실제 결과: 아직 그림을 받지 않았습니다. A와 B가 들어오면 무엇이 달라졌는지, 또는 달라지지 않았는지 그대로 적습니다.")}</div>"""
+    return out + "</div></section>"
+
+R6 = lambda name, lab, mn, mx, st, v: f'<label>{lab} <input type="range" name="{name}" min="{mn}" max="{mx}" step="{st}" value="{v}"></label>'
+def flow_strip(cur=None, pre=""):
+    files = {P["no"]: P["file"] for P in PARTS}
+    files[13] = "practice/index.html"
+    cells = []
+    for n, t, _, _ in FLOW:
+        mark = ' style="border-color:var(--orange);background:var(--orange-soft)"' if n == cur else ""
+        cells.append(f'<a href="{pre}{files[n]}"{mark}><b>{n}부</b>{E(t)}</a>')
+    return '<div class="flowgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px">' + "".join(cells) + "</div>"
+
+
+def build_part(P):
+    t = f"{SERIES} {P['no']}부 — {P['title']}"
+    s = head(t, P["desc"], P["og"], P["file"])
+    navl = [(f"#{x['id']}", f"{k+1}단계") for k, x in enumerate(P["steps"])]
+    if P.get("fails"): navl += [("#fails", "실패 8종")]
+    if any(x["B"] for x in P["steps"]): navl += [("#make", "직접 만들기")]
+    navl += [("#judge", "대련" if P["match"] else "평가"), ("#sum", "정리"), (P["next"][0], "다음 →")]
+    s += nav(navl)
+    s += cover(P["cover_key"], P["cover_cap"], P["cover_cast"])
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">{E(P['kicker'])}</span><h1>{E(P['title'])}</h1><p class="lead">{E(P['lead'])}</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section><div class="wrap">{three(*P['three'], ABBR)}</div></section>
+<section><div class="wrap"><h2>오늘의 과제</h2>{talk(P['intro'])}{flow_strip(P['no'])}</div></section>
+"""
+    for k, st in enumerate(P["steps"]):
+        s += step(P, k + 1, st)
+    if P.get("fails"):
+        s += f'<section class="room" id="fails"><div class="wrap"><div class="roomno">{P["no"]}부 · 실패 카드</div><h2>포즈 실패 8종 진단</h2><p class="muted">요청한 포즈와 실패한 그림을 나란히 보고, 처음 걸리는 점검 줄을 고른 뒤 연결된 원리와 고치는 문장 조각을 확인합니다. 오른쪽은 고치는 조각을 넣어 다시 만든 그림입니다.</p>'
+        s += "".join(failcard(f) for f in P["fails"])
+        d = P["drift"]
+        s += f'<div class="failcard" id="drift"><h3>{E(d["title"])}</h3>' + "".join(f"<p>{E(x)}</p>" for x in d["body"]) + '<p><span class="chip">연결된 원리</span><a href="11_magic.html#s1">11부 1단계 유형</a></p></div></div></section>'
+    s += make_section(P)
+    s += judge(P["judge"], P["no"], P["match"]) + summary(P) + outro(P)
+    s += kg_block(P["file"].replace(".html", ""), [P["file"]])
+    s += footer()
+    open(os.path.join(ROOT, P["file"]), "w").write(s)
+
+
+for _i, _P in enumerate(PARTS):
+    _P["prev"] = ("index.html", "← 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}부 {PARTS[_i - 1]['short']}")
+    _P["next"] = ("practice/index.html", "13부 실전 연습장 →") if _i == len(PARTS) - 1 else (PARTS[_i + 1]["file"], f"{PARTS[_i + 1]['no']}부 {PARTS[_i + 1]['short']} →")
+
+BRACKET = [("개막전", "하루 27 : 10 주판봇", "하루 4강", 1), ("1회전 1경기", "시아 26 : 23 모아", "시아 4강", 2), ("1회전 2경기", "작화선생 27 : 24 박사", "작화선생 4강", 3), ("패자부활전", "모아 27 : 23 박사", "모아 4강", 4), ("그림자 대결(번외)", "작화선생 28 : 25 하루", "기록만", 5), ("준결승 1경기", "하루 28 : 27 작화선생", "하루 결승", 6), ("준결승 2경기", "시아 28 : 26 모아", "시아 결승", 7), ("3·4위전", "모아 28 : 27 작화선생", "모아 3위", 8), ("결승 1라운드", "하루 25 : 26 시아", "시아 1점 앞섬", 9), ("결승 2라운드", "하루 28 : 26 시아", "합계 53 : 52, 하루 우승", 10), ("축하 무대", "시아·모아 28 : 28 작화선생·박사", "무승부", 11)]
+def build_index():
+    t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
+    d = "연구소 식구들의 격투 대회를 따라가며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
+    s = head(t, d, "og_index.jpg", "index.html")
+    s += nav([("#parts", "편 목록"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e09"), ("jupanbot", "e16")])
+    cards = ""
+    for P in PARTS:
+        k, e = P["cover_cast"][0]
+        cards += f'<a class="card" href="{P["file"]}">{face(k, e)}<span class="n">{E(P["kicker"])}</span><h3>{E(P["short"])}</h3><p>{E(P["desc"])}</p></a>'
+    cards += f'<a class="card" href="practice/index.html">{face("jupanbot", "e15")}<span class="n">13부 · 마지막 장</span><h3>실전 연습장</h3><p>포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크를 직접 운영합니다.</p></a>'
+    br = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td><a href="{PG[n]}#judge">{n}부</a></td></tr>' for a, b, c, n in BRACKET)
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 특별편 · 그리기와 렌더링 · 열여덟 번째 편</span>
+<h1>구조 먼저 그리기 연구실 18<br>포즈·격투 편 — 제1회 연구소 격투 대회</h1>
+<p class="lead">하루, 시아, 모아, 작화선생, 박사가 매트 위에 섭니다. 심판은 초파리, 중계는 주판봇. 규칙은 하나, <b>다치게 하지 않고 포즈로 겨룬다</b>. 버티는 자세에서 시작해 주먹이 화면 밖으로 튀어나오고, 머리카락이 날리고, 마지막에는 필살기와 마법까지. 경기마다 포즈의 원리를 하나씩 배웁니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 격투 대회를 따라가며 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
+<p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
+<section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
+<section id="bracket"><div class="wrap"><h2>대진표와 결과</h2>
+<details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
+<p class="hint">평가단 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p></div></section>
+<section id="map"><div class="wrap"><h2>전체 흐름 — 1부부터 13부까지 이어지는 순서</h2>{flow_strip()}
+<div class="tbl" style="margin-top:16px"><table><thead><tr><th>부</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{''.join(f"<tr><td>{n}</td><td>{E(t_)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t_, a, b in FLOW)}</tbody></table></div></div></section>
+<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div></div></section>
+<section id="source"><div class="wrap"><h2>원리와 출처</h2>
+<p>포즈의 열한 가지 주제와 근육 부록은 2017년에 나온 일본 일러스트 작법서의 Part 2(p.119~170)를 참고했습니다. 책의 제목과 저자는 확인하는 대로 채웁니다. 원리만 가져왔고, 그림·문장·도식은 옮기지 않았습니다. 이야기와 실험, 예시 숫자, 그림 요청문은 연구실 식구로 새로 만들었습니다. 책에서 무기로 설명한 장면은 주먹과 소품으로, 맨몸이나 수영복 예시는 대회 의상으로 바꿨습니다.</p>
+<p>책과 다르게 적은 곳도 있습니다. 책은 몸에서 머리가 가장 무겁다고 설명하지만, 이 페이지에서는 몸통이 절반쯤이고 머리는 8% 안팎이라는 생체역학 자료(Winter 2009)를 따랐습니다. 무게중심 실험도 이 비율로 계산합니다.</p>
+<p>실험 인형은 페이지 안에서 직접 계산해 그립니다. 그림이 들어오기 전에는 '그림 준비 중' 자리로 두며, 실험과 글은 그림 없이도 모두 동작합니다.</p></div></section>
+"""
+    s += kg_block("index", list(PG.values())) + footer()
+    open(os.path.join(ROOT, "index.html"), "w").write(s)
+
+def build_practice():
+    pre = "../"
+    t = f"{SERIES} 13부 — 실전 연습장"
+    d = "포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12부를 함께 연습합니다."
+    s = head(t, d, "og_13.jpg", "practice/index.html", pre)
+    s += nav([("#fix", "포즈 교정소"), ("#guess", "실루엣 대기실"), ("#workshop", "문장 공방"), ("#desk", "진단 데스크"), ("#wrap", "마무리")], pre)
+    s += cover("cover_13", PROMPTS["cover_13"]["alt"], [("haru", "e15"), ("jupanbot", "e16"), ("teacher", "e15"), ("fruitfly", "e09")], pre)
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">13부 · 마지막 장</span><h1>실전 연습장</h1>
+<p class="lead">대회 다음 날, 체육관이 연습장으로 바뀌었습니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section id="practice"><div class="wrap">
+<div class="tabs"><button type="button" data-t="fix">포즈 교정소</button><button type="button" data-t="guess">실루엣 대기실</button><button type="button" data-t="workshop">필살기 문장 공방</button><button type="button" data-t="desk">진단 데스크</button></div>
+"""
+    def sc(id_, title, situ, env, me, missions, back, extra=""):
+        ms = "".join(f"<li>{E(m)}</li>" for m in missions); bk = " · ".join(f'<a href="{pre}{h}">{E(x)}</a>' for h, x in back)
+        return f"""<div class="scene" id="{id_}"><h2>{E(title)}</h2><div class="box"><b>상황</b> — {E(situ)}</div>
+<div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env">{env}</div><div class="ctrl ctl-me">{me}</div>
+<div class="board" aria-live="polite"></div><div class="pair"><div class="g1">{extra}</div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions">{ms}</ol></div>
+<p class="muted">배운 곳 다시 보기: {bk}</p></div>
+"""
+    s += sc("fix", "포즈 교정소 — 차렷 자세를 살려 내기", "주판봇이 하루를 그린 그림을 들고 왔습니다. 모두 차렷 자세입니다. 주문에 맞게 두 선, 몸의 기울기, 다리, 머리카락을 고쳐 주세요.",
+            '<label>주문 <select name="target"><option value="guard">겨눔 — 단단히 버티기</option><option value="dash">돌진 — 왼쪽으로 달려들기</option><option value="quiet">고요 — 조용한 필살기 직전</option></select></label>',
+            R6("hp", "골반선(°)", -16, 16, 1, 0) + R6("sh", "어깨선(°)", -16, 16, 1, 0) + R6("lean", "몸의 기울기(− 왼쪽, °)", -36, 36, 2, 0) + R6("w", "다리 벌림(°)", 2, 36, 1, 3) + R6("hf", "머리카락(− 왼쪽 / + 오른쪽, °)", -80, 80, 5, 0) + '<label><input type="checkbox" name="kick"> 뒷발을 접어 다음 걸음 준비</label>',
+            ["겨눔 주문 완성", "돌진 주문 완성", "고요 주문 완성"], [("01_contrapposto.html#s1", "1부 두 선"), ("06_balance.html#s1", "6부 중심선"), ("06_balance.html#s3", "6부 다음 발"), ("07_hair_cloth.html#s1", "7부 반대쪽")])
+    s += sc("guess", "실루엣 대기실 — 막 뒤의 포즈 맞히기", "막 뒤에서 선수들이 몸을 풉니다. 검은 모양만 보고 어떤 동작인지 고르면 막이 걷힙니다.", '<span class="hint">포즈는 여덟 가지 가운데 무작위로 나옵니다.</span>', '<div class="gopts" style="width:100%"></div>',
+            ["3개 연속 맞히기", "포즈 여섯 가지 이상 맞히기", "틀리지 않고 5개 맞히기"], [("05_silhouette.html#s1", "5부 빈 곳"), ("05_silhouette.html#s2", "5부 도형"), ("09_action.html#s1", "9부 순간")])
+    s += sc("workshop", "필살기 문장 공방 — 일곱 조각으로 주문 쓰기", "하루의 필살기를 그림 도구에 주문합니다. 시끄러운 필살기와 조용한 필살기, 두 가지 주문서를 완성하세요.", '<label>주문 <select name="goal"><option value="loud">시끄러운 필살기 — 날아오는 주먹</option><option value="quiet">조용한 필살기 — 끝난 뒤의 고요</option></select></label>', '<div class="ow" style="width:100%"></div>',
+            ["시끄러운 필살기 문장을 어긋난 곳 없이 완성", "조용한 필살기 문장을 어긋난 곳 없이 완성", "두 주문서를 모두 완성"], [("04_overpers.html#s1", "4부 원근"), ("10_special.html#s1", "10부 세 순간"), ("10_special.html#s2", "10부 효과선"), ("10_special.html#s3", "10부 고요함")],
+            '<div class="promptbox"><b>조립된 필살기 문장</b><pre aria-live="polite"></pre><button type="button" class="btn copy">복사하기</button></div>')
+    s += sc("desk", "진단 데스크 — 처음 틀린 곳 맞히기", "증상이 적힌 쪽지가 하나씩 들어옵니다. 다섯 줄 점검표를 떠올리며 원인을 고르세요.", '<span class="hint">증상은 무작위로 들어옵니다.</span>', '<div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div>',
+            ["3개 연속 정답", "8종 원인을 모두 한 번 이상 맞히기", "틀리지 않고 5개 맞히기"], [("12_failure_lab.html#s1", "12부 진단 순서"), ("12_failure_lab.html#fails", "12부 실패 8종")])
+    s += f"""</div></section>
+<section id="wrap"><div class="wrap"><h2>마무리 — 내 캐릭터의 첫 경기</h2>
+<div class="box"><p>네 작업대가 묻는 것은 같습니다. <b>이 사람은 지금 무엇을 하고 있고, 다음 순간에는 어떻게 될까?</b> 그 답이 그림에서 읽히면 좋은 포즈입니다.</p>
+<p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12부의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
+<p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 실제 무술 동작을 가르치는 것이 아니니 따라 하지 마세요.</p></div>
+<div class="next"><a href="{pre}12_failure_lab.html">← 12부 실패 실험실</a><a href="{pre}index.html">목차로 →</a></div></div></section>
+"""
+    s += kg_block("practice_index", ["practice/index.html"]) + footer(pre)
+    open(os.path.join(ROOT, "practice", "index.html"), "w").write(s)
+
+if __name__ == "__main__":
+    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_tail.js"]
+    os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
+    open(os.path.join(ROOT, "assets", "panels.js"), "w").write("\n".join(open(os.path.join(ROOT, "build", f)).read() for f in JS))
+    build_index()
+    for P in PARTS:
+        build_part(P)
+    build_practice()
+    man = {k: dict(page=v["page"], part=v["part"], alt=ALT.get(k, v["alt"]), ready=has_img(k)) for k, v in PROMPTS.items() if not k.startswith("ref_")}
+    json.dump(dict(series=SERIES, date=DATE, version=VER, images=man), open(os.path.join(ROOT, "cover_manifest.json"), "w"), ensure_ascii=False, indent=1)
+    print("built", len(PARTS) + 2, "pages")
