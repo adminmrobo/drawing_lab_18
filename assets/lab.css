@@ -276,3 +276,8 @@ nav.top .i18n-pick select{max-width:34vw}
 .boss .mon.hit{animation:bhit .4s}
 @keyframes bhit{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media (prefers-reduced-motion:reduce){.boss .mon.hit{animation:none}.boss .hpv i{transition:none}}
+/* 받은 표지는 원래 비율 그대로 */
+.cover .frame:has(img.art){aspect-ratio:auto}
+.cover .frame img.art{position:static;height:auto;display:block}
+.boss .mon img{width:148px;height:148px}
+.cards .art{margin:0}

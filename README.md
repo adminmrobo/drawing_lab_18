@@ -35,7 +35,7 @@ python3 build/check_boss.py      # 몬스터 전투 판정
 ```
 - 본문: `build/content_a.py`(1~4부) · `content_b.py`(5~8부) · `content_c.py`(9~12부)
 - 격투 인형 엔진: `build/js_fig.js`, 실험: `js_panels1.js`·`js_panels2.js`, 연습장: `js_practice.js`
-- 그림을 받으면 `assets/img/{키}.webp`로 넣고, 실제 결과를 `build/img_notes.py`에 적습니다.
+- 그림 108장은 GPT로 만들었습니다(2026-12-23). `assets/img/{키}.webp`에 있고, 실제 결과는 `build/img_notes.py`에 적었습니다.
 
 ## 출처
 2017년 일본 일러스트 작법서 Part 2 포즈(p.119~170)의 원리를 참고했습니다(제목·저자 확인 중). 그림·문장·도식은 옮기지 않았고 저장소에도 넣지 않았습니다. 무게중심 계산은 Winter(2009)의 몸 부위별 무게 비율을 씁니다.

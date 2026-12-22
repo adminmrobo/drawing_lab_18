@@ -7,601 +7,601 @@
    "page": "index.html",
    "part": "목차 표지",
    "alt": "네 개의 문과 몬스터 · 하루·시아·모아·작화선생·박사와 맞은편의 몬스터 주판봇·초파리",
-   "ready": false
+   "ready": true
   },
   "cover_01": {
    "page": "01_contrapposto.html",
    "part": "1부 표지",
    "alt": "격투장의 첫 문 · 겨눔 자세의 하루와 굳어 버린 모아, 문 뒤에서 엿보는 몬스터 주판봇",
-   "ready": false
+   "ready": true
   },
   "b1_1": {
    "page": "01_contrapposto.html",
    "part": "1부 1단계",
    "alt": "하루 — 왼발에 무게를 싣고 골반과 어깨가 반대로 기운 겨눔 자세 전신",
-   "ready": false
+   "ready": true
   },
   "b1_1_b": {
    "page": "01_contrapposto.html",
    "part": "1부 1단계 비교 B",
    "alt": "하루 — 어깨와 골반이 모두 수평인 뻣뻣한 겨눔 자세",
-   "ready": false
+   "ready": true
   },
   "b1_2": {
    "page": "01_contrapposto.html",
    "part": "1부 2단계",
-   "alt": "하루 — 한쪽 옆구리는 접혀 주름이 모이고 다른 쪽은 팽팽한 상반신",
-   "ready": false
+   "alt": "하루 — 왼쪽에서 날아온 주먹을 피하며 몸을 옆으로 눕힌 상반신. 오른쪽 허리에 주름이 모이고 왼쪽 옆구리는 길게 펴졌다",
+   "ready": true
   },
   "b1_3": {
    "page": "01_contrapposto.html",
    "part": "1부 3단계",
-   "alt": "하루 — 두 팔을 뻗으며 뛰어올라 어깨선과 골반선이 반대로 기운 전신",
-   "ready": false
+   "alt": "하루 — 한 팔을 치켜들고 뛰어오른 전신. 몸이 비스듬히 누워 어깨선과 골반선이 함께 살아 있다",
+   "ready": true
   },
   "b1_3_b": {
    "page": "01_contrapposto.html",
    "part": "1부 3단계 비교 B",
    "alt": "하루 — 어깨선과 골반선이 나란한 채 뛰어오른 전신",
-   "ready": false
+   "ready": true
   },
   "match_01": {
    "page": "01_contrapposto.html",
    "part": "1부 오늘의 대련",
    "alt": "개막 대련 — 비스듬히 선 하루가 굳은 모아의 곧은 주먹을 옆으로 피하는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_02": {
    "page": "02_s_curve.html",
    "part": "2부 표지",
    "alt": "1회전 · 물 흐르듯 몸을 휘어 피하는 시아와 주먹을 내지르는 모아",
-   "ready": false
+   "ready": true
   },
   "b2_1": {
    "page": "02_s_curve.html",
    "part": "2부 1단계",
    "alt": "시아 — 머리에서 발끝까지 큰 S자로 휘어 주먹을 피하는 전신",
-   "ready": false
+   "ready": true
   },
   "b2_1_b": {
    "page": "02_s_curve.html",
    "part": "2부 1단계 비교 B",
    "alt": "시아 — 같은 상황에서 몸이 곧은 막대처럼 선 전신",
-   "ready": false
+   "ready": true
   },
   "b2_2": {
    "page": "02_s_curve.html",
    "part": "2부 2단계",
    "alt": "시아 — 긴 머리카락과 허리띠가 큰 곡선을 그리며 도는 전신, 옆에 곧은 봉 하나",
-   "ready": false
+   "ready": true
   },
   "b2_3": {
    "page": "02_s_curve.html",
    "part": "2부 3단계",
    "alt": "격투장 입구에서 매트까지 S자로 놓인 글러브와 수건, 그 끝에 선 시아",
-   "ready": false
+   "ready": true
   },
   "b2_3_b": {
    "page": "02_s_curve.html",
    "part": "2부 3단계 비교 B",
-   "alt": "같은 장면을 바닥 가까이에서 본 그림 — S자가 눌려 보임",
-   "ready": false
+   "alt": "같은 길을 곧은 한 줄로 놓은 장면 — 물건이 앞뒤로 겹쳐 시아까지 곧장 이어진다",
+   "ready": true
   },
   "match_02": {
    "page": "02_s_curve.html",
    "part": "2부 오늘의 대련",
    "alt": "1회전 — 시아가 S자로 휘어 모아의 곧은 주먹을 피하고, 두 사람의 머리카락이 교차하는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_03": {
    "page": "03_joints.html",
    "part": "3부 표지",
    "alt": "1회전 · 옆차기를 하는 박사와 팔로 막는 작화선생",
-   "ready": false
+   "ready": true
   },
   "b3_1": {
    "page": "03_joints.html",
    "part": "3부 1단계",
    "alt": "박사 — 팔꿈치와 무릎을 자연스럽게 굽혀 막는 자세의 전신",
-   "ready": false
+   "ready": true
   },
   "b3_1_b": {
    "page": "03_joints.html",
    "part": "3부 1단계 비교 B",
-   "alt": "박사 — 관절의 방향을 적지 않은 막는 자세",
-   "ready": false
+   "alt": "박사 — 한 팔은 머리 위로 넘기고 다른 팔은 가슴 앞을 가로지른, 무엇을 막는지 알기 어려운 자세",
+   "ready": true
   },
   "b3_2": {
    "page": "03_joints.html",
    "part": "3부 2단계",
    "alt": "박사 — 상체를 뒤로 눕히며 가슴 높이로 옆차기를 하는 전신",
-   "ready": false
+   "ready": true
   },
   "b3_2_b": {
    "page": "03_joints.html",
    "part": "3부 2단계 비교 B",
    "alt": "박사 — 상체는 꼿꼿하고 다리만 높이 올라간 어색한 옆차기",
-   "ready": false
+   "ready": true
   },
   "b3_3": {
    "page": "03_joints.html",
    "part": "3부 3단계",
    "alt": "박사 — 왼쪽은 상자 인형, 오른쪽은 같은 자세의 민소매 도복 차림",
-   "ready": false
+   "ready": true
   },
   "match_03": {
    "page": "03_joints.html",
    "part": "3부 오늘의 대련",
    "alt": "1회전 — 박사의 옆차기를 작화선생이 두 팔로 받아 내며 웃는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_04": {
    "page": "04_overpers.html",
    "part": "4부 표지",
    "alt": "패자부활전 · 화면 앞으로 주먹을 내지르는 모아와 놀란 박사",
-   "ready": false
+   "ready": true
   },
   "b4_1": {
    "page": "04_overpers.html",
    "part": "4부 1단계",
-   "alt": "모아 — 화면 앞으로 내지른 주먹이 크게 다가오는 상반신",
-   "ready": false
+   "alt": "모아 — 화면 앞으로 내지른 주먹이 얼굴보다 크게 다가오는 전신",
+   "ready": true
   },
   "b4_1_b": {
    "page": "04_overpers.html",
    "part": "4부 1단계 비교 B",
-   "alt": "모아 — 주먹과 팔의 굵기가 같아 옆으로 뻗은 듯 보이는 상반신",
-   "ready": false
+   "alt": "모아 — 같은 자세인데 주먹이 작아 옆으로 뻗은 듯 보이는 전신",
+   "ready": true
   },
   "b4_2": {
    "page": "04_overpers.html",
    "part": "4부 2단계",
    "alt": "모아 — 주먹을 과감하게 키우고 선 굵기는 고르게 맞춘 정권 장면",
-   "ready": false
+   "ready": true
   },
   "b4_3": {
    "page": "04_overpers.html",
    "part": "4부 3단계",
    "alt": "모아 — 앞손바닥은 크게, 뒷손은 작게 뻗어 깊이가 느껴지는 자세",
-   "ready": false
+   "ready": true
   },
   "b4_3_b": {
    "page": "04_overpers.html",
    "part": "4부 3단계 비교 B",
    "alt": "모아 — 앞손만 크고 뒷손은 보통 크기인 자세",
-   "ready": false
+   "ready": true
   },
   "match_04": {
    "page": "04_overpers.html",
    "part": "4부 오늘의 대련",
    "alt": "패자부활전 — 모아의 주먹이 화면 앞까지 날아오고 박사가 안경을 잡고 물러서는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_05": {
    "page": "05_silhouette.html",
    "part": "5부 표지",
    "alt": "그림자 대결 · 막 뒤의 검은 실루엣과 막 앞에서 지켜보는 식구들",
-   "ready": false
+   "ready": true
   },
   "b5_1": {
    "page": "05_silhouette.html",
    "part": "5부 1단계",
    "alt": "작화선생 — 한 손을 허리에, 한 팔을 위로 뻗어 빈 곳이 또렷한 전신과 그 검은 실루엣",
-   "ready": false
+   "ready": true
   },
   "b5_1_b": {
    "page": "05_silhouette.html",
    "part": "5부 1단계 비교 B",
    "alt": "작화선생 — 두 팔을 몸 앞에 모아 실루엣이 기둥처럼 뭉친 그림",
-   "ready": false
+   "ready": true
   },
   "b5_2": {
    "page": "05_silhouette.html",
    "part": "5부 2단계",
-   "alt": "작화선생 — 삼각형·역삼각형·원·Y자로 묶인 네 가지 검은 실루엣",
-   "ready": false
+   "alt": "작화선생의 네 자세 — 넓게 버틴 삼각형, 두 팔을 들고 뛴 역삼각형, 몸을 둥글게 만 원, 두 팔을 든 Y자. 검은 실루엣이 아니라 색이 있는 그림으로 나왔다",
+   "ready": true
   },
   "b5_3": {
    "page": "05_silhouette.html",
    "part": "5부 3단계",
    "alt": "검은 덩어리 → 덩어리 안의 뼈대 → 발차기하는 작화선생, 세 순서",
-   "ready": false
+   "ready": true
   },
   "b5_3_b": {
    "page": "05_silhouette.html",
    "part": "5부 3단계 비교 B",
    "alt": "같은 발차기를 덩어리 과정 없이 바로 그린 한 장",
-   "ready": false
+   "ready": true
   },
   "match_05": {
    "page": "05_silhouette.html",
    "part": "5부 오늘의 대련",
-   "alt": "그림자 대결 — 막 뒤에서 마주 선 작화선생과 하루의 또렷한 두 실루엣",
-   "ready": false
+   "alt": "그림자 대결 — 매트 위에서 겨눔 자세로 마주 선 작화선생과 하루. 막과 실루엣은 그려지지 않았다. 실루엣은 5부 표지와 1단계 그림에서 볼 수 있다",
+   "ready": true
   },
   "cover_06": {
    "page": "06_balance.html",
    "part": "6부 표지",
-   "alt": "준결승 1경기 · 낮게 버티는 작화선생과 중심을 노리는 하루",
-   "ready": false
+   "alt": "준결승 1경기 · 손바닥을 맞대고 버티는 작화선생과 하루, 가운데서 추를 든 X2",
+   "ready": true
   },
   "b6_1": {
    "page": "06_balance.html",
    "part": "6부 1단계",
    "alt": "하루 — 발을 넓게 벌리고 낮게 버텨 중심이 두 발 사이에 놓인 전신",
-   "ready": false
+   "ready": true
   },
   "b6_1_b": {
    "page": "06_balance.html",
    "part": "6부 1단계 비교 B",
    "alt": "하루 — 몸이 크게 기울었는데 발은 모여 있어 넘어질 듯한 전신",
-   "ready": false
+   "ready": true
   },
   "b6_2": {
    "page": "06_balance.html",
    "part": "6부 2단계",
    "alt": "하루 — 커다란 매트 묶음을 등에 지고 몸을 숙여 비탈을 오르는 전신",
-   "ready": false
+   "ready": true
   },
   "b6_3": {
    "page": "06_balance.html",
    "part": "6부 3단계",
    "alt": "하루 — 몸을 앞으로 내던지듯 돌진하고 뒷발이 다음 걸음을 준비하는 전신",
-   "ready": false
+   "ready": true
   },
   "b6_3_b": {
    "page": "06_balance.html",
    "part": "6부 3단계 비교 B",
-   "alt": "하루 — 몸은 앞으로 쏠렸는데 뒷다리가 축 처진 전신",
-   "ready": false
+   "alt": "하루 — 몸은 앞으로 쏠렸는데 뒷다리가 바닥에 길게 끌리는 전신",
+   "ready": true
   },
   "match_06": {
    "page": "06_balance.html",
    "part": "6부 오늘의 대련",
-   "alt": "준결승 1경기 — 작화선생의 중심이 앞으로 쏠린 순간, 하루가 옆으로 비켜서며 균형을 무너뜨리는 장면",
-   "ready": false
+   "alt": "준결승 1경기 — 작화선생이 앞으로 쏠려 한 발이 뜬 순간, 하루가 옆에서 어깨와 팔을 잡고 버티는 장면",
+   "ready": true
   },
   "cover_07": {
    "page": "07_hair_cloth.html",
    "part": "7부 표지",
    "alt": "준결승 2경기 · 머리카락을 휘날리며 스쳐 지나가는 시아와 모아",
-   "ready": false
+   "ready": true
   },
   "b7_1": {
    "page": "07_hair_cloth.html",
    "part": "7부 1단계",
    "alt": "시아 — 왼쪽으로 달려들고 긴 머리카락과 띠는 오른쪽으로 길게 흐르는 전신",
-   "ready": false
+   "ready": true
   },
   "b7_1_b": {
    "page": "07_hair_cloth.html",
    "part": "7부 1단계 비교 B",
-   "alt": "시아 — 왼쪽으로 달리는데 머리카락도 왼쪽(앞)으로 날리는 전신",
-   "ready": false
+   "alt": "시아 — A를 좌우로 뒤집은 것처럼 오른쪽으로 달리고 머리카락은 왼쪽 뒤로 흐르는 전신. 요청한 '앞으로 날리는 머리카락'은 나오지 않았다",
+   "ready": true
   },
   "b7_2": {
    "page": "07_hair_cloth.html",
    "part": "7부 2단계",
    "alt": "시아 — 넓은 소매가 팔의 움직임에 뒤처져 부푼 상반신",
-   "ready": false
+   "ready": true
   },
   "b7_3": {
    "page": "07_hair_cloth.html",
    "part": "7부 3단계",
    "alt": "시아 — 팔짱을 끼고 선 채 긴 머리카락과 띠가 한쪽으로 크게 날려 역삼각형을 이루는 전신",
-   "ready": false
+   "ready": true
   },
   "b7_3_b": {
    "page": "07_hair_cloth.html",
    "part": "7부 3단계 비교 B",
    "alt": "시아 — 같은 팔짱 자세에서 머리카락과 띠가 아래로 곧게 늘어진 전신",
-   "ready": false
+   "ready": true
   },
   "match_07": {
    "page": "07_hair_cloth.html",
    "part": "7부 오늘의 대련",
    "alt": "준결승 2경기 — 시아와 모아가 엇갈려 지나가며 긴 머리카락이 서로 반대쪽으로 흐르는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_08": {
    "page": "08_emotion.html",
    "part": "8부 표지",
    "alt": "3·4위전 · 온몸으로 기뻐하는 모아와 관중석에서 어깨를 움츠린 박사",
-   "ready": false
+   "ready": true
   },
   "b8_1": {
    "page": "08_emotion.html",
    "part": "8부 1단계",
    "alt": "모아 — 얼굴을 뒤로 돌린 채 어깨·손·머리카락만으로 보인 기쁨과 슬픔",
-   "ready": false
+   "ready": true
   },
   "b8_1_b": {
    "page": "08_emotion.html",
    "part": "8부 1단계 비교 B",
-   "alt": "모아 — 'joy'와 'sadness' 낱말만 적어 만든 뒷모습 둘",
-   "ready": false
+   "alt": "모아의 뒷모습 둘 — A와 거의 똑같이 나온 그림",
+   "ready": true
   },
   "b8_2": {
    "page": "08_emotion.html",
    "part": "8부 2단계",
-   "alt": "모아 — 넓은 빈 격투장 구석에 작게 웅크린 모습과 긴 그림자",
-   "ready": false
+   "alt": "모아 — 넓은 빈 격투장 구석에 두 손을 얼굴에 대고 작게 선 모습과 긴 그림자",
+   "ready": true
   },
   "b8_3": {
    "page": "08_emotion.html",
    "part": "8부 3단계",
    "alt": "모아 — 활짝 웃지만 어깨가 처지고 두 손을 꼭 쥔, 괜찮은 척하는 상반신",
-   "ready": false
+   "ready": true
   },
   "b8_3_b": {
    "page": "08_emotion.html",
    "part": "8부 3단계 비교 B",
    "alt": "모아 — 웃는 얼굴에 어깨와 손까지 활짝 열린 상반신",
-   "ready": false
+   "ready": true
   },
   "match_08": {
    "page": "08_emotion.html",
    "part": "8부 오늘의 대련",
-   "alt": "3·4위전 — 모아가 마지막 점수를 따고 온몸으로 뛰어오르고, 작화선생은 어깨를 늘어뜨린 채 웃는 장면",
-   "ready": false
+   "alt": "3·4위전 — 뛰어오르며 환호하는 모아, 주먹을 들고 응원하는 박사, 매트에 앉아 편안히 웃는 작화선생",
+   "ready": true
   },
   "cover_09": {
    "page": "09_action.html",
    "part": "9부 표지",
    "alt": "결승 1라운드 · 서로 달려들어 부딪치기 직전의 하루와 시아",
-   "ready": false
+   "ready": true
   },
   "b9_1": {
    "page": "09_action.html",
    "part": "9부 1단계",
    "alt": "하루 — 주먹이 아직 다 뻗지 않은, 휘두르는 도중의 전신",
-   "ready": false
+   "ready": true
   },
   "b9_1_b": {
    "page": "09_action.html",
    "part": "9부 1단계 비교 B",
    "alt": "하루 — 팔을 끝까지 편 정권의 마지막 순간",
-   "ready": false
+   "ready": true
   },
   "b9_2": {
    "page": "09_action.html",
    "part": "9부 2단계",
    "alt": "시아 — 화면 오른쪽에서 넓게 비운 왼쪽으로 달려 나가고 배경의 빛줄기가 비스듬한 장면",
-   "ready": false
+   "ready": true
   },
   "b9_2_b": {
    "page": "09_action.html",
    "part": "9부 2단계 비교 B",
-   "alt": "시아 — 달려가는 얼굴 바로 앞에 굵은 기둥이 선 장면",
-   "ready": false
+   "alt": "시아 — 달려가는 앞을 굵은 기둥이 막고 얼굴 절반을 가린 장면",
+   "ready": true
   },
   "b9_3": {
    "page": "09_action.html",
    "part": "9부 3단계",
    "alt": "하루의 주먹이 시아의 팔 보호대에 닿고 시아가 크게 균형을 잃는 장면",
-   "ready": false
+   "ready": true
   },
   "match_09": {
    "page": "09_action.html",
    "part": "9부 오늘의 대련",
    "alt": "결승 1라운드 — 하루의 주먹과 시아의 발차기가 엇갈리는, 둘 다 동작 도중인 장면",
-   "ready": false
+   "ready": true
   },
   "cover_10": {
    "page": "10_special.html",
    "part": "10부 표지",
    "alt": "결승 2라운드 · 빛을 모으는 하루와 폭죽 버튼을 노리는 몬스터 둘",
-   "ready": false
+   "ready": true
   },
   "b10_1": {
    "page": "10_special.html",
    "part": "10부 1단계",
    "alt": "하루 — 필살기 직전, 허리 뒤로 당긴 주먹에 빛이 모이는 전신",
-   "ready": false
+   "ready": true
   },
   "b10_1_b": {
    "page": "10_special.html",
    "part": "10부 1단계 비교 B",
    "alt": "하루 — 필살기가 끝난 직후, 한쪽 무릎을 꿇고 고요히 눈을 감은 전신",
-   "ready": false
+   "ready": true
   },
   "b10_2": {
    "page": "10_special.html",
    "part": "10부 2단계",
    "alt": "하루 — 앞으로 내지른 주먹 한 점으로 효과선이 모이는 필살기 장면",
-   "ready": false
+   "ready": true
   },
   "b10_2_b": {
    "page": "10_special.html",
    "part": "10부 2단계 비교 B",
    "alt": "하루 — 같은 자세에서 효과선이 왼쪽 위 빈 구석으로 모인 장면",
-   "ready": false
+   "ready": true
   },
   "b10_3": {
    "page": "10_special.html",
    "part": "10부 3단계",
    "alt": "박사 — 어두운 배경에 거의 움직이지 않고 서서 가는 빛의 원에 둘러싸인 전신",
-   "ready": false
+   "ready": true
   },
   "match_10": {
    "page": "10_special.html",
    "part": "10부 오늘의 대련",
    "alt": "결승 2라운드 — 하루의 빛나는 주먹이 시아의 보호대 바로 앞에서 멈추고 두 사람이 마주 보는 장면",
-   "ready": false
+   "ready": true
   },
   "cover_11": {
    "page": "11_magic.html",
    "part": "11부 표지",
    "alt": "마지막 훈련 · 마법 태그전, 시아와 모아 대 작화선생과 박사",
-   "ready": false
+   "ready": true
   },
   "b11_1": {
    "page": "11_magic.html",
    "part": "11부 1단계",
    "alt": "시아(전투형)·모아(마법소녀형)·작화선생(비밀형) — 유형마다 다른 마법 포즈 셋",
-   "ready": false
+   "ready": true
   },
   "b11_1_b": {
    "page": "11_magic.html",
    "part": "11부 1단계 비교 B",
    "alt": "세 사람 모두 같은 크기의 빛 구슬을 든 장면",
-   "ready": false
+   "ready": true
   },
   "b11_2": {
    "page": "11_magic.html",
    "part": "11부 2단계",
    "alt": "작화선생 — 뻗은 손바닥 앞의 납작한 마법진에서 빛이 뻗어 나가는 전신",
-   "ready": false
+   "ready": true
   },
   "b11_2_b": {
    "page": "11_magic.html",
    "part": "11부 2단계 비교 B",
    "alt": "작화선생 — 같은 자세인데 빛이 오른쪽 위 하늘에서 내려오는 장면",
-   "ready": false
+   "ready": true
   },
   "b11_3": {
    "page": "11_magic.html",
    "part": "11부 3단계",
    "alt": "모아 — 분홍빛 띠가 몸의 앞뒤를 감싸며 돌고 얼굴은 가려지지 않은 전신",
-   "ready": false
+   "ready": true
   },
   "match_11": {
    "page": "11_magic.html",
    "part": "11부 오늘의 대련",
    "alt": "마지막 훈련 — 시아·모아의 푸른빛과 분홍빛, 작화선생·박사의 초록빛과 보랏빛이 가운데서 만나는 태그전",
-   "ready": false
+   "ready": true
   },
   "cover_12": {
    "page": "12_failure_lab.html",
    "part": "12부 표지",
    "alt": "마지막 문 · 저주 그림을 던지는 합체 몬스터와 맞서는 하루, 점검표를 든 X2",
-   "ready": false
+   "ready": true
   },
   "boss_03": {
    "page": "03_joints.html",
    "part": "3부 몬스터 전투",
    "alt": "1관 전투 — 거대한 몬스터 주판봇의 곧은 주먹을 하루·시아·박사가 받아치는 장면",
-   "ready": false
+   "ready": true
   },
   "boss_06": {
    "page": "06_balance.html",
    "part": "6부 몬스터 전투",
    "alt": "2관 전투 — 붉은 눈을 빛내며 날아드는 거대한 몬스터 초파리와 맞서는 모아·작화선생·하루",
-   "ready": false
+   "ready": true
   },
   "boss_09": {
    "page": "09_action.html",
    "part": "9부 몬스터 전투",
    "alt": "3관 전투 — 저주 그림을 던지는 갑옷 주판봇과 달려드는 시아·모아·하루",
-   "ready": false
+   "ready": true
   },
   "boss_12": {
    "page": "12_failure_lab.html",
    "part": "12부 몬스터 전투",
    "alt": "최종 전투 — 합체한 주판봇과 초파리에게 다섯 사람이 함께 맞서는 장면",
-   "ready": false
+   "ready": true
   },
   "f1_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 1 · 차렷 자세로 겨누는 하루",
    "alt": "하루 — 어깨와 골반이 수평이고 좌우가 똑같은 겨눔 자세(의도적 실패)",
-   "ready": false
+   "ready": true
   },
   "f1_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 1 · 차렷 자세로 겨누는 하루 고친 그림",
    "alt": "하루 — 골반과 어깨가 반대로 기운 겨눔 자세",
-   "ready": false
+   "ready": true
   },
   "f2_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 2 · 팔꿈치가 거꾸로 꺾인 박사",
    "alt": "박사 — 앞으로 뻗은 팔의 팔꿈치가 반대로 꺾인 전신(의도적 실패, 다친 묘사 없음)",
-   "ready": false
+   "ready": true
   },
   "f2_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 2 · 팔꿈치가 거꾸로 꺾인 박사 고친 그림",
    "alt": "박사 — 팔꿈치가 안쪽으로 자연스럽게 굽은 막기 자세",
-   "ready": false
+   "ready": true
   },
   "f3_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 3 · 막대 팔로 내지르는 모아",
    "alt": "모아 — 주먹부터 어깨까지 굵기가 같아 막대처럼 보이는 정권(의도적 실패)",
-   "ready": false
+   "ready": true
   },
   "f3_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 3 · 막대 팔로 내지르는 모아 고친 그림",
    "alt": "모아 — 주먹·아래팔·위팔이 차례로 작아지는 정권",
-   "ready": false
+   "ready": true
   },
   "f4_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 4 · 허공에 기댄 시아",
-   "alt": "시아 — 두 발을 모은 채 몸이 크게 기울어 허공에 기댄 듯한 전신(의도적 실패)",
-   "ready": false
+   "alt": "시아 — 몸을 크게 기울인 채 두 발이 매트에서 떠 있는 전신(의도적 실패)",
+   "ready": true
   },
   "f4_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 4 · 허공에 기댄 시아 고친 그림",
    "alt": "시아 — 기운 몸 아래로 발을 벌려 버티는 전신",
-   "ready": false
+   "ready": true
   },
   "f5_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 5 · 머리카락이 앞으로 날리는 하루",
    "alt": "하루 — 왼쪽으로 달리는데 긴 머리카락도 왼쪽 앞으로 날리는 전신(의도적 실패)",
-   "ready": false
+   "ready": true
   },
   "f5_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 5 · 머리카락이 앞으로 날리는 하루 고친 그림",
    "alt": "하루 — 왼쪽으로 달리고 머리카락은 오른쪽으로 흐르는 전신",
-   "ready": false
+   "ready": true
   },
   "f6_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 6 · 웃는 얼굴로 화내는 모아",
-   "alt": "모아 — 주먹을 치켜들고 화난 자세인데 얼굴은 활짝 웃는 상반신(의도적 실패)",
-   "ready": false
+   "alt": "모아 — 주먹을 치켜든 화난 자세인데 얼굴은 활짝 웃는 전신(의도적 실패)",
+   "ready": true
   },
   "f6_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 6 · 웃는 얼굴로 화내는 모아 고친 그림",
-   "alt": "모아 — 치켜든 주먹과 찌푸린 눈썹이 맞는 화난 상반신",
-   "ready": false
+   "alt": "모아 — 치켜든 주먹과 찌푸린 눈썹, 벌린 입이 맞는 화난 전신",
+   "ready": true
   },
   "f7_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 7 · 빛이 얼굴을 덮은 작화선생",
-   "alt": "작화선생 — 초록빛 띠가 눈과 입을 지나가 얼굴이 보이지 않는 상반신(의도적 실패)",
-   "ready": false
+   "alt": "작화선생 — 초록빛 띠가 눈과 입을 지나가 얼굴이 보이지 않는 전신(의도적 실패)",
+   "ready": true
   },
   "f7_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 7 · 빛이 얼굴을 덮은 작화선생 고친 그림",
-   "alt": "작화선생 — 빛의 띠가 허리 앞과 등 뒤로 지나가 얼굴이 또렷한 상반신",
-   "ready": false
+   "alt": "작화선생 — 빛의 띠가 허리 앞과 등 뒤로 지나가 얼굴이 또렷한 전신",
+   "ready": true
   },
   "f8_fail": {
    "page": "12_failure_lab.html",
    "part": "실패 8 · 리본이 반대쪽인 모아",
-   "alt": "모아 — 흰 리본이 오른쪽 귀(보는 사람 왼쪽)에 달린 상반신(의도적 실패)",
-   "ready": false
+   "alt": "모아 — 흰 리본이 오른쪽 귀(보는 사람 왼쪽)에 달린 전신(의도적 실패)",
+   "ready": true
   },
   "f8_fixed": {
    "page": "12_failure_lab.html",
    "part": "실패 8 · 리본이 반대쪽인 모아 고친 그림",
-   "alt": "모아 — 흰 리본이 왼쪽 귀(보는 사람 오른쪽)에 달린 상반신",
-   "ready": false
+   "alt": "모아 — 흰 리본이 왼쪽 귀(보는 사람 오른쪽)에 달린 전신",
+   "ready": true
   },
   "cover_13": {
    "page": "practice/index.html",
    "part": "13부 표지",
-   "alt": "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣",
-   "ready": false
+   "alt": "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루, 흰 막 앞의 작화선생, 점검표를 든 초파리",
+   "ready": true
   }
  }
 }

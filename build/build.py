@@ -49,6 +49,12 @@ def face(k, e="e13", pre="", cls=""):
 def has_img(key):
     return os.path.exists(os.path.join(ROOT, "assets", "img", key + ".webp"))
 
+def img_wh(key):
+    from PIL import Image
+    return Image.open(os.path.join(ROOT, "assets", "img", key + ".webp")).size
+def img_h(key):
+    return img_wh(key)[1]
+
 def art(key, alt, ar="16/9", cap=None, pre="", cls=""):
     if key in ALT:
         if cap == alt:
@@ -56,7 +62,7 @@ def art(key, alt, ar="16/9", cap=None, pre="", cls=""):
         alt = ALT[key]
     cap_html = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
     if has_img(key):
-        return f'<figure class="art {cls}" data-img="{key}"><img src="{pre}assets/img/{key}.webp" alt="{E(alt)}" loading="lazy" decoding="async">{cap_html}</figure>'
+        return f'<figure class="art {cls}" data-img="{key}"><img src="{pre}assets/img/{key}.webp" alt="{E(alt)}" width="{img_wh(key)[0]}" height="{img_wh(key)[1]}" loading="lazy" decoding="async">{cap_html}</figure>'
     return (f'<figure class="art {cls}" data-img="{key}"><div class="ph-art" style="--ar:{ar}" role="img" aria-label="{E(alt)}">'
             f'<b>그림 준비 중 · {key}</b><span>{E(alt)}</span></div>{cap_html}</figure>')
 
@@ -85,7 +91,7 @@ def nav(links, pre=""):
 
 def cover(key, cap, cast, pre=""):
     if has_img(key):
-        return f'<div class="cover"><div class="frame" data-img="{key}"><img class="art" src="{pre}assets/img/{key}.webp" alt="{E(cap)}" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>\n'
+        return f'<div class="cover"><div class="frame" data-img="{key}"><img class="art" src="{pre}assets/img/{key}.webp" alt="{E(cap)}" width="1600" height="{img_h(key)}" fetchpriority="high" decoding="async"></div></div>\n'
     # 그림이 오기 전 픽셀 대체 표지: 네모 격자 + 경기장 + 픽셀 캐릭터
     cells = []
     for x in range(0, 1600, 40):
@@ -183,11 +189,11 @@ def judge(J, no=0, match=None):
 def boss(no):
     if no not in BOSS: return ""
     b = BOSS[no]; r = E(json.dumps(b["rounds"], ensure_ascii=False))
-    mon = "".join(face(k, "e08" if k == "fruitfly" else "e01") for k in b["who"])
+    mon = f'<img src="assets/img/mon_{"boss" if len(b["who"]) > 1 else b["who"][0]}.webp" alt="{E(b["name"])}" width="480" height="480" loading="lazy">'
     return f"""<section class="room" id="boss"><div class="wrap"><div class="roomno">몬스터 전투</div><h2>{E(b['title'])}</h2>
 <p class="muted">공격 그림을 보고, 배운 원리 하나를 골라 받아치세요. 틀려도 끝나지 않습니다.</p>
 {talk(b['intro'])}{art(f"boss_{no:02d}", b['img'][0], "16/9", b['img'][0])}
-<div class="boss" data-rounds="{r}"><div class="bhead"><div class="mon" style="image-rendering:pixelated">{mon}</div><div class="bstat"><b>{E(b['name'])}</b> <small class="muted">{E(b['hp'])}</small><div class="hpv"><i style="width:100%"></i></div><small class="hpt"></small><div class="hearts" role="img"></div></div></div>
+<div class="boss" data-rounds="{r}"><div class="bhead"><div class="mon">{mon}</div><div class="bstat"><b>{E(b['name'])}</b> <small class="muted">{E(b['hp'])}</small><div class="hpv"><i style="width:100%"></i></div><small class="hpt"></small><div class="hearts" role="img"></div></div></div>
 <div class="pair"><div class="bfig"></div><div><p class="atk" aria-live="polite"></p><div class="opts"></div><div class="blog" aria-live="polite"></div><button type="button" class="btn bnext" hidden></button></div></div>
 <div class="bwin" hidden>{talk(b['win'])}</div></div>
 </div></section>
@@ -246,7 +252,7 @@ def make_section(P):
     ts = [s for s in P["steps"] if s["B"]]
     if not ts:
         return ""
-    refs = " · ".join(f'<a href="assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in REFS_DL)
+    refs = " · ".join(f'<a href="assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in REFS_DL) + "".join(f' · <a href="assets/img/ref_{k}_fight.webp" download>{n} 대회 의상</a>' for k, n in KNAME.items())
     out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}부 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p>이 부에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
 <ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
@@ -331,11 +337,12 @@ def build_index():
 <h3>몬스터 전투</h3><div class="tbl"><table><thead><tr><th>문</th><th>몬스터</th><th>공격</th><th>싸우러 가기</th></tr></thead><tbody>{bt}</tbody></table></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1부부터 13부까지 이어지는 순서</h2>{flow_strip()}
 <div class="tbl" style="margin-top:16px"><table><thead><tr><th>부</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{''.join(f"<tr><td>{n}</td><td>{E(t_)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t_, a, b in FLOW)}</tbody></table></div></div></section>
-<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div></div></section>
+<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div>
+<h3 style="margin-top:28px">대회 의상과 몬스터 설정 시트</h3><div class="cards">{''.join(art('ref_' + k, PROMPTS['ref_' + k]['alt'], '16/9', PROMPTS['ref_' + k]['alt']) for k in ('haru_fight', 'sia_fight', 'moa_fight', 'teacher_fight', 'doctor_fight', 'botm', 'flym', 'boss'))}</div></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2>
 <p>포즈의 열한 가지 주제와 근육 부록은 2017년에 나온 일본 일러스트 작법서의 Part 2(p.119~170)를 참고했습니다. 책의 제목과 저자는 확인하는 대로 채웁니다. 원리만 가져왔고, 그림·문장·도식은 옮기지 않았습니다. 이야기와 실험, 예시 숫자, 그림 요청문은 연구실 식구로 새로 만들었습니다. 책에서 무기로 설명한 장면은 주먹과 소품으로, 맨몸이나 수영복 예시는 대회 의상으로 바꿨습니다.</p>
 <p>책과 다르게 적은 곳도 있습니다. 책은 몸에서 머리가 가장 무겁다고 설명하지만, 이 페이지에서는 몸통이 절반쯤이고 머리는 8% 안팎이라는 생체역학 자료(Winter 2009)를 따랐습니다. 무게중심 실험도 이 비율로 계산합니다.</p>
-<p>실험 인형은 페이지 안에서 직접 계산해 그립니다. 그림이 들어오기 전에는 '그림 준비 중' 자리로 두며, 실험과 글은 그림 없이도 모두 동작합니다.</p></div></section>
+<p>실험 인형은 페이지 안에서 직접 계산해 그립니다. 그림은 페이지에 실린 프롬프트로 GPT에서 만들었습니다(2026-12-23). 요청과 다르게 나온 그림은 설명에 그대로 적었습니다.</p></div></section>
 """
     s += kg_block("index", list(PG.values())) + footer()
     open(os.path.join(ROOT, "index.html"), "w").write(s)
