@@ -7,7 +7,7 @@ P.p1_1=function(h){panelOf(h,PW,PH,function(s,v){var L=v.w==='L';floor(s,GY);
   ktxt(s,330,60,'파랑 = 어깨선 '+num(v.sh,0)+'°',{fill:C.blue,weight:'bold'});ktxt(s,330,84,'분홍 = 골반선 '+num(v.hp,0)+'°',{fill:BC.guide,weight:'bold'});
   okRow(s,330,130,'무게 실은 쪽 골반이 올라감',side);okRow(s,330,156,'어깨선이 골반선과 반대',v.sh*v.hp<0);okRow(s,330,182,'두 선의 차이 8° 이상',Math.abs(v.sh-v.hp)>=8);
   bar(s,330,230,150,'두 선이 벌어진 정도',Math.abs(v.sh-v.hp),0,30,[8,22],f2(Math.abs(v.sh-v.hp),0)+'°');
-  return opp&&side?'<b>콘트라포스토 완성</b> — 무게를 실은 '+(L?'왼쪽':'오른쪽')+' 골반이 올라가고 어깨는 반대로 내려갔습니다. (화면에서 본 왼쪽·오른쪽)':v.sh===0&&v.hp===0?'두 선이 모두 수평입니다. <b>주판봇의 차렷 자세</b>와 같습니다.':side?'골반은 맞았습니다. 이제 어깨선을 반대로 기울여 보세요.':'무게를 실은 쪽 골반이 올라가야 합니다. 분홍 선부터 맞춰 보세요.';});};
+  return opp&&side?'<b>콘트라포스토 완성</b> — 무게를 실은 '+(L?'왼쪽':'오른쪽')+' 골반이 올라가고 어깨는 반대로 내려갔습니다. (화면에서 본 왼쪽·오른쪽)':v.sh===0&&v.hp===0?'두 선이 모두 수평입니다. <b>몬스터 주판봇의 차렷 저주</b>에 걸린 모습입니다.':side?'골반은 맞았습니다. 이제 어깨선을 반대로 기울여 보세요.':'무게를 실은 쪽 골반이 올라가야 합니다. 분홍 선부터 맞춰 보세요.';});};
 P.p1_2=function(h){panelOf(h,PW,PH,function(s,v){var cx=170,w=v.w,hh=90,y1=90,y2=y1+hh;var k=2;
   function bx(cy,a,wd,ht,col){var q=[[-wd/2,-ht/2],[wd/2,-ht/2],[wd/2,ht/2],[-wd/2,ht/2]].map(function(z){var r=rotv(z[0],z[1],a);return [cx+r[0],cy+r[1]];});var o=[16,-10];poly(s,[q[1],[q[1][0]+o[0],q[1][1]+o[1]],[q[2][0]+o[0],q[2][1]+o[1]],q[2]],BC.boxd);poly(s,[q[0],q[1],[q[1][0]+o[0],q[1][1]+o[1]],[q[0][0]+o[0],q[0][1]+o[1]]],'#f7fafd');poly(s,q,col);return q;}
   var A=bx(90,v.a,w*k*1.5,84,'#e4dcf7'),B=bx(236,-v.b,w*k*1.4,60,'#fbe3ec');

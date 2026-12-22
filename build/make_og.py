@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"
 sys.path.insert(0, os.path.dirname(__file__))
 from make_requests import PARTS
-ITEMS = [("og_index", "cover_index", "구조 먼저 그리기 연구실 18", "포즈·격투 편 — 제1회 연구소 격투 대회", ["haru", "sia", "moa", "teacher", "doctor"])] + [(P["og"][:-4], P["cover_key"], f"{P['no']}부 {P['short']}", P["title"].split(" — ")[1], [k for k, _ in P["cover_cast"]][:4]) for P in PARTS] + [("og_13", "cover_13", "13부 실전 연습장", "포즈 교정소·실루엣·문장 공방·진단", ["haru", "jupanbot", "teacher", "fruitfly"])]
+ITEMS = [("og_index", "cover_index", "구조 먼저 그리기 연구실 18", "포즈·격투 편 — 네 개의 문과 몬스터", ["haru", "sia", "moa", "teacher", "doctor"])] + [(P["og"][:-4], P["cover_key"], f"{P['no']}부 {P['short']}", P["title"].split(" — ")[1], [k for k, _ in P["cover_cast"]][:4]) for P in PARTS] + [("og_13", "cover_13", "13부 실전 연습장", "포즈 교정소·실루엣·문장 공방·진단", ["haru", "jupanbot", "teacher", "fruitfly"])]
 os.makedirs(os.path.join(ROOT, "assets", "og"), exist_ok=True)
 for key, cover, t1, t2, cast in ITEMS:
     cp = os.path.join(ROOT, "assets", "img", cover + ".webp")

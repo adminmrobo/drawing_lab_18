@@ -32,7 +32,7 @@ def footer(pre=""):
 <h3>출처·참고</h3>
 <div class="tbl"><table><thead><tr><th>#</th><th>자료</th><th>어디에 썼나</th></tr></thead><tbody>{refs}</tbody></table></div>
 <h3>예시값·설명용 숫자</h3>
-<p>기울기 구간(8~22°), 옆구리 길이(30cm), S자 폭의 구간(0.12~0.26), 눈높이 구간, 다리만 드는 각(45°), 주먹 확대 구간(1.8~2.8배), 앞뒤 비율, 빈 곳 50%, 짐까지의 거리(25cm), 역삼각형 채움 식, 감정 점수, 인물 크기 구간, 앞쪽 공간 55%, 효과의 양, 밝기, 평가단 점수는 모두 원리를 보이기 위한 예시값입니다. 무게중심은 몸 부위의 무게 비율(Winter 2009)을 바탕으로 인형의 자세에서 직접 계산합니다. 실제 사람·작품·도구마다 다릅니다.</p>
+<p>기울기 구간(8~22°), 옆구리 길이(30cm), S자 폭의 구간(0.12~0.26), 눈높이 구간, 다리만 드는 각(45°), 주먹 확대 구간(1.8~2.8배), 앞뒤 비율, 빈 곳 50%, 짐까지의 거리(25cm), 역삼각형 채움 식, 감정 점수, 인물 크기 구간, 앞쪽 공간 55%, 효과의 양, 밝기, 대련 점수는 모두 원리를 보이기 위한 예시값입니다. 무게중심은 몸 부위의 무게 비율(Winter 2009)을 바탕으로 인형의 자세에서 직접 계산합니다. 실제 사람·작품·도구마다 다릅니다.</p>
 <p>등장인물은 모두 성인입니다(하루·시아·모아는 20대, 작화선생은 30대 후반, 박사는 성인 남성). 이 편의 격투는 보호 장갑과 매트를 갖춘 친선 스포츠로, 다치거나 피가 나는 장면은 그리지 않습니다. 실제 무술을 가르치는 글이 아니니 따라 하지 마세요. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CHARREPO}">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p>
@@ -169,14 +169,27 @@ def judge(J, no=0, match=None):
     sa, sb = sum(J["a"][1]), sum(J["b"][1])
     tbl = "".join(f"<tr><td>{E(it)}</td><td>{J['a'][1][k]}</td><td>{J['b'][1][k]}</td></tr>" for k, it in enumerate(J["items"]))
     pic = art(f"match_{no:02d}", match[0], "16/9", match[0]) if match else ""
-    return f"""<section class="room" id="judge"><div class="wrap"><div class="roomno">{"오늘의 대련" if match else "평가단 채점"}</div><h2>{E(J['title'])}</h2>
+    return f"""<section class="room" id="judge"><div class="wrap"><div class="roomno">{"오늘의 대련" if match else "NPC 채점"}</div><h2>{E(J['title'])}</h2>
 {talk(J['setup'])}{pic}
-<div class="judge"><h4>평가단 X1·X2·X3 채점</h4>
+<div class="judge"><h4>마을 주민 X1·X2·X3 채점</h4>
 <div class="score"><span></span><b>{E(J['a'][0])}</b><b>{E(J['b'][0])}</b>{rows}</div>
 <div class="tbl" style="margin-top:10px"><table><thead><tr><th>항목</th><th>{E(J['a'][0])}</th><th>{E(J['b'][0])}</th></tr></thead><tbody>{tbl}<tr><th>합계</th><th>{sa}</th><th>{sb}</th></tr></tbody></table></div>
 {talk(J['comments'])}</div>
 {talk(J['result'])}
 <p class="hint">점수는 이야기 속 예시입니다. 실제 그림을 평가한 값이 아닙니다.</p>
+</div></section>
+"""
+
+def boss(no):
+    if no not in BOSS: return ""
+    b = BOSS[no]; r = E(json.dumps(b["rounds"], ensure_ascii=False))
+    mon = "".join(face(k, "e08" if k == "fruitfly" else "e01") for k in b["who"])
+    return f"""<section class="room" id="boss"><div class="wrap"><div class="roomno">몬스터 전투</div><h2>{E(b['title'])}</h2>
+<p class="muted">공격 그림을 보고, 배운 원리 하나를 골라 받아치세요. 틀려도 끝나지 않습니다.</p>
+{talk(b['intro'])}{art(f"boss_{no:02d}", b['img'][0], "16/9", b['img'][0])}
+<div class="boss" data-rounds="{r}"><div class="bhead"><div class="mon" style="image-rendering:pixelated">{mon}</div><div class="bstat"><b>{E(b['name'])}</b> <small class="muted">{E(b['hp'])}</small><div class="hpv"><i style="width:100%"></i></div><small class="hpt"></small><div class="hearts" role="img"></div></div></div>
+<div class="pair"><div class="bfig"></div><div><p class="atk" aria-live="polite"></p><div class="opts"></div><div class="blog" aria-live="polite"></div><button type="button" class="btn bnext" hidden></button></div></div>
+<div class="bwin" hidden>{talk(b['win'])}</div></div>
 </div></section>
 """
 
@@ -225,6 +238,7 @@ def kg_block(page, pages):
 """
 
 REFS_DL = ["haru_anime_base.png", "sia_anime_base.png", "moa_anime_base.png", "teacher_sheet.png", "doctor_full.png", "fruitfly_sprites_6.png", "jupanbot_ref_genspark_v0.png", "pixel_style_ref_prev_cover.png"]
+from boss import BOSS
 KNAME = {"haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생", "doctor": "박사"}
 def resbox(t):
     return f'<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">{E(t)}</p>' if t else ""
@@ -264,7 +278,7 @@ def build_part(P):
     navl = [(f"#{x['id']}", f"{k+1}단계") for k, x in enumerate(P["steps"])]
     if P.get("fails"): navl += [("#fails", "실패 8종")]
     if any(x["B"] for x in P["steps"]): navl += [("#make", "직접 만들기")]
-    navl += [("#judge", "대련" if P["match"] else "평가"), ("#sum", "정리"), (P["next"][0], "다음 →")]
+    navl += [("#judge", "대련" if P["match"] else "평가"), *([("#boss", "몬스터")] if P["no"] in BOSS else []), ("#sum", "정리"), (P["next"][0], "다음 →")]
     s += nav(navl)
     s += cover(P["cover_key"], P["cover_cap"], P["cover_cast"])
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">{E(P['kicker'])}</span><h1>{E(P['title'])}</h1><p class="lead">{E(P['lead'])}</p>
@@ -280,7 +294,7 @@ def build_part(P):
         d = P["drift"]
         s += f'<div class="failcard" id="drift"><h3>{E(d["title"])}</h3>' + "".join(f"<p>{E(x)}</p>" for x in d["body"]) + '<p><span class="chip">연결된 원리</span><a href="11_magic.html#s1">11부 1단계 유형</a></p></div></div></section>'
     s += make_section(P)
-    s += judge(P["judge"], P["no"], P["match"]) + summary(P) + outro(P)
+    s += judge(P["judge"], P["no"], P["match"]) + boss(P["no"]) + summary(P) + outro(P)
     s += kg_block(P["file"].replace(".html", ""), [P["file"]])
     s += footer()
     open(os.path.join(ROOT, P["file"]), "w").write(s)
@@ -290,29 +304,31 @@ for _i, _P in enumerate(PARTS):
     _P["prev"] = ("index.html", "← 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}부 {PARTS[_i - 1]['short']}")
     _P["next"] = ("practice/index.html", "13부 실전 연습장 →") if _i == len(PARTS) - 1 else (PARTS[_i + 1]["file"], f"{PARTS[_i + 1]['no']}부 {PARTS[_i + 1]['short']} →")
 
-BRACKET = [("개막전", "하루 27 : 10 주판봇", "하루 4강", 1), ("1회전 1경기", "시아 26 : 23 모아", "시아 4강", 2), ("1회전 2경기", "작화선생 27 : 24 박사", "작화선생 4강", 3), ("패자부활전", "모아 27 : 23 박사", "모아 4강", 4), ("그림자 대결(번외)", "작화선생 28 : 25 하루", "기록만", 5), ("준결승 1경기", "하루 28 : 27 작화선생", "하루 결승", 6), ("준결승 2경기", "시아 28 : 26 모아", "시아 결승", 7), ("3·4위전", "모아 28 : 27 작화선생", "모아 3위", 8), ("결승 1라운드", "하루 25 : 26 시아", "시아 1점 앞섬", 9), ("결승 2라운드", "하루 28 : 26 시아", "합계 53 : 52, 하루 우승", 10), ("축하 무대", "시아·모아 28 : 28 작화선생·박사", "무승부", 11)]
+BRACKET = [("개막 대련", "하루 27 : 19 모아", "하루 4강", 1), ("1회전 1경기", "시아 26 : 23 모아", "시아 4강", 2), ("1회전 2경기", "작화선생 27 : 24 박사", "작화선생 4강", 3), ("패자부활전", "모아 27 : 23 박사", "모아 4강", 4), ("그림자 대결(번외)", "작화선생 28 : 25 하루", "기록만", 5), ("준결승 1경기", "하루 28 : 27 작화선생", "하루 결승", 6), ("준결승 2경기", "시아 28 : 26 모아", "시아 결승", 7), ("3·4위전", "모아 28 : 27 작화선생", "모아 3위", 8), ("결승 1라운드", "하루 25 : 26 시아", "시아 1점 앞섬", 9), ("결승 2라운드", "하루 28 : 26 시아", "합계 53 : 52, 하루 우승", 10), ("마지막 훈련", "시아·모아 28 : 28 작화선생·박사", "무승부", 11)]
 def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
-    d = "연구소 식구들의 격투 대회를 따라가며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
+    d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
     s = head(t, d, "og_index.jpg", "index.html")
     s += nav([("#parts", "편 목록"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
-    s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e09"), ("jupanbot", "e16")])
+    s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
         k, e = P["cover_cast"][0]
         cards += f'<a class="card" href="{P["file"]}">{face(k, e)}<span class="n">{E(P["kicker"])}</span><h3>{E(P["short"])}</h3><p>{E(P["desc"])}</p></a>'
     cards += f'<a class="card" href="practice/index.html">{face("jupanbot", "e15")}<span class="n">13부 · 마지막 장</span><h3>실전 연습장</h3><p>포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크를 직접 운영합니다.</p></a>'
+    bt = "".join(f'<tr><td>{b["hp"]}</td><td>{E(b["name"])}</td><td>{len(b["rounds"])}번의 공격</td><td><a href="{PG[n]}#boss">{n}부</a></td></tr>' for n, b in BOSS.items())
     br = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td><a href="{PG[n]}#judge">{n}부</a></td></tr>' for a, b, c, n in BRACKET)
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 특별편 · 그리기와 렌더링 · 열여덟 번째 편</span>
-<h1>구조 먼저 그리기 연구실 18<br>포즈·격투 편 — 제1회 연구소 격투 대회</h1>
-<p class="lead">하루, 시아, 모아, 작화선생, 박사가 매트 위에 섭니다. 심판은 초파리, 중계는 주판봇. 규칙은 하나, <b>다치게 하지 않고 포즈로 겨룬다</b>. 버티는 자세에서 시작해 주먹이 화면 밖으로 튀어나오고, 머리카락이 날리고, 마지막에는 필살기와 마법까지. 경기마다 포즈의 원리를 하나씩 배웁니다.</p>
+<h1>구조 먼저 그리기 연구실 18<br>포즈·격투 편 — 네 개의 문과 몬스터</h1>
+<p class="lead">하루, 시아, 모아, 작화선생, 박사가 매트 위에 섭니다. 격투장의 문은 네 개, 문마다 <b>몬스터 주판봇과 초파리</b>가 지킵니다. 식구끼리 대련하며 포즈의 원리를 하나씩 익히고, 관 끝에서 그 원리로 몬스터의 공격을 받아칩니다. 길 안내와 회복은 NPC X1·X2·X3가 맡습니다. 규칙은 하나, <b>다치게 하지 않고 포즈로 겨룬다</b>.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
-<section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 격투 대회를 따라가며 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
+<section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
-<section id="bracket"><div class="wrap"><h2>대진표와 결과</h2>
+<section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
-<p class="hint">평가단 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p></div></section>
+<p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
+<h3>몬스터 전투</h3><div class="tbl"><table><thead><tr><th>문</th><th>몬스터</th><th>공격</th><th>싸우러 가기</th></tr></thead><tbody>{bt}</tbody></table></div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 1부부터 13부까지 이어지는 순서</h2>{flow_strip()}
 <div class="tbl" style="margin-top:16px"><table><thead><tr><th>부</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{''.join(f"<tr><td>{n}</td><td>{E(t_)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t_, a, b in FLOW)}</tbody></table></div></div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div></div></section>
@@ -332,7 +348,7 @@ def build_practice():
     s += nav([("#fix", "포즈 교정소"), ("#guess", "실루엣 대기실"), ("#workshop", "문장 공방"), ("#desk", "진단 데스크"), ("#wrap", "마무리")], pre)
     s += cover("cover_13", PROMPTS["cover_13"]["alt"], [("haru", "e15"), ("jupanbot", "e16"), ("teacher", "e15"), ("fruitfly", "e09")], pre)
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">13부 · 마지막 장</span><h1>실전 연습장</h1>
-<p class="lead">대회 다음 날, 체육관이 연습장으로 바뀌었습니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>
+<p class="lead">최종 전투 다음 날, 격투장이 연습장으로 바뀌었습니다. 몬스터 역할을 마친 주판봇과 초파리도 동료로 돌아왔습니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="practice"><div class="wrap">
 <div class="tabs"><button type="button" data-t="fix">포즈 교정소</button><button type="button" data-t="guess">실루엣 대기실</button><button type="button" data-t="workshop">필살기 문장 공방</button><button type="button" data-t="desk">진단 데스크</button></div>
@@ -344,7 +360,7 @@ def build_practice():
 <div class="board" aria-live="polite"></div><div class="pair"><div class="g1">{extra}</div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions">{ms}</ol></div>
 <p class="muted">배운 곳 다시 보기: {bk}</p></div>
 """
-    s += sc("fix", "포즈 교정소 — 차렷 자세를 살려 내기", "주판봇이 하루를 그린 그림을 들고 왔습니다. 모두 차렷 자세입니다. 주문에 맞게 두 선, 몸의 기울기, 다리, 머리카락을 고쳐 주세요.",
+    s += sc("fix", "포즈 교정소 — 차렷 자세를 살려 내기", "주판봇이 저주 그림을 한 장 남겨 두었습니다. 하루가 차렷 자세로 굳어 있습니다. 주문에 맞게 두 선, 몸의 기울기, 다리, 머리카락을 고쳐 주세요.",
             '<label>주문 <select name="target"><option value="guard">겨눔 — 단단히 버티기</option><option value="dash">돌진 — 왼쪽으로 달려들기</option><option value="quiet">고요 — 조용한 필살기 직전</option></select></label>',
             R6("hp", "골반선(°)", -16, 16, 1, 0) + R6("sh", "어깨선(°)", -16, 16, 1, 0) + R6("lean", "몸의 기울기(− 왼쪽, °)", -36, 36, 2, 0) + R6("w", "다리 벌림(°)", 2, 36, 1, 3) + R6("hf", "머리카락(− 왼쪽 / + 오른쪽, °)", -80, 80, 5, 0) + '<label><input type="checkbox" name="kick"> 뒷발을 접어 다음 걸음 준비</label>',
             ["겨눔 주문 완성", "돌진 주문 완성", "고요 주문 완성"], [("01_contrapposto.html#s1", "1부 두 선"), ("06_balance.html#s1", "6부 중심선"), ("06_balance.html#s3", "6부 다음 발"), ("07_hair_cloth.html#s1", "7부 반대쪽")])
@@ -366,7 +382,7 @@ def build_practice():
     open(os.path.join(ROOT, "practice", "index.html"), "w").write(s)
 
 if __name__ == "__main__":
-    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_tail.js"]
+    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_boss.js", "js_tail.js"]
     os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
     open(os.path.join(ROOT, "assets", "panels.js"), "w").write("\n".join(open(os.path.join(ROOT, "build", f)).read() for f in JS))
     build_index()

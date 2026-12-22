@@ -255,3 +255,24 @@ nav.top .i18n-pick select{max-width:34vw}
 @media print{nav.top,#prog,footer,.tbtns,.noprint,.hero .byline{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}
  .tsheet{grid-template-columns:repeat(4,1fr);gap:6px}.tcut{padding:4px}.trow{font-size:10.5px;min-height:20px;padding:3px 1px}.trow b{flex-basis:52px;font-size:10px}
  @page{size:A4 landscape;margin:10mm}}
+/* 몬스터 전투 */
+.boss{margin:16px 0;border:2px solid #7a2f3a;border-radius:14px;padding:16px;background:#fffafa}
+.boss .bhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.boss .mon{display:flex;flex:none}
+.boss .mon img{width:112px;height:112px;border-radius:12px;box-shadow:0 0 0 3px #c0392b,0 0 18px rgba(192,57,43,.45);object-fit:cover;background:#fff}
+.boss .mon img+img{margin-left:-26px;margin-top:-10px}
+.boss .bstat{flex:1;min-width:180px}
+.boss .hpv{height:14px;border-radius:7px;background:#eee;overflow:hidden;margin:6px 0 4px}
+.boss .hpv i{display:block;height:100%;background:#c0392b;transition:width .4s}
+.boss .hearts{color:#c0392b;font-size:20px;letter-spacing:3px}
+.boss .atk{font-weight:600;margin:0 0 10px}
+.boss .bfig svg{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:10px;background:#fbfcfe}
+.boss .opts{display:flex;flex-direction:column;gap:8px}
+.boss .opts button{text-align:left;font:inherit;font-size:15px;background:#fff;color:inherit;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;cursor:pointer}
+.boss .opts button.ok{border-color:var(--green);background:#ecf7ef}
+.boss .opts button.no{border-color:var(--red);background:#fdeceb}
+.boss .blog{min-height:3.2em;margin:10px 0;font-size:15px}
+.boss.won .mon img{filter:grayscale(.7);box-shadow:0 0 0 3px #b9c3cf}
+.boss .mon.hit{animation:bhit .4s}
+@keyframes bhit{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media (prefers-reduced-motion:reduce){.boss .mon.hit{animation:none}.boss .hpv i{transition:none}}

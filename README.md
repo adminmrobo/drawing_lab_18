@@ -1,6 +1,6 @@
-# 구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 제1회 연구소 격투 대회
+# 구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 네 개의 문과 몬스터
 
-연구소 식구들의 격투 대회를 따라가며 살아 있는 포즈의 원리 열한 가지를 배우는 해설 사이트입니다.
+연구소 식구끼리 대련하고 관 끝마다 몬스터와 싸우며 살아 있는 포즈의 원리 열한 가지를 배우는 해설 사이트입니다.
 
 - 사이트: https://adminmrobo.github.io/drawing_lab_18/
 - 글 · 안상선 ((주)M-Robo 대표) · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
@@ -13,6 +13,15 @@
 | 4관 빛나는 몸 | 10 필살기 · 11 마법 · 12 실패 실험실 |
 | 마지막 장 | 13 실전 연습장(포즈 교정소 · 실루엣 대기실 · 필살기 문장 공방 · 진단 데스크) |
 
+## 역할
+| 역할 | 인물 |
+|---|---|
+| 파티원 | 하루 · 시아 · 모아 · 작화선생 · 박사 |
+| 몬스터 | 주판봇(1관·3관) · 초파리(2관) · 둘의 합체(최종) |
+| NPC | X1 길 안내·상점 · X2 원리 담당 · X3 회복소 |
+
+몬스터 전투는 3·6·9·12부 끝에 있습니다(`build/boss.py`, `build/js_boss.js`).
+
 ## 다시 만들기
 ```
 python3 build/make_requests.py   # 그림 요청 docs/gpt_jobs/jobs.jsonl
@@ -22,6 +31,7 @@ python3 build/make_og.py         # 공유 미리보기
 python3 -m http.server 8765 &    # 아래 두 점검에 필요
 python3 build/check_pages.py     # 390·1280px 넘침, 오류
 python3 build/check_missions.py  # 연습장 미션 판정
+python3 build/check_boss.py      # 몬스터 전투 판정
 ```
 - 본문: `build/content_a.py`(1~4부) · `content_b.py`(5~8부) · `content_c.py`(9~12부)
 - 격투 인형 엔진: `build/js_fig.js`, 실험: `js_panels1.js`·`js_panels2.js`, 연습장: `js_practice.js`

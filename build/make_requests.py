@@ -16,15 +16,18 @@ CH = {
  "moa": "Moa (adult intern in her twenties, waist-long ash-beige wavy hair, EXACTLY ONE white frilled headband and EXACTLY ONE white ribbon over her LEFT ear (viewer's right side), round amber eyes)",
  "teacher": "the Drawing Teacher (adult woman in her late thirties, chin-length dark navy bob, a yellow pencil tucked behind her LEFT ear (viewer's right side), gray eyes, mature calm face)",
  "doctor": "the Professor (adult man in his thirties, dark charcoal spiky hair with ONE white streak at the front and a short ponytail, very thick black eyebrows, teal rectangular glasses)",
+ "flym": "the monster Fruit Fly (a big playful boss-monster version, about twice a person's height, of the same cartoon fruit fly: large glowing red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables like a mane, tattered white lab coat like a cape, translucent wings; mischievous, not gory or horrifying)",
+ "botm": "the monster AbaBot (a big playful boss-monster version, about twice a person's height, of the same boxy beige retro CRT-monitor robot: dark green screen face with sly mint pixel eyes, short antenna topped with a red-brown abacus bead, abacus-frame shoulder armor, thick gray segmented arms, tank treads; mischievous, not horrifying)",
+ "boss": "the combined final boss (the monster Fruit Fly riding on the shoulders of the armored monster AbaBot, its colorful cables plugged into the robot's antenna and abacus armor, wings spread; playful and imposing, not horrifying)",
  "fly": "the Fruit Fly researcher (tiny cartoon fruit fly, large red compound eyes, retro dark blue helmet with a yellow-white stripe, colorful dangling cables, tiny white lab coat, translucent wings)",
  "bot": "AbaBot (boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes, short antenna topped with a red-brown abacus bead, gray segmented arms, small tank treads)",
- "judges": "three small cute dark navy silhouette judges with white dot eyes (one with a pink side-ponytail bow, one with a beret and teal round glasses, one with a cat-ear hood and yellow pompoms) holding blank score paddles"}
+ "npc": "the three villagers X, small cute dark navy silhouette characters with white dot eyes (one with a pink side-ponytail bow, one with a beret and teal round glasses, one with a cat-ear hood and yellow pompoms) holding small blank wooden signs"}
 OUT = {"haru": "a lavender martial-arts jacket over a white T-shirt, loose white training pants and a navy belt, barefoot, small padded open-finger gloves",
        "sia": "a black martial-arts jacket with wide sleeves, loose charcoal training pants and a long light-gray sash, barefoot, small padded open-finger gloves",
        "moa": "a camel-colored martial-arts jacket over a white T-shirt, loose cream training pants and a red-and-navy plaid belt, barefoot, small padded open-finger gloves",
        "teacher": "a gray martial-arts jacket with rolled-up sleeves, wide dark navy training pants and a mustard-yellow belt, barefoot, small padded open-finger gloves",
        "doctor": "a white martial-arts uniform with a black belt, barefoot, small padded open-finger gloves"}
-REFS = {"haru": ["haru_anime_base.png", "haru_sheet.png"], "sia": ["sia_anime_base.png", "sia_sheet.png"], "moa": ["moa_anime_base.png", "moa_sheet.png"], "teacher": ["teacher_sheet.png"], "doctor": ["doctor_full.png", "doctor_bust.png"], "fly": ["fruitfly_sprites_6.png"], "bot": ["jupanbot_ref_genspark_v0.png"], "judges": []}
+REFS = {"haru": ["haru_anime_base.png", "haru_sheet.png"], "sia": ["sia_anime_base.png", "sia_sheet.png"], "moa": ["moa_anime_base.png", "moa_sheet.png"], "teacher": ["teacher_sheet.png"], "doctor": ["doctor_full.png", "doctor_bust.png"], "fly": ["fruitfly_sprites_6.png"], "bot": ["jupanbot_ref_genspark_v0.png"], "npc": ["npc_x123.png"], "botm": [], "flym": [], "boss": []}
 AGE = {"haru": "Haru, Sia and Moa are women in their twenties", "teacher": "the Drawing Teacher is a woman in her late thirties", "doctor": "the Professor is a man in his thirties"}
 def base(who):
     ages = [AGE["haru"]] if set(who) & {"haru", "sia", "moa"} else []
@@ -42,6 +45,7 @@ def rf(who, pix=False):
     for k in who:
         if k in OUT and not pix:
             r.append(f"out:ref_{k}_fight"); r += ["refs/" + x for x in (REFS[k][:1] if len(who) < 4 else [])]
+        elif k in MON: r.append(f"out:ref_{k}")
         elif k in OUT:
             r.append(f"out:ref_{k}_fight")
         else:
@@ -52,13 +56,16 @@ def scene(who, en, ar, bg="Plain bright white or off-white background with only 
     if "dark background" in en: bg = "Keep the background as described above."
     elif any(w in en for w in ("gym", "ramp", "window", "screen")): bg = "Keep the background simple and bright."
     return f"{head}\n{ANI}\n{who_lines(who)}\nScene: {en}.\n{bg}\n{base(who)}"
+MON = {"botm": ["jupanbot_ref_genspark_v0.png"], "flym": ["fruitfly_sprites_6.png"], "boss": []}
 KO = {"haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생", "doctor": "박사"}
 for k in OUT:
     add(f"ref_{k}_fight", "(참고용)", "대회 의상 설정 시트", f"{KO[k]} — 격투 대회 의상 설정 시트", f"Character outfit sheet, wide 16:9.\n{ANI.replace(', tournament outfit', '')}\n{who_lines([k])}\nLayout: the same character shown three times side by side on a plain white background: full-body front view, full-body back view, and a relaxed three-quarter fighting stance. Keep face, hair and accessories exactly as in the reference; only the outfit is new.\n{base([k])}", ["refs/" + r for r in REFS[k]], "16/9")
+for k, t in (("botm", "몬스터 주판봇"), ("flym", "몬스터 초파리"), ("boss", "합체한 최종 보스")):
+    add(f"ref_{k}", "(참고용)", "몬스터 설정 시트", f"{t} — 설정 시트", f"Monster design sheet, wide 16:9.\nArt style: high-quality anime illustration, clean confident lineart, two-tone cel shading.\nCharacter: {CH[k]}.\nKeep the recognizable design of the attached reference; only the size, armor and mood are new.\nLayout: the same monster shown twice on a plain white background: front view and three-quarter action pose.\nFriendly game monster for a teaching page: no blood, no gore, no real weapons.\nNot resembling any famous character; no text, letters, numbers or logos in the image.", (["out:ref_botm", "out:ref_flym"] if k == "boss" else ["refs/" + r for r in MON[k]]), "16/9")
 def cover(key, page, part, alt, who, en):
     add(key, page, part, alt, f"Website top cover illustration, wide 16:9.\n{PIX}\n{who_lines(who)}\nScene: {en.rstrip('.')}.\nComposition: every face and hand inside the central safe area (12% margin left and right, 10% top, 18% bottom).\n{base(who)}", rf(who, True), "16/9")
-cover("cover_index", "index.html", "목차 표지", "제1회 연구소 격투 대회 · 매트 위에 모인 하루·시아·모아·작화선생·박사와 심판 초파리, 중계석의 주판봇", ["haru", "sia", "moa", "teacher", "doctor", "fly", "bot"],
-      "The opening of the friendly laboratory fighting tournament: Haru, Sia, Moa, the Drawing Teacher and the Professor stand on the blue mat, each in a different dynamic fighting pose; the Fruit Fly referee hovers in the middle with a tiny blank flag; AbaBot sits at a commentary desk; colorful plain bunting")
+cover("cover_index", "index.html", "목차 표지", "네 개의 문과 몬스터 · 하루·시아·모아·작화선생·박사와 맞은편의 몬스터 주판봇·초파리", ["haru", "sia", "moa", "teacher", "doctor", "botm", "flym"],
+      "A bright underground laboratory arena with four big round gates: on the left Haru, Sia, Moa, the Drawing Teacher and the Professor stand as a hero party on the blue mat, each in a different dynamic fighting pose; on the right the two playful boss monsters AbaBot and the Fruit Fly loom over them")
 for P in PARTS:
     f, n = P["file"], P["no"]
     cover(P["cover_key"], f, f"{n}부 표지", P["cover_cap"], P["cover_who"], P["cover_en"])
@@ -72,12 +79,15 @@ for P in PARTS:
     if P["match"]:
         alt, who, en = P["match"]
         add(f"match_{n:02d}", f, f"{n}부 오늘의 대련", alt, scene(who, en, "16/9"), rf(who), "16/9")
+from boss import BOSS
+for n, b in BOSS.items():
+    alt, who, en = b["img"]; add(f"boss_{n:02d}", PARTS[n - 1]["file"], f"{n}부 몬스터 전투", alt, scene(who, en, "16/9"), rf(who), "16/9")
 for x in P12["fails"]:
     add(x["key"], P12["file"], x["title"], x["alt"], scene(x["who"], x["en"] + " (an intentional drawing mistake for a teaching page; keep this mistake clearly visible)", x["ar"]), rf(x["who"]), x["ar"])
     add(x["fix_key"], P12["file"], x["title"] + " 고친 그림", x["fix_alt"], scene(x["who"], x["fixen"], x["ar"]) + "\n" + x["fix"], rf(x["who"]), x["ar"])
 p8 = PROMPTS["f8_fail"]; p8["prompt"] = p8["prompt"].replace("over her LEFT ear (viewer's right side), round", "over her RIGHT ear (viewer's left side), round")
-cover("cover_13", "practice/index.html", "13부 표지", "대회 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣", ["haru", "bot", "teacher", "fly"],
-      "The day after the tournament, a practice hall with four corners: Haru gently adjusts AbaBot's stiff arms into a fighting stance; behind a white screen the Drawing Teacher's silhouette poses; a desk with colored strips of paper; the Fruit Fly holds a blank checklist")
+cover("cover_13", "practice/index.html", "13부 표지", "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣", ["haru", "bot", "teacher", "fly"],
+      "The day after the final battle, a practice hall with four corners: Haru gently adjusts AbaBot's stiff arms into a fighting stance; behind a white screen the Drawing Teacher's silhouette poses; a desk with colored strips of paper; the Fruit Fly holds a blank checklist")
 if __name__ == "__main__":
     D = os.path.join(ROOT, "docs", "gpt_jobs"); os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, "jobs.jsonl"), "w") as fh:

@@ -160,7 +160,7 @@ P.p1_1=function(h){panelOf(h,PW,PH,function(s,v){var L=v.w==='L';floor(s,GY);
   ktxt(s,330,60,'파랑 = 어깨선 '+num(v.sh,0)+'°',{fill:C.blue,weight:'bold'});ktxt(s,330,84,'분홍 = 골반선 '+num(v.hp,0)+'°',{fill:BC.guide,weight:'bold'});
   okRow(s,330,130,'무게 실은 쪽 골반이 올라감',side);okRow(s,330,156,'어깨선이 골반선과 반대',v.sh*v.hp<0);okRow(s,330,182,'두 선의 차이 8° 이상',Math.abs(v.sh-v.hp)>=8);
   bar(s,330,230,150,'두 선이 벌어진 정도',Math.abs(v.sh-v.hp),0,30,[8,22],f2(Math.abs(v.sh-v.hp),0)+'°');
-  return opp&&side?'<b>콘트라포스토 완성</b> — 무게를 실은 '+(L?'왼쪽':'오른쪽')+' 골반이 올라가고 어깨는 반대로 내려갔습니다. (화면에서 본 왼쪽·오른쪽)':v.sh===0&&v.hp===0?'두 선이 모두 수평입니다. <b>주판봇의 차렷 자세</b>와 같습니다.':side?'골반은 맞았습니다. 이제 어깨선을 반대로 기울여 보세요.':'무게를 실은 쪽 골반이 올라가야 합니다. 분홍 선부터 맞춰 보세요.';});};
+  return opp&&side?'<b>콘트라포스토 완성</b> — 무게를 실은 '+(L?'왼쪽':'오른쪽')+' 골반이 올라가고 어깨는 반대로 내려갔습니다. (화면에서 본 왼쪽·오른쪽)':v.sh===0&&v.hp===0?'두 선이 모두 수평입니다. <b>몬스터 주판봇의 차렷 저주</b>에 걸린 모습입니다.':side?'골반은 맞았습니다. 이제 어깨선을 반대로 기울여 보세요.':'무게를 실은 쪽 골반이 올라가야 합니다. 분홍 선부터 맞춰 보세요.';});};
 P.p1_2=function(h){panelOf(h,PW,PH,function(s,v){var cx=170,w=v.w,hh=90,y1=90,y2=y1+hh;var k=2;
   function bx(cy,a,wd,ht,col){var q=[[-wd/2,-ht/2],[wd/2,-ht/2],[wd/2,ht/2],[-wd/2,ht/2]].map(function(z){var r=rotv(z[0],z[1],a);return [cx+r[0],cy+r[1]];});var o=[16,-10];poly(s,[q[1],[q[1][0]+o[0],q[1][1]+o[1]],[q[2][0]+o[0],q[2][1]+o[1]],q[2]],BC.boxd);poly(s,[q[0],q[1],[q[1][0]+o[0],q[1][1]+o[1]],[q[0][0]+o[0],q[0][1]+o[1]]],'#f7fafd');poly(s,q,col);return q;}
   var A=bx(90,v.a,w*k*1.5,84,'#e4dcf7'),B=bx(236,-v.b,w*k*1.4,60,'#fbe3ec');
@@ -399,7 +399,7 @@ function guess(){var S=document.getElementById('guess');if(!S)return;var r=rng(D
   box.querySelectorAll('[data-e]').forEach(function(b){b.addEventListener('click',function(){if(lock)return;touched=true;if(b.dataset.e===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');lock=true;draw(false);setTimeout(next,600);}else{streak=0;wrong++;b.classList.add('no');}upd();});});
   function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['연속 정답',streak,streak>=3],['맞힌 종류',n+' / 8',n>=6],['맞힘',right,right>=5],['틀림',wrong,wrong===0]]);if(touched)missions(S.querySelector('.missions'),[streak>=3,n>=6,right>=5&&wrong===0],true);
     var s2=sv(S,'.g2',360,200,'맞힌 포즈');GPK.forEach(function(e,i){var x=12+(i%4)*86,y=20+Math.floor(i/4)*80;el('rect',{x:x,y:y,width:80,height:66,rx:7,fill:seen[e]?'#e8f6ec':'#f2f4f7',stroke:seen[e]?C.green:'#d5dbe2'},s2);wtxt(s2,x+6,y+26,GP[e][0],6,17,{size:12,fill:C.ink});});
-    say(S.querySelector('.talk'),[['doctor','e10','박사','막 뒤에 누군가 있다. 검은 모양만 보고 무슨 동작인지 맞혀 보자.'],['teacher','e10','작화선생','팔과 몸 사이의 빈 곳을 먼저 보세요. 맞히면 막이 걷힙니다.'],['x1','e09','평가단 X1','얼굴이 없어도 읽히면 좋은 포즈예요.']]);}
+    say(S.querySelector('.talk'),[['doctor','e10','박사','막 뒤에 누군가 있다. 검은 모양만 보고 무슨 동작인지 맞혀 보자.'],['teacher','e10','작화선생','팔과 몸 사이의 빈 곳을 먼저 보세요. 맞히면 막이 걷힙니다.'],['x1','e09','NPC X1','얼굴이 없어도 읽히면 좋은 포즈예요.']]);}
   next();}
 /* 필살기 문장 공방 */
 var XK=['who','tilt','time','pers','weight','flow','fx'],XN={who:'인물·고정값',tilt:'① 기울기',time:'② 순간',pers:'③ 원근',weight:'④ 무게',flow:'⑤ 흐름·표정',fx:'⑥ 효과'};
@@ -429,11 +429,27 @@ function desk(){var S=document.getElementById('desk');if(!S)return;var cur=0,str
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=DESK_CA[k];b.addEventListener('click',function(){if(lock)return;touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');lock=true;setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});upd();}
   function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['연속 정답',streak,streak>=3],['맞힌 종류',n+' / 8',n===8],['맞힘',right,right>0],['틀림',wrong,wrong===0]]);if(touched)missions(S.querySelector('.missions'),[streak>=3,n===8,right>=5&&wrong===0],true);
     var s=sv(S,'.g2',360,200,'맞힌 실패 종류');DESK_CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:C.ink});});
-    var s1=sv(S,'.g1',400,310,'증상 그림');floor(s1,290,400);failFig(s1,200,290,34,cur,false);say(S.querySelector('.talk'),[['doctor','e10','박사','순서: ① 기울기·곡선 → ② 관절·원근 → ③ 무게 → ④ 흐름·감정 → ⑤ 효과·고정값.'],['sia','e10','시아','연속 '+streak+'개, 맞힌 종류 '+n+' / 8이에요.'],['x2','e09','평가단 X2',wrong?'틀린 것은 12부 실패 카드에서 다시 보세요.':'아직 틀린 게 없어요!']]);}
+    var s1=sv(S,'.g1',400,310,'증상 그림');floor(s1,290,400);failFig(s1,200,290,34,cur,false);say(S.querySelector('.talk'),[['doctor','e10','박사','순서: ① 기울기·곡선 → ② 관절·원근 → ③ 무게 → ④ 흐름·감정 → ⑤ 효과·고정값.'],['sia','e10','시아','연속 '+streak+'개, 맞힌 종류 '+n+' / 8이에요.'],['x2','e09','NPC X2',wrong?'틀린 것은 12부 실패 카드에서 다시 보세요.':'아직 틀린 게 없어요!']]);}
   next();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(!b)return;var t=b.parentNode.querySelector('pre').textContent;function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='복사하기';},1400);}
   function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(x){b.textContent='직접 선택해 복사해 주세요';}a.remove();}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(ok,old);else old();});
+
+/* ===== 몬스터 전투: 공격 그림을 보고 원리를 골라 받아친다. 틀리면 회복소가 되살려 준다 ===== */
+function bossFig(s,f){floor(s,250,320);var G=250,H=30,X=160;if(typeof f==='number'){failFig(s,X,G,H,f,true);return;}
+  if(f==='bend'){fighter(s,{x:X-14,H:H,gy:G,who:'sia',lean:46,la:[10,4],ra:[16,8],ll:[-3,-2],rl:[3,2],face:'calm'});el('circle',{cx:X-14,cy:G-H*3.5,r:20,fill:'none',stroke:C.red,'stroke-width':2.8,'stroke-dasharray':'6 4'},s);}
+  if(f==='blob')fighter(s,{x:X,H:H,gy:G,who:'haru',sil:true,la:[14,95],ra:[-14,-95],ll:[-3,-2],rl:[3,2]});
+  if(f==='end'){fighter(s,pz('punch',{x:X-20,H:H,gy:G,who:'haru',face:'shout'}));el('rect',{x:14,y:16,width:292,height:246,fill:'none',stroke:'#b9c3cf','stroke-width':8,rx:4},s);}}
+function bosses(){document.querySelectorAll('.boss').forEach(function(b){var R=JSON.parse(b.getAttribute('data-rounds')),N=R.length,r=0,hp=N,heart=3;var q=function(c){return b.querySelector(c);};var log=q('.blog'),op=q('.opts'),next=q('.bnext');
+  function bars(){q('.hpv i').style.width=(100*hp/N)+'%';q('.hpt').textContent='체력 '+hp+' / '+N;q('.hearts').textContent='♥♥♥'.slice(0,heart)+'♡♡♡'.slice(0,3-heart);q('.hearts').setAttribute('aria-label','우리 편 하트 '+heart+'개');}
+  function hit(){var m=q('.mon');m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');}
+  function round(){var o=R[r];bossFig(svgOf(q('.bfig'),320,280,'몬스터의 공격 그림'),o.fig);q('.atk').textContent='공격 '+(r+1)+' — '+o.atk;log.innerHTML='';next.hidden=true;op.innerHTML='';
+    o.opts.forEach(function(t,i){var bt=document.createElement('button');bt.type='button';bt.textContent=t;bt.addEventListener('click',function(){if(bt.disabled)return;
+      if(i===o.ans){bt.classList.add('ok');op.querySelectorAll('button').forEach(function(x){x.disabled=true;});hp--;hit();bars();log.innerHTML='<b>받아치기 성공!</b> '+o.ok;if(r<N-1){next.hidden=false;next.textContent='다음 공격 →';}else win();}
+      else{bt.classList.add('no');bt.disabled=true;heart--;if(heart<=0){heart=3;bars();log.innerHTML='<b>X3의 회복소</b> — 하트를 모두 채웠어요. 천천히 다시 해 봐요. '+o.no;}else{bars();log.innerHTML='<b>막지 못했습니다.</b> '+o.no;}log.innerHTML+=' <a href="'+o.link[0]+'">'+o.link[1]+' 다시 보기</a>';}});op.appendChild(bt);});}
+  function win(){b.classList.add('won');q('.bwin').hidden=false;next.hidden=false;next.textContent='다시 싸우기';}
+  next.addEventListener('click',function(){if(r<N-1)r++;else{r=0;hp=N;heart=3;b.classList.remove('won');q('.bwin').hidden=true;bars();}round();});
+  bars();round();});}
 
 /* ===================== 퀴즈·지식 색인·꾸러미 ===================== */
 function quiz(q){var ans=+q.getAttribute('data-ans');var fb=q.querySelector('.fb');var OK=q.querySelector('.qok'),NO=q.querySelector('.qno');q.querySelectorAll('.opts button').forEach(function(b,i){b.addEventListener('click',function(){q.querySelectorAll('.opts button').forEach(function(x){x.classList.remove('ok','no');});b.classList.add(i===ans?'ok':'no');fb.innerHTML=i===ans?'⭕ '+OK.innerHTML:'❌ '+NO.innerHTML;});});}
@@ -456,7 +472,7 @@ function kg(){var raw=document.getElementById('kg-raw');var mount=document.getEl
     if(x==='ris')dl(base+'.ris',refs.map(function(r){return 'TY  - GEN\nTI  - '+r.title+'\nAU  - '+r.author+'\nPY  - '+r.year+'\nN1  - '+(r.note||'')+'\nER  - ';}).join('\n'));});});}
 
 function boot(){document.querySelectorAll('[data-panel]').forEach(function(h){var k=h.getAttribute('data-panel');if(P[k]){try{P[k](h);}catch(e){h.textContent='실험을 불러오지 못했습니다.';if(window.console)console.warn(k,e);}}});
-  document.querySelectorAll('.quiz').forEach(quiz);kg();practice();
+  document.querySelectorAll('.quiz').forEach(quiz);kg();practice();bosses();
   var pr=document.getElementById('prog');if(pr)window.addEventListener('scroll',function(){var d=document.documentElement;pr.style.width=(100*d.scrollTop/Math.max(1,d.scrollHeight-d.clientHeight))+'%';},{passive:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
