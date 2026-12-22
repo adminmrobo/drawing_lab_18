@@ -35,18 +35,21 @@ function fpts(o){var H=o.H||34,x=o.x,y=o.y==null?200:o.y,lean=o.lean||0;var up=f
   P_.com=comOf(P_);return P_;}
 var MASS=[['hd',0.081],['tr',0.497],['la',0.05],['ra',0.05],['ll',0.161],['rl',0.161]];
 function comOf(p){var X=0,Y=0;function ad(q,m){X+=q[0]*m;Y+=q[1]*m;}ad(p.hd,0.081);ad(md(p.ch,p.pel,0.5),0.497);['la','ra'].forEach(function(k){ad(md(p[k][0],p[k][1],0.44),0.028);ad(md(p[k][1],p[k][2],0.68),0.022);});['ll','rl'].forEach(function(k){ad(md(p[k][0],p[k][1],0.43),0.1);ad(md(p[k][1],p[k][2],0.61),0.061);});return [X,Y];}
+/* 굵기가 점점 변하는 팔다리: 선을 먼저, 살을 나중에 그려 한 덩어리로 보이게 한다 */
+function tlimb(g,pts,ws,fill,st){[1,0].forEach(function(k){for(var i=0;i<pts.length;i++){el('circle',{cx:pts[i][0],cy:pts[i][1],r:ws[i]/2+k*1.9,fill:k?st:fill},g);if(i<pts.length-1){var a=pts[i],b=pts[i+1],t=Math.atan2(b[1]-a[1],b[0]-a[0]),nx=-Math.sin(t),ny=Math.cos(t),p=ws[i]/2+k*1.9,q=ws[i+1]/2+k*1.9;poly(g,[[a[0]+nx*p,a[1]+ny*p],[b[0]+nx*q,b[1]+ny*q],[b[0]-nx*q,b[1]-ny*q],[a[0]-nx*p,a[1]-ny*p]],k?st:fill,'none',0);}}});}
 function footShape(s,a,H,dir,fill,st){el('path',{d:'M'+P2(a[0]-H*0.14*dir,a[1]-H*0.05)+' L'+P2(a[0]+H*0.12*dir,a[1]-H*0.05)+' Q'+P2(a[0]+H*0.5*dir,a[1]+H*0.06)+' '+P2(a[0]+H*0.5*dir,a[1]+H*0.2)+' L'+P2(a[0]-H*0.18*dir,a[1]+H*0.2)+'Z',fill:fill,stroke:st,'stroke-width':1.7,'stroke-linejoin':'round'},s);}
 function fighter(s,o){var p=fpts(o),H=p.H,W=WHO[o.who||''],sil=o.sil,st=sil?(o.silc||BC.sil):BC.line,g=el('g',{opacity:o.op==null?1:o.op},s);var F=function(c){return sil?(o.silc||BC.sil):c;};
   var bk=o.back||[],aw=H*0.27,lw=H*0.36;var fd=o.fd||{};
   if(W.long){var hl=(o.hl||1.9)*H,hf=o.hf==null?0:o.hf;var r=[p.hd[0],p.hd[1]-H*0.25],e=pol(r,hl,hf),m=pol(r,hl*0.5,hf*0.7),n=hf>=0?1:-1;var q=pol([0,0],H*0.36,hf*0.7+90);
     el('path',{d:'M'+P2(r[0]-H*0.36,r[1])+' Q'+P2(m[0]-q[0],m[1]-q[1])+' '+P2(e[0]-q[0]*0.5,e[1]-q[1]*0.5)+' L'+P2(e[0]+q[0]*0.4,e[1]+q[1]*0.4)+' Q'+P2(m[0]+q[0],m[1]+q[1])+' '+P2(r[0]+H*0.36,r[1])+'Z',fill:F(W.hair),stroke:st,'stroke-width':1.6,'stroke-linejoin':'round'},g);}
+  var fem=o.who==='haru'||o.who==='sia'||o.who==='moa'||o.who==='teacher';
   function arm(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k];taper(g,L[0],L[1],aw*z[0],aw*z[1],F(W.top),sil);taper(g,L[1],L[2],aw*z[1],aw*z[2],F(W.top),sil);fist(g,L[2],H*0.2*z[3],F(BC.skin),st,o.open&&o.open[k]);return;}
-    cap(g,[L[0],L[1],L[2]],aw,F(W.top),st);var hc=md(L[2],L[3],0.6);fist(g,hc,H*0.17,F(BC.skin),st,o.open&&o.open[k]);}
+    if(fem)tlimb(g,[L[0],md(L[0],L[1],.5),L[1],md(L[1],L[2],.3),L[2]],[H*.27,H*.245,H*.2,H*.21,H*.15],F(W.top),st);else cap(g,[L[0],L[1],L[2]],aw,F(W.top),st);var hc=md(L[2],L[3],0.6);fist(g,hc,H*0.17,F(BC.skin),st,o.open&&o.open[k]);}
   function leg(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k];taper(g,L[0],L[1],lw*z[0],lw*z[1],F(W.bot),sil);taper(g,L[1],L[2],lw*z[1],lw*z[2],F(W.bot),sil);el('ellipse',{cx:L[2][0],cy:L[2][1],rx:H*0.2*z[3],ry:H*0.3*z[3],fill:F(BC.skin),stroke:st,'stroke-width':1.8},g);return;}
-    cap(g,[L[0],L[1],L[2]],lw,F(W.bot),st);footShape(g,L[2],H,fd[k]||(k==='ll'?-1:1),F(BC.skin),st);}
+    if(fem)tlimb(g,[L[0],md(L[0],L[1],.4),L[1],md(L[1],L[2],.3),L[2]],[H*.5,H*.46,H*.31,H*.32,H*.18],F(W.bot),st);else cap(g,[L[0],L[1],L[2]],lw,F(W.bot),st);footShape(g,L[2],H,fd[k]||(k==='ll'?-1:1),F(BC.skin),st);}
   var hd_=o.hide||[];bk.forEach(function(k){if(hd_.indexOf(k)>=0)return;if(k[1]==='l')leg(k);else arm(k);});['ll','rl'].forEach(function(k){if(bk.indexOf(k)<0)leg(k);});
-  var cv=(o.curve||0)*H;var wl=md(p.sL,p.hL,0.62),wr=md(p.sR,p.hR,0.62);var ww=H*0.1;
-  el('path',{d:'M'+P2(p.sL[0],p.sL[1])+' L'+P2(p.sR[0],p.sR[1])+' Q'+P2(wr[0]-ww+cv,wr[1])+' '+P2(p.hR[0]+H*0.14,p.hR[1]+H*0.08)+' L'+P2(p.hL[0]-H*0.14,p.hL[1]+H*0.08)+' Q'+P2(wl[0]+ww+cv,wl[1])+' '+P2(p.sL[0],p.sL[1])+'Z',fill:F(W.top),stroke:st,'stroke-width':2,'stroke-linejoin':'round'},g);
+  var cv=(o.curve||0)*H;var wl=md(p.sL,p.hL,0.62),wr=md(p.sR,p.hR,0.62);var ww=H*(fem?0.2:0.1),hx=H*(fem?0.23:0.14);
+  el('path',{d:'M'+P2(p.sL[0],p.sL[1])+' L'+P2(p.sR[0],p.sR[1])+' Q'+P2(wr[0]-ww+cv,wr[1])+' '+P2(p.hR[0]+hx,p.hR[1]+H*0.1)+' L'+P2(p.hL[0]-hx,p.hL[1]+H*0.1)+' Q'+P2(wl[0]+ww+cv,wl[1])+' '+P2(p.sL[0],p.sL[1])+'Z',fill:F(W.top),stroke:st,'stroke-width':2,'stroke-linejoin':'round'},g);
   if(!sil){var bl=md(p.hL,p.sL,0.16),br=md(p.hR,p.sR,0.16);cap(g,[[bl[0]+cv*0.3,bl[1]],[br[0]+cv*0.3,br[1]]],H*0.13,W.belt,W.belt,0);var nk=md(p.sL,p.sR,0.5),cc=md(p.ch,p.pel,0.45);pth(g,'M'+P2(nk[0]-H*0.18,nk[1])+' L'+P2(cc[0]+cv*0.6,cc[1])+' L'+P2(nk[0]+H*0.18,nk[1]),{w:1.4,stroke:'#7b8592'});}
   ['la','ra'].forEach(function(k){if(bk.indexOf(k)<0)arm(k);});
   cap(g,[md(p.ch,p.nk,0.3),p.nk],H*0.24,F(BC.skin),st,1.5);

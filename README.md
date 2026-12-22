@@ -22,6 +22,11 @@
 
 몬스터 전투는 3·6·9·12부 끝에 있습니다(`build/boss.py`, `build/js_boss.js`).
 
+## 포즈 구조도
+[poses.html](https://adminmrobo.github.io/drawing_lab_18/poses.html) — 여성 실측 비율(ANSUR II 2012 여성 평균)의 입체 인형과 관절점 17개 뼈대. 주요 자세 28개와 이어지는 동작 5가지를 돌려 보고 PNG·JSON으로 내려받습니다.
+- 자세 값 `build/js_poses.js` · 엔진 `build/js_pose3d.js` · 화면 `build/js_viewer.js` · 이름과 문장 `build/poses.py`
+- 자세를 고치면 `python3 build/make_pose.py`(로컬 서버 8765 필요) 다음에 `build.py`
+
 ## 다시 만들기
 ```
 python3 build/make_requests.py   # 그림 요청 docs/gpt_jobs/jobs.jsonl

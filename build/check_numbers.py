@@ -20,4 +20,8 @@ chk("효과선 20", 20 * 4 / 360, .22, .003); chk("효과선 52", 52 * 4 / 360, 
 W = {1: (27, 19), 2: (26, 23), 3: (27, 24), 4: (27, 23), 5: (28, 25), 6: (28, 27), 7: (28, 26), 8: (28, 27), 9: (25, 26), 10: (28, 26), 11: (28, 28), 12: (13, 28)}
 for P in PARTS: chk(f"{P['no']}부 점수", sum(P["judge"]["a"][1]), W[P["no"]][0]); chk(f"{P['no']}부 점수 b", sum(P["judge"]["b"][1]), W[P["no"]][1])
 chk("결승 합계 하루", 25 + 28, 53); chk("결승 합계 시아", 26 + 26, 52)
+import re
+_b = dict(re.findall(r"(\w+):([.\d]+)", re.search(r"var B=\{(.*?)\}", open(os.path.join(os.path.dirname(__file__), "js_pose3d.js")).read()).group(1)))
+for n, cm in dict(ua=31.12, fa=24.13, hand=18.11, foot=24.63, ank=6.27).items(): chk("인형 " + n, float(_b[n]), cm / 162.85, .001)
+chk("인형 다리", float(_b["th"]) + float(_b["sh"]) + float(_b["ank"]), 84.54 / 162.85, .001); chk("인형 무릎", float(_b["sh"]) + float(_b["ank"]), (44.90 + 43.78) / 2 / 162.85, .001)
 print("숫자 검산 통과" if ok else "숫자 검산 실패"); sys.exit(not ok)

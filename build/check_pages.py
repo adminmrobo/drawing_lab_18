@@ -1,7 +1,7 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 import os,glob
-PAGES=["index.html"]+sorted(os.path.basename(f) for f in glob.glob(os.path.join(os.path.dirname(__file__),"..","[01]*_*.html")))+["practice/index.html"]
+PAGES=["index.html","poses.html"]+sorted(os.path.basename(f) for f in glob.glob(os.path.join(os.path.dirname(__file__),"..","[01]*_*.html")))+["practice/index.html"]
 async def main(shots=False):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])

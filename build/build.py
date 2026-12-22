@@ -141,6 +141,18 @@ def mathbox(m):
 <table><thead><tr><th>식 조각</th><th>뜻</th></tr></thead><tbody>{pcs}</tbody></table>
 <div class="q">{face('haru','e16')}<div><b>조수</b> {E(m['comment'])}</div></div></div>"""
 
+from poses import POSES, BY_STEP, RATIO, prompt as pose_prompt
+PINFO = json.load(open(os.path.join(ROOT, "assets", "pose", "poses.json")))["poses"] if os.path.exists(os.path.join(ROOT, "assets", "pose", "poses.json")) else {}
+def pose_num(k):
+    i = PINFO[k]["info"]; d = lambda a: "옆모습이라 재지 않음" if a is None else "수평" if a == 0 else f"{'오른쪽' if a > 0 else '왼쪽'}이 {abs(a)}° 높음"
+    c = "공중" if i["air"] else "디딘 곳 안" if i["ins"] else "디딘 곳 밖"
+    return f"화면에서 어깨선 {d(i['sh'])} · 골반선 {d(i['hp'])} · 중심선 {c}"
+def pose_box(step_key):
+    ks = BY_STEP.get(step_key)
+    if not ks: return ""
+    rows = "".join(f'''<div class="poserow"><img src="assets/pose/{k}.webp" alt="{E(POSES[k][0])} — 여성 비율의 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(POSES[k][0])} — 관절점 17개를 이은 뼈대" width="600" height="800" loading="lazy"><div><b>{E(POSES[k][0])}</b><ul>{"".join(f"<li>{E(x)}</li>" for x in POSES[k][4])}</ul><p class="muted">{E(pose_num(k))}</p><p><a href="poses.html#{k}">돌려 보고 내려받기 →</a></p></div></div>''' for k in ks)
+    return f'<div class="posebox"><h4>포즈 구조도</h4>{rows}</div>'
+
 def step(P, i, s):
     no = P["no"]
     labels = ["무엇이 문제인가", "그냥 하면 막히는 곳", "이렇게 푼다"]
@@ -161,6 +173,7 @@ def step(P, i, s):
 {panel(no, i, s['panel'])}
 <div class="solve"><h4>풀이</h4>{solve}</div>
 {img}
+{pose_box(s['key'])}
 <div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(s['ai'][0])}</p><details class="code"><summary>답 보기</summary><p>{E(s['ai'][1])}</p></details></div>
 <div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>
 {quiz(q[0], q[1], q[2], q[3], q[4])}
@@ -315,7 +328,7 @@ def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
     d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
     s = head(t, d, "og_index.jpg", "index.html")
-    s += nav([("#parts", "편 목록"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("#parts", "편 목록"), ("poses.html", "포즈 구조도"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
@@ -331,6 +344,7 @@ def build_index():
 <section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
+<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 돌려 보고, 이어지는 동작을 재생하고, 참고 그림으로 저장합니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a></p></div></div></div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
 <p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
@@ -346,6 +360,51 @@ def build_index():
 """
     s += kg_block("index", list(PG.values())) + footer()
     open(os.path.join(ROOT, "index.html"), "w").write(s)
+
+def build_poses():
+    t = f"{SERIES} — 포즈 구조도"
+    s = head(t, "여성 실측 비율로 만든 입체 인형과 관절점 17개 뼈대로 주요 자세와 이어지는 동작을 돌려 보고 내려받습니다.", "og_index.jpg", "poses.html")
+    s += nav([("#pv", "돌려 보기"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법")])
+    picks = ""
+    for n in range(1, 12): picks += f"<b>{n}부</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
+    seq = "".join(f'<button type="button" data-q="{i}">{x}</button>' for i, x in enumerate(["정권 지르기", "옆차기", "피하기", "맞고 무너지기", "필살기의 세 순간"]))
+    data = E(json.dumps({k: dict(n=v[0], p=pose_prompt(k)) for k, v in POSES.items()}, ensure_ascii=False)).replace("&quot;", '"').replace("&#x27;", "'")
+    rows = "".join(f"<tr><td>{E(a)}</td><td>{b * 100:.1f}%</td><td>{'—' if c is None else f'{c:.1f}'}</td><td>{E(d)}</td></tr>" for a, b, c, d in RATIO)
+    files = {P["no"]: P["file"] for P in PARTS}
+    cards = ""
+    for k, v in POSES.items():
+        g = f'<img src="assets/img/{v[3]}.webp" alt="{E(v[0])} — 연구실 그림" loading="lazy">' if v[3] and has_img(v[3]) else "<span></span>"
+        cards += f'''<div class="posecard" id="p-{k}"><div class="trio">{g}<img src="assets/pose/{k}.webp" alt="{E(v[0])} — 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(v[0])} — 뼈대" width="600" height="800" loading="lazy"></div><h3>{E(v[0])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in v[4])}</ul><p class="muted" style="font-size:13.5px">{E(pose_num(k))}</p><p style="font-size:14px"><a href="#{k}">돌려 보기</a> · <a href="assets/pose/{k}.webp" download>인형</a> · <a href="assets/pose/{k}_skel.png" download>뼈대</a> · <a href="{files[v[1]]}#s{v[2].split('_')[1]}">{v[1]}부에서 배우기</a></p></div>'''
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 뼈대와 인형으로 보는 주요 자세</h1>
+<p class="lead">옷과 머리카락을 걷어 내고 자세만 남겼습니다. 여성 실측 비율로 만든 인형이라 어느 쪽에서 봐도 팔다리 길이가 바뀌지 않습니다. 마음에 드는 각도로 돌려 저장하면 그림 AI의 자세 참고 그림으로 쓸 수 있습니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section id="pv"><div class="wrap"><h2>돌려 보기</h2>
+<div class="pv-pick">{picks}</div>
+<div class="pv-seq"><b style="align-self:center;font-size:13px;color:var(--muted)">이어지는 동작</b>{seq}</div>
+<div class="pvgrid"><div><div class="pv-stage" aria-label="포즈 인형. 좌우로 끌면 돌아갑니다"><canvas id="pv-c"></canvas><svg id="pv-o" viewBox="0 0 300 400" aria-hidden="true"></svg></div>
+<p class="hint" style="text-align:center">인형을 좌우로 끌면 돌아갑니다.</p><p id="pv-nogl" class="hint" hidden>이 브라우저에서는 입체 인형을 그릴 수 없어 뼈대만 보입니다. 인형 그림은 아래 자세 모음에서 내려받으세요.</p></div>
+<div><h3 id="pv-name" style="margin-top:0"></h3>
+<div class="ctrl"><label>동작의 때 <input type="range" id="pv-t" min="0" max="100" value="0"></label><button type="button" class="btn" id="pv-play">▶ 재생</button></div>
+<div class="ctrl"><label>옆 회전 <input type="range" name="yaw" min="-180" max="180" value="0"></label><label>위아래 <input type="range" name="pitch" min="-35" max="70" value="0"></label><label>카메라 거리 <input type="range" name="dist" min="0.75" max="5" step="0.05" value="3.2"></label></div>
+<div class="ctrl"><label><input type="checkbox" name="body" checked> 인형</label><label><input type="checkbox" name="bone" checked> 뼈대</label><label><input type="checkbox" name="lines" checked> 가운데 선</label><label><input type="checkbox" name="com"> 중심선</label><label>비율 <select name="ratio"><option value="7.5">실제 사람 7.5등신</option><option value="7">캐릭터 약 7등신</option></select></label></div>
+<div id="pv-info" aria-live="polite"></div>
+<div class="ctrl"><button type="button" class="btn" id="pv-s1">인형 저장(PNG)</button><button type="button" class="btn" id="pv-s2">뼈대 저장(PNG)</button><button type="button" class="btn" id="pv-s3">관절점 저장(JSON)</button><label><input type="checkbox" name="dark"> 뼈대 배경을 검게</label></div>
+<div class="promptbox"><b>함께 쓰는 자세 문장</b><pre id="pv-prompt"></pre><button type="button" class="btn" id="pv-copy">복사하기</button></div></div></div></div></section>
+<section id="ratio"><div class="wrap"><h2>인체 비율 — 인형의 길이는 어디서 왔나</h2>
+<div class="pair"><div><p>미국 육군이 2012년에 여성 1,986명을 잰 자료(ANSUR II)의 평균을 키로 나눈 값입니다. 자세가 바뀌어도 이 길이는 그대로이고, 화면에서 짧아 보이는 것은 카메라 쪽으로 향했을 때뿐입니다.</p>
+<div class="tbl"><table><thead><tr><th>부위</th><th>키에 대한 비율</th><th>cm(키 162.9)</th><th>기억하기</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="hint">군인 여성의 평균이라 모든 사람이나 한국인 평균을 대표하지 않습니다. 머리 크기는 그리기의 7.5등신을 따랐고, 살의 두께는 보기 좋게 다듬은 어림값입니다.</p></div>
+<div><img src="assets/pose/attn.webp" alt="차렷 자세의 여성 비율 인형" width="600" height="800" loading="lazy" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto"></div></div></div></section>
+<section id="all"><div class="wrap"><h2>자세 모음 — {len(POSES)}개</h2><p class="muted">왼쪽부터 연구실 그림, 인형, 뼈대입니다. 그림을 보며 관절을 직접 잡았으므로 그림과 조금씩 다릅니다.</p><div class="posecards">{cards}</div></div></section>
+<section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>자세를 고르고 원하는 각도로 돌립니다.</li><li>인형이나 뼈대를 저장합니다. 앞뒤가 헷갈리는 자세(뒷모습, 화면 앞 주먹)는 인형 쪽이 덜 틀립니다.</li><li>그림 AI에 첫째 그림으로 구조도, 둘째 그림으로 캐릭터 기준 그림을 올리고 자세 문장을 붙입니다.</li><li>나온 그림의 어깨선, 골반선, 무릎을 구조도와 견줍니다.</li></ol></div>
+<h3>뼈대의 색</h3><p>빨강·주황은 인물의 왼팔, 노랑은 오른팔, 파랑은 왼다리, 보라는 오른다리, 초록은 몸통, 회색은 목입니다. 앞모습에서는 인물의 왼쪽이 화면 오른쪽에 옵니다.</p>
+<p>관절점 전체: <a href="assets/pose/poses.json" download>poses.json</a> ({len(POSES)}개 자세, 2차원·3차원)</p>
+<div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다.</div>
+<div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1부 콘트라포스토 →</a></div></div></section>
+<script type="application/json" id="pv-data">{data}</script>
+"""
+    s += footer().replace("</body>", '<script src="assets/pose3d.js"></script></body>')
+    open(os.path.join(ROOT, "poses.html"), "w").write(s)
 
 def build_practice():
     pre = "../"
@@ -396,6 +455,8 @@ if __name__ == "__main__":
     for P in PARTS:
         build_part(P)
     build_practice()
+    open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_viewer.js')))
+    build_poses()
     man = {k: dict(page=v["page"], part=v["part"], alt=ALT.get(k, v["alt"]), ready=has_img(k)) for k, v in PROMPTS.items() if not k.startswith("ref_")}
     json.dump(dict(series=SERIES, date=DATE, version=VER, images=man), open(os.path.join(ROOT, "cover_manifest.json"), "w"), ensure_ascii=False, indent=1)
-    print("built", len(PARTS) + 2, "pages")
+    print("built", len(PARTS) + 3, "pages")
