@@ -88,6 +88,14 @@ for x in P12["fails"]:
 p8 = PROMPTS["f8_fail"]; p8["prompt"] = p8["prompt"].replace("over her LEFT ear (viewer's right side), round", "over her RIGHT ear (viewer's left side), round")
 cover("cover_13", "practice/index.html", "13부 표지", "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣", ["haru", "bot", "teacher", "fly"],
       "The day after the final battle, a practice hall with four corners: Haru gently adjusts AbaBot's stiff arms into a fighting stance; behind a white screen the Drawing Teacher's silhouette poses; a desk with colored strips of paper; the Fruit Fly holds a blank checklist")
+# 5부 두 장: 포즈 구조도(인형)를 첫 참고 그림으로 넣어 다시 만든다
+_POSE = "Reference image 1 is a pose layout made of plain mannequins: copy only the poses, their order, positions and sizes from it. Do not draw the mannequins, their blue bodysuit, the joint lines or the center lines.\n"
+_SIL = "The figures are flat, completely solid black silhouettes: one single black shape each, no face, no color, no inner lines, no shading. The gaps between arms, legs and body stay open and bright so every limb reads clearly.\n"
+def redo(key, sheet, scene_en, who):
+    p = PROMPTS[key]; p["refs"] = [f"refs/{sheet}.png"] + p["refs"]
+    p["prompt"] = f"Illustration, wide 3:2.\n{_POSE}{_SIL}Scene: {scene_en}\nUse the character reference images only for the outer shape of the hair, accessories and outfit.\n{base(who)}"
+redo("b5_2", "pose_four_shapes", "four solid black full-body silhouettes of the same adult woman in one row on a plain white background, from left to right: a wide low stance with fists on the hips (triangle), a leap with both arms spread up (inverted triangle), a curled one-leg spin (circle), a cheer with both arms up and feet together (Y shape). Each has a chin-length bob, a thin pencil sticking out behind the ear on the viewer's right side, a belted martial-arts jacket, wide training pants and bare feet. A thin soft blue floor line under them.", ["teacher"])
+redo("match_05", "pose_shadow_duel", "a large glowing white backlit screen fills the picture, held by a thin frame; behind it two solid black full-body silhouettes stand side by side facing each other. Left: a woman with a chin-length bob and a thin pencil sticking out behind her ear, one fist raised diagonally overhead, the other fist on her hip. Right: a woman with two round hair buns on top of her head and waist-long hair, in a fighting guard with both fists up. Both wear belted martial-arts jackets and wide training pants, barefoot. A blue mat lies in front of the screen.", ["teacher", "haru"])
 if __name__ == "__main__":
     D = os.path.join(ROOT, "docs", "gpt_jobs"); os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, "jobs.jsonl"), "w") as fh:
