@@ -5,13 +5,20 @@
 - 사이트: https://adminmrobo.github.io/drawing_lab_18/
 - 글 · 안상선 ((주)M-Robo 대표) · [저자 소개](https://adminmrobo.github.io/who_am_i/who_am_i.html)
 
-| 관 | 부 |
+## 1부 포즈·격투
+| 관 | 장 |
 |---|---|
 | 1관 버티는 몸 | 1 콘트라포스토 · 2 S자 · 3 관절과 근육 |
 | 2관 다가오는 몸 | 4 과장 원근 · 5 실루엣 · 6 무게중심 |
 | 3관 살아 있는 몸 | 7 머리와 옷 · 8 감정 포즈 · 9 액션 |
 | 4관 빛나는 몸 | 10 필살기 · 11 마법 · 12 실패 실험실 |
 | 마지막 장 | 13 실전 연습장(포즈 교정소 · 실루엣 대기실 · 필살기 문장 공방 · 진단 데스크) |
+
+## 2부 구도와 프롬프트
+[part2/](https://adminmrobo.github.io/drawing_lab_18/part2/index.html) — 대회 뒤 화보집을 만들며 화면을 배웁니다. 1 카메라 · 2 큰 모양 · 3 화면 나누기 · 4 눈길 · 5 깊이와 자르기 · 6 담는 범위 · 7 여럿 · 8 네 덩어리로 나눠 적기 · 9 연습장.
+- 본문 `build/p2_a.py`(1~4장) · `p2_b.py`(5~8장) · 자료 `meta18_p2.py` · 실험 `js_part2.js` · 빌드 `build2.py`(`build.py` 다음에 실행)
+- 그림 요청 `make_requests2.py` → `docs/gpt_jobs/jobs_part2.jsonl` · 검산과 미션 판정 `check_part2.py`
+- 실험 속 인물은 `make_sprites.py`·`make_camframes.py`로 미리 그려 `part2/sp`, `part2/cam`에 둡니다.
 
 ## 역할
 | 역할 | 인물 |
@@ -20,7 +27,7 @@
 | 몬스터 | 주판봇(1관·3관) · 초파리(2관) · 둘의 합체(최종) |
 | NPC | X1 길 안내·상점 · X2 원리 담당 · X3 회복소 |
 
-몬스터 전투는 3·6·9·12부 끝에 있습니다(`build/boss.py`, `build/js_boss.js`).
+몬스터 전투는 3·6·9·12장 끝에 있습니다(`build/boss.py`, `build/js_boss.js`).
 
 ## 포즈 구조도
 [poses.html](https://adminmrobo.github.io/drawing_lab_18/poses.html) — 여성 실측 비율(ANSUR II 2012 여성 평균)의 입체 인형과 관절점 17개 뼈대. 주요 자세 28개와 이어지는 동작 5가지를 돌려 보고 PNG·JSON으로 내려받습니다.
@@ -45,11 +52,11 @@ python3 build/check_pages.py     # 390·1280px 넘침, 오류
 python3 build/check_missions.py  # 연습장 미션 판정
 python3 build/check_boss.py      # 몬스터 전투 판정
 ```
-- 본문: `build/content_a.py`(1~4부) · `content_b.py`(5~8부) · `content_c.py`(9~12부)
+- 본문: `build/content_a.py`(1~4장) · `content_b.py`(5~8장) · `content_c.py`(9~12장)
 - 격투 인형 엔진: `build/js_fig.js`, 실험: `js_panels1.js`·`js_panels2.js`, 연습장: `js_practice.js`
 - 그림 108장은 GPT로 만들었습니다(2026-12-23). `assets/img/{키}.webp`에 있고, 실제 결과는 `build/img_notes.py`에 적었습니다.
 
 ## 출처
-2017년 일본 일러스트 작법서 Part 2 포즈(p.119~170)의 원리를 참고했습니다(제목·저자 확인 중). 그림·문장·도식은 옮기지 않았고 저장소에도 넣지 않았습니다. 무게중심 계산은 Winter(2009)의 몸 부위별 무게 비율을 씁니다.
+2017년 일본 일러스트 작법서 Part 1 구도(p.6~118)와 Part 2 포즈(p.119~170)의 원리를 참고했습니다(제목·저자 확인 중). 그림·문장·도식은 옮기지 않았고 저장소에도 넣지 않았습니다. 무게중심 계산은 Winter(2009)의 몸 부위별 무게 비율을 씁니다.
 
 캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다.

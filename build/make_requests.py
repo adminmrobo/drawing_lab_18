@@ -68,27 +68,27 @@ cover("cover_index", "index.html", "목차 표지", "네 개의 문과 몬스터
       "A bright underground laboratory arena with four big round gates: on the left Haru, Sia, Moa, the Drawing Teacher and the Professor stand as a hero party on the blue mat, each in a different dynamic fighting pose; on the right the two playful boss monsters AbaBot and the Fruit Fly loom over them")
 for P in PARTS:
     f, n = P["file"], P["no"]
-    cover(P["cover_key"], f, f"{n}부 표지", P["cover_cap"], P["cover_who"], P["cover_en"])
+    cover(P["cover_key"], f, f"{n}장 표지", P["cover_cap"], P["cover_who"], P["cover_en"])
     for i, s in enumerate(P["steps"], 1):
         if not s["A"]: continue
         alt, who, en, ar = s["A"]
-        add(s["key"], f, f"{n}부 {i}단계", alt, scene(who, en, ar), rf(who), ar)
+        add(s["key"], f, f"{n}장 {i}단계", alt, scene(who, en, ar), rf(who), ar)
         if s["B"]:
             _, balt, ben, _ = s["B"]
-            add(s["key"] + "_b", f, f"{n}부 {i}단계 비교 B", balt, scene(who, en, ar) + f"\nSame image as the attached first picture. Change only: {ben}. Keep the same character, outfit and framing.", [f"out:{s['key']}"] + rf(who), ar)
+            add(s["key"] + "_b", f, f"{n}장 {i}단계 비교 B", balt, scene(who, en, ar) + f"\nSame image as the attached first picture. Change only: {ben}. Keep the same character, outfit and framing.", [f"out:{s['key']}"] + rf(who), ar)
     if P["match"]:
         alt, who, en = P["match"]
-        add(f"match_{n:02d}", f, f"{n}부 오늘의 대련", alt, scene(who, en, "16/9"), rf(who), "16/9")
+        add(f"match_{n:02d}", f, f"{n}장 오늘의 대련", alt, scene(who, en, "16/9"), rf(who), "16/9")
 from boss import BOSS
 for n, b in BOSS.items():
-    alt, who, en = b["img"]; add(f"boss_{n:02d}", PARTS[n - 1]["file"], f"{n}부 몬스터 전투", alt, scene(who, en, "16/9"), rf(who), "16/9")
+    alt, who, en = b["img"]; add(f"boss_{n:02d}", PARTS[n - 1]["file"], f"{n}장 몬스터 전투", alt, scene(who, en, "16/9"), rf(who), "16/9")
 for x in P12["fails"]:
     add(x["key"], P12["file"], x["title"], x["alt"], scene(x["who"], x["en"] + " (an intentional drawing mistake for a teaching page; keep this mistake clearly visible)", x["ar"]), rf(x["who"]), x["ar"])
     add(x["fix_key"], P12["file"], x["title"] + " 고친 그림", x["fix_alt"], scene(x["who"], x["fixen"], x["ar"]) + "\n" + x["fix"], rf(x["who"]), x["ar"])
 p8 = PROMPTS["f8_fail"]; p8["prompt"] = p8["prompt"].replace("over her LEFT ear (viewer's right side), round", "over her RIGHT ear (viewer's left side), round")
-cover("cover_13", "practice/index.html", "13부 표지", "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣", ["haru", "bot", "teacher", "fly"],
+cover("cover_13", "practice/index.html", "13장 표지", "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣", ["haru", "bot", "teacher", "fly"],
       "The day after the final battle, a practice hall with four corners: Haru gently adjusts AbaBot's stiff arms into a fighting stance; behind a white screen the Drawing Teacher's silhouette poses; a desk with colored strips of paper; the Fruit Fly holds a blank checklist")
-# 5부 두 장: 포즈 구조도(인형)를 첫 참고 그림으로 넣어 다시 만든다
+# 5장 두 장: 포즈 구조도(인형)를 첫 참고 그림으로 넣어 다시 만든다
 _POSE = "Reference image 1 is a pose layout made of plain mannequins: copy only the poses, their order, positions and sizes from it. Do not draw the mannequins, their blue bodysuit, the joint lines or the center lines.\n"
 _SIL = "The figures are flat, completely solid black silhouettes: one single black shape each, no face, no color, no inner lines, no shading. The gaps between arms, legs and body stay open and bright so every limb reads clearly.\n"
 def redo(key, sheet, scene_en, who):

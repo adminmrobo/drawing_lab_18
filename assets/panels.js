@@ -154,7 +154,7 @@ function areaOf(p){var H=p.H,S=[];function ad(a,b,w){S.push([a,b,w/2]);}ad(md(p.
   var st=H/8,n=0,m=0;for(var x=x0;x<=x1;x+=st)for(var y=y0;y<=y1;y+=st){n++;for(var i=0;i<S.length;i++){var a=S[i][0],b=S[i][1],vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?clamp(((x-a[0])*vx+(y-a[1])*vy)/L,0,1):0,dx=x-a[0]-t*vx,dy=y-a[1]-t*vy;if(dx*dx+dy*dy<=S[i][2]*S[i][2]){m++;break;}}}
   return {empty:1-m/n,box:[x0,y0,x1,y1]};}
 
-/* ===================== 실험 1~6부 ===================== */
+/* ===================== 실험 1~6장 ===================== */
 var PW=560,PH=340,GY=316;
 P.p1_1=function(h){panelOf(h,PW,PH,function(s,v){var L=v.w==='L';floor(s,GY);
   var p=fighter(s,{x:180,H:40,gy:GY,who:'haru',sh:v.sh,hp:v.hp,curve:(v.sh-v.hp)/70,la:[-30,70],ra:[14,8],ll:L?[-2,1]:[-14,-6],rl:L?[14,6]:[2,-1],face:'calm'});
@@ -274,7 +274,7 @@ P.p6_3=function(h){panelOf(h,PW,PH,function(s,v){floor(s,GY);var k=v.k;var o={x:
   ktxt(s,385,90,k<0.25?'서 있음':k<0.6?'앞으로 나가는 중':'달려드는 중',{size:17,fill:C.navy,weight:'bold'});okRow(s,385,130,'중심선이 디딘 발 안',inb);okRow(s,385,156,'뒷발이 다음 동작을 예고',v.next&&k>0.3);
   var msg=inb?'멈춰 있어도 버티는 자세입니다.':v.next?'중심선이 발 밖이지만 <b>다음 발이 놓일 자리</b>가 보여 달리는 것으로 읽힙니다.':'중심선이 발 밖인데 뒷발에 힘이 없어 <b>넘어지는 것</b>처럼 보입니다.';return msg+' 움직이는 자세에서는 "발 안에 있나"보다 "다음 발이 보이나"를 봅니다.';});};
 
-/* ===================== 실험 7~12부 ===================== */
+/* ===================== 실험 7~12장 ===================== */
 P.p7_1=function(h){panelOf(h,PW,PH,function(s,v){floor(s,GY);var u=v.u,wd=v.wd,f=wd+u;/* 몸은 왼쪽(−)으로 u m/s, 바람은 오른쪽(+)이 양수 → 머리카락이 느끼는 바람 = 바람 + 몸 속도 */var hf=Math.atan2(f,3.5)*180/Math.PI;if(v.bad)hf=-hf;
   var k=u/8;var p=fighter(s,{x:230,H:38,gy:GY,who:'sia',lean:-22*k,la:[-20-40*k,-40-80*k],ra:[16+40*k,-6-40*k],ll:[-6-40*k,-6+14*k],rl:[8+24*k,8+40*k],hf:hf,hl:2.3,look:-1,fd:{ll:-1,rl:-1},face:'calm'});
   if(u)arrow(s,120,60,120-u*9,60,{stroke:C.orange,w:4,head:13});lab(s,96,44,'몸 '+f2(u,0)+' m/s',{fill:C.orange,size:12.5});if(wd)arrow(s,wd>0?20:150,96,(wd>0?20:150)+wd*9,96,{stroke:C.blue,w:4,head:13});lab(s,96,122,'바람 '+num(wd,0)+' m/s',{fill:C.blue,size:12.5});
@@ -357,7 +357,7 @@ P.p11_3=function(h){panelOf(h,PW,PH,function(s,v){el('rect',{x:20,y:12,width:370
   frame(s,20,12,370,316,{fill:'none',w:2.4});var lay=1+(v.front&&n>1?1:0)+(n>0?1:0);ktxt(s,408,70,'겹 '+(n?lay:1)+'겹',{size:20,fill:C.navy,weight:'bold'});okRow(s,404,110,'앞뒤로 감쌈',v.front&&n>1);okRow(s,404,136,'얼굴이 보임',v.face);
   return (v.front&&n>1?'뒤의 빛 → 인물 → 앞의 빛, <b>세 겹</b>으로 겹쳐 인물이 마법 속에 들어가 있습니다. ':'빛이 모두 뒤에만 있으면 배경 그림 앞에 선 것처럼 보입니다. ')+(v.face?'얼굴은 가리지 않았습니다.':'<b>빛이 얼굴을 덮었습니다.</b> 눈과 입이 보이게 길을 틔워 주세요.');});};
 
-/* ---------------- 12부 진단 */
+/* ---------------- 12장 진단 */
 var FCHK=['① 기울기와 곡선 — 어깨·골반이 반대인가','② 관절과 원근 — 꺾임·덩어리·배율','③ 무게 — 중심선이 발 안에 있거나 다음 발이 있나','④ 흐름과 감정 — 머리·옷의 방향, 얼굴과 몸','⑤ 효과와 고정값 — 빛의 출발점, 가림, 장식'];
 var FCASE=[['차렷 자세로 겨누는 하루',1],['팔꿈치가 거꾸로 꺾인 박사',2],['막대 팔로 내지르는 모아',2],['허공에 기댄 시아',3],['머리카락이 앞으로 날리는 하루',4],['웃는 얼굴로 화내는 모아',4],['빛이 얼굴을 덮은 작화선생',5],['리본이 반대쪽인 모아',5]];
 function failFig(s,x,gy,H,i,mark){function rg(p,r){if(mark!==false)el('circle',{cx:p[0],cy:p[1],r:r,fill:'none',stroke:C.red,'stroke-width':2.8,'stroke-dasharray':'6 4'},s);}var o={x:x+(i===4?16:i===2?-16:0),H:H,gy:gy},p;if(i>0){o.sh=-6;o.hp=7;}function go(e){for(var k in e)o[k]=e[k];p=fighter(s,o);}
@@ -415,7 +415,7 @@ var XT={who:{haru:"Character: Haru, adult in her twenties — EXACTLY TWO round 
  weight:{step:'Weight: weight on the front foot, the back foot pushing off the mat.',still:'Weight: center of gravity straight between both feet.',none:'(weight not set)'},flow:{back:'Flow: long hair and belt streaming backward, opposite to her motion; shouting with determined eyebrows.',calm:'Flow: hair hanging straight down, calm closed mouth.',same:'Flow: hair blowing forward, smiling.'},fx:{focus:'Effects: speed lines converging on the fist, face completely clear.',dark:'Effects: dark background, a few thin circular arcs around her, high contrast.',cover:'Effects: lightning everywhere.'}};
 function workshop(){var S=document.getElementById('workshop');if(!S)return;var touched=false,hit={},full=false;S.querySelector('.ow').innerHTML=XK.map(function(k){return '<label>'+XN[k]+' <select name="'+k+'">'+XS[k].map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>';}).join('')+'</select></label>';}).join('');var goal=S.querySelector('[name=goal]');
   function upd(e){if(e)touched=true;var o={},n=0,W=[],L=[];XK.forEach(function(k){o[k]=S.querySelector('[name='+k+']').value;if(o[k]){n++;L.push(XT[k][o[k]]);}});var g=goal.value,E_=XE[g];
-    if(o.who==='name')W.push('이름만 적으면 번 2개와 남색 줄이 흔들립니다(12부 ⑤).');if(o.tilt==='cool')W.push('"cool pose"만 적으면 차렷에 가깝게 나옵니다(12부 ①).');if(o.time==='none')W.push('순간을 적지 않으면 다 뻗은 정지 자세가 나옵니다(9부 1단계).');if(o.pers==='huge')W.push('주먹이 화면을 덮으면 사람이 사라집니다(4부 2단계).');if(o.weight==='none')W.push('무게를 적지 않으면 떠 보이기 쉽습니다(6부 1단계).');if(o.flow==='same')W.push('머리카락이 앞으로 가면 움직임이 막힙니다(7부 1단계).');if(o.fx==='cover')W.push('효과가 얼굴을 덮습니다(11부 3단계).');
+    if(o.who==='name')W.push('이름만 적으면 번 2개와 남색 줄이 흔들립니다(12장 ⑤).');if(o.tilt==='cool')W.push('"cool pose"만 적으면 차렷에 가깝게 나옵니다(12장 ①).');if(o.time==='none')W.push('순간을 적지 않으면 다 뻗은 정지 자세가 나옵니다(9장 1단계).');if(o.pers==='huge')W.push('주먹이 화면을 덮으면 사람이 사라집니다(4장 2단계).');if(o.weight==='none')W.push('무게를 적지 않으면 떠 보이기 쉽습니다(6장 1단계).');if(o.flow==='same')W.push('머리카락이 앞으로 가면 움직임이 막힙니다(7장 1단계).');if(o.fx==='cover')W.push('효과가 얼굴을 덮습니다(11장 3단계).');
     ['tilt','time','pers','weight','flow','fx'].forEach(function(k){if(o[k]&&o[k]!==E_[k]&&['cool','none','huge','same','cover'].indexOf(o[k])<0)W.push(XN[k]+'이(가) 주문과 다릅니다.');});
     S.querySelector('.g1 pre').textContent=L.join('\n')+(n?'\nBroadcast-safe sports sparring, no injury, no blood; no text or logos in the image.':'');var ok=n===7&&!W.length;if(touched&&ok){hit[g]=1;full=true;}
     board(S.querySelector('.board'),[['채운 조각',n+' / 7',n===7],['어긋난 곳',W.length+'개',W.length===0],['시끄러운 필살기',hit.loud?'완성':'아직',!!hit.loud],['조용한 필살기',hit.quiet?'완성':'아직',!!hit.quiet]]);
@@ -432,7 +432,7 @@ function desk(){var S=document.getElementById('desk');if(!S)return;var cur=0,str
     opts.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=DESK_CA[k];b.addEventListener('click',function(){if(lock)return;touched=true;if(k===cur){streak++;right++;seen[cur]=1;b.classList.add('ok');lock=true;setTimeout(next,500);}else{streak=0;wrong++;b.classList.add('no');}upd();});o.appendChild(b);});upd();}
   function upd(){var n=Object.keys(seen).length;board(S.querySelector('.board'),[['연속 정답',streak,streak>=3],['맞힌 종류',n+' / 8',n===8],['맞힘',right,right>0],['틀림',wrong,wrong===0]]);if(touched)missions(S.querySelector('.missions'),[streak>=3,n===8,right>=5&&wrong===0],true);
     var s=sv(S,'.g2',360,200,'맞힌 실패 종류');DESK_CA.forEach(function(t,i){el('rect',{x:16+(i%4)*86,y:20+Math.floor(i/4)*90,width:78,height:70,rx:8,fill:seen[i]?'#e8f6ec':'#f2f4f7',stroke:seen[i]?C.green:'#d5dbe2'},s);ktxt(s,55+(i%4)*86,60+Math.floor(i/4)*90,'f'+(i+1)+(seen[i]?' ✓':''),{size:14,anchor:'middle',fill:C.ink});});
-    var s1=sv(S,'.g1',400,310,'증상 그림');floor(s1,290,400);failFig(s1,200,290,34,cur,false);say(S.querySelector('.talk'),[['doctor','e10','박사','순서: ① 기울기·곡선 → ② 관절·원근 → ③ 무게 → ④ 흐름·감정 → ⑤ 효과·고정값.'],['sia','e10','시아','연속 '+streak+'개, 맞힌 종류 '+n+' / 8이에요.'],['x2','e09','NPC X2',wrong?'틀린 것은 12부 실패 카드에서 다시 보세요.':'아직 틀린 게 없어요!']]);}
+    var s1=sv(S,'.g1',400,310,'증상 그림');floor(s1,290,400);failFig(s1,200,290,34,cur,false);say(S.querySelector('.talk'),[['doctor','e10','박사','순서: ① 기울기·곡선 → ② 관절·원근 → ③ 무게 → ④ 흐름·감정 → ⑤ 효과·고정값.'],['sia','e10','시아','연속 '+streak+'개, 맞힌 종류 '+n+' / 8이에요.'],['x2','e09','NPC X2',wrong?'틀린 것은 12장 실패 카드에서 다시 보세요.':'아직 틀린 게 없어요!']]);}
   next();}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(!b)return;var t=b.parentNode.querySelector('pre').textContent;function ok(){b.textContent='복사했습니다';setTimeout(function(){b.textContent='복사하기';},1400);}
   function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(x){b.textContent='직접 선택해 복사해 주세요';}a.remove();}

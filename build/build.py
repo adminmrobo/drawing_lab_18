@@ -23,7 +23,7 @@ SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
 E = html.escape
 PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
 KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
-FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}부") for P in PARTS] + [("practice/index.html", "13부 실전 연습장")]
+FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트")]
 
 def footer(pre=""):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
@@ -164,7 +164,7 @@ def step(P, i, s):
     img = art(s["img"][0], s["img"][1], s["img"][2], s["img"][1], cls="tall" if s["img"][2] == "2/3" else "") if s.get("img") else ""
     q = s["quiz"]
     return f"""<section class="room" id="{s['id']}"><div class="wrap">
-<div class="roomno">{no}부 · {i}단계</div>
+<div class="roomno">{no}장 · {i}단계</div>
 <h2>{E(s['title'])}</h2><p class="muted">{E(s['sub'])}</p>
 <div class="tags"><span class="tag how">{E(s['how'])}</span><span class="tag day">{E(s['day'])}</span></div>
 {duo}
@@ -214,7 +214,7 @@ def boss(no):
 
 def summary(P):
     rows = "".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["summary"])
-    return f"""<section id="sum"><div class="wrap"><h2>{P['no']}부 정리</h2>
+    return f"""<section id="sum"><div class="wrap"><h2>{P['no']}장 정리</h2>
 <div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody>{rows}</tbody></table></div></div></section>
 """
 
@@ -266,8 +266,8 @@ def make_section(P):
     if not ts:
         return ""
     refs = " · ".join(f'<a href="assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in REFS_DL) + "".join(f' · <a href="assets/img/ref_{k}_fight.webp" download>{n} 대회 의상</a>' for k, n in KNAME.items())
-    out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}부 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
-<div class="box"><p>이 부에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
+    out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
+<div class="box"><p>이 장에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
 <ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
 <p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>"""
     for i, s in enumerate(ts, 1):
@@ -287,12 +287,12 @@ def flow_strip(cur=None, pre=""):
     cells = []
     for n, t, _, _ in FLOW:
         mark = ' style="border-color:var(--orange);background:var(--orange-soft)"' if n == cur else ""
-        cells.append(f'<a href="{pre}{files[n]}"{mark}><b>{n}부</b>{E(t)}</a>')
+        cells.append(f'<a href="{pre}{files[n]}"{mark}><b>{n}장</b>{E(t)}</a>')
     return '<div class="flowgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px">' + "".join(cells) + "</div>"
 
 
 def build_part(P):
-    t = f"{SERIES} {P['no']}부 — {P['title']}"
+    t = f"{SERIES} {P['no']}장 — {P['title']}"
     s = head(t, P["desc"], P["og"], P["file"])
     navl = [(f"#{x['id']}", f"{k+1}단계") for k, x in enumerate(P["steps"])]
     if P.get("fails"): navl += [("#fails", "실패 8종")]
@@ -308,10 +308,10 @@ def build_part(P):
     for k, st in enumerate(P["steps"]):
         s += step(P, k + 1, st)
     if P.get("fails"):
-        s += f'<section class="room" id="fails"><div class="wrap"><div class="roomno">{P["no"]}부 · 실패 카드</div><h2>포즈 실패 8종 진단</h2><p class="muted">요청한 포즈와 실패한 그림을 나란히 보고, 처음 걸리는 점검 줄을 고른 뒤 연결된 원리와 고치는 문장 조각을 확인합니다. 오른쪽은 고치는 조각을 넣어 다시 만든 그림입니다.</p>'
+        s += f'<section class="room" id="fails"><div class="wrap"><div class="roomno">{P["no"]}장 · 실패 카드</div><h2>포즈 실패 8종 진단</h2><p class="muted">요청한 포즈와 실패한 그림을 나란히 보고, 처음 걸리는 점검 줄을 고른 뒤 연결된 원리와 고치는 문장 조각을 확인합니다. 오른쪽은 고치는 조각을 넣어 다시 만든 그림입니다.</p>'
         s += "".join(failcard(f) for f in P["fails"])
         d = P["drift"]
-        s += f'<div class="failcard" id="drift"><h3>{E(d["title"])}</h3>' + "".join(f"<p>{E(x)}</p>" for x in d["body"]) + '<p><span class="chip">연결된 원리</span><a href="11_magic.html#s1">11부 1단계 유형</a></p></div></div></section>'
+        s += f'<div class="failcard" id="drift"><h3>{E(d["title"])}</h3>' + "".join(f"<p>{E(x)}</p>" for x in d["body"]) + '<p><span class="chip">연결된 원리</span><a href="11_magic.html#s1">11장 1단계 유형</a></p></div></div></section>'
     s += make_section(P)
     s += judge(P["judge"], P["no"], P["match"]) + boss(P["no"]) + summary(P) + outro(P)
     s += kg_block(P["file"].replace(".html", ""), [P["file"]])
@@ -320,37 +320,38 @@ def build_part(P):
 
 
 for _i, _P in enumerate(PARTS):
-    _P["prev"] = ("index.html", "← 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}부 {PARTS[_i - 1]['short']}")
-    _P["next"] = ("practice/index.html", "13부 실전 연습장 →") if _i == len(PARTS) - 1 else (PARTS[_i + 1]["file"], f"{PARTS[_i + 1]['no']}부 {PARTS[_i + 1]['short']} →")
+    _P["prev"] = ("index.html", "← 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}장 {PARTS[_i - 1]['short']}")
+    _P["next"] = ("practice/index.html", "13장 실전 연습장 →") if _i == len(PARTS) - 1 else (PARTS[_i + 1]["file"], f"{PARTS[_i + 1]['no']}장 {PARTS[_i + 1]['short']} →")
 
 BRACKET = [("개막 대련", "하루 27 : 19 모아", "하루 4강", 1), ("1회전 1경기", "시아 26 : 23 모아", "시아 4강", 2), ("1회전 2경기", "작화선생 27 : 24 박사", "작화선생 4강", 3), ("패자부활전", "모아 27 : 23 박사", "모아 4강", 4), ("그림자 대결(번외)", "작화선생 28 : 25 하루", "기록만", 5), ("준결승 1경기", "하루 28 : 27 작화선생", "하루 결승", 6), ("준결승 2경기", "시아 28 : 26 모아", "시아 결승", 7), ("3·4위전", "모아 28 : 27 작화선생", "모아 3위", 8), ("결승 1라운드", "하루 25 : 26 시아", "시아 1점 앞섬", 9), ("결승 2라운드", "하루 28 : 26 시아", "합계 53 : 52, 하루 우승", 10), ("마지막 훈련", "시아·모아 28 : 28 작화선생·박사", "무승부", 11)]
 def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
     d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
     s = head(t, d, "og_index.jpg", "index.html")
-    s += nav([("#parts", "편 목록"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("#parts", "1부"), ("part2/index.html", "2부 구도"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
         k, e = P["cover_cast"][0]
         cards += f'<a class="card" href="{P["file"]}">{face(k, e)}<span class="n">{E(P["kicker"])}</span><h3>{E(P["short"])}</h3><p>{E(P["desc"])}</p></a>'
-    cards += f'<a class="card" href="practice/index.html">{face("jupanbot", "e15")}<span class="n">13부 · 마지막 장</span><h3>실전 연습장</h3><p>포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크를 직접 운영합니다.</p></a>'
-    bt = "".join(f'<tr><td>{b["hp"]}</td><td>{E(b["name"])}</td><td>{len(b["rounds"])}번의 공격</td><td><a href="{PG[n]}#boss">{n}부</a></td></tr>' for n, b in BOSS.items())
-    br = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td><a href="{PG[n]}#judge">{n}부</a></td></tr>' for a, b, c, n in BRACKET)
+    cards += f'<a class="card" href="practice/index.html">{face("jupanbot", "e15")}<span class="n">13장 · 마지막 장</span><h3>실전 연습장</h3><p>포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크를 직접 운영합니다.</p></a>'
+    bt = "".join(f'<tr><td>{b["hp"]}</td><td>{E(b["name"])}</td><td>{len(b["rounds"])}번의 공격</td><td><a href="{PG[n]}#boss">{n}장</a></td></tr>' for n, b in BOSS.items())
+    br = "".join(f'<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td><td><a href="{PG[n]}#judge">{n}장</a></td></tr>' for a, b, c, n in BRACKET)
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 특별편 · 그리기와 렌더링 · 열여덟 번째 편</span>
 <h1>구조 먼저 그리기 연구실 18<br>포즈·격투 편 — 네 개의 문과 몬스터</h1>
 <p class="lead">하루, 시아, 모아, 작화선생, 박사가 매트 위에 섭니다. 격투장의 문은 네 개, 문마다 <b>몬스터 주판봇과 초파리</b>가 지킵니다. 식구끼리 대련하며 포즈의 원리를 하나씩 익히고, 관 끝에서 그 원리로 몬스터의 공격을 받아칩니다. 길 안내와 회복은 NPC X1·X2·X3가 맡습니다. 규칙은 하나, <b>다치게 하지 않고 포즈로 겨룬다</b>.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
-<p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
-<section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
+<p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 장에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
+<section id="books"><div class="wrap"><h2>두 부로 나눠 읽기</h2><div class="cards"><a class="card" href="#parts">{face("haru", "e24")}<span class="n">1부 · 열두 장과 연습장</span><h3>포즈·격투</h3><p>몸을 배웁니다. 기울기, 관절, 무게, 감정, 액션을 대련과 몬스터 전투로 익힙니다. 지금 이 페이지입니다.</p></a><a class="card" href="part2/index.html">{face("x1", "e01")}<span class="n">2부 · 여덟 장과 연습장</span><h3>구도와 프롬프트</h3><p>화면을 배웁니다. 카메라, 자리, 겹침, 담는 범위를 실험하고 자세·구도·화풍·세부 네 덩어리의 문장으로 옮깁니다.</p></a></div></div></section>
+<section id="parts"><div class="wrap"><h2>1부 편 목록 — 네 관, 열두 장, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
 <section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 앵글을 정하면 그 장면의 문장이 자세·구도·화풍과 느낌·세부로 나뉘어 나옵니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">뼈대와 겹쳐 보기 →</a></p></div></div></div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
 <p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
 <h3>몬스터 전투</h3><div class="tbl"><table><thead><tr><th>문</th><th>몬스터</th><th>공격</th><th>싸우러 가기</th></tr></thead><tbody>{bt}</tbody></table></div></div></section>
-<section id="map"><div class="wrap"><h2>전체 흐름 — 1부부터 13부까지 이어지는 순서</h2>{flow_strip()}
-<div class="tbl" style="margin-top:16px"><table><thead><tr><th>부</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{''.join(f"<tr><td>{n}</td><td>{E(t_)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t_, a, b in FLOW)}</tbody></table></div></div></section>
+<section id="map"><div class="wrap"><h2>전체 흐름 — 1장부터 13장까지 이어지는 순서</h2>{flow_strip()}
+<div class="tbl" style="margin-top:16px"><table><thead><tr><th>장</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{''.join(f"<tr><td>{n}</td><td>{E(t_)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t_, a, b in FLOW)}</tbody></table></div></div></section>
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div>
 <h3 style="margin-top:28px">대회 의상과 몬스터 설정 시트</h3><div class="cards">{''.join(art('ref_' + k, PROMPTS['ref_' + k]['alt'], '16/9', PROMPTS['ref_' + k]['alt']) for k in ('haru_fight', 'sia_fight', 'moa_fight', 'teacher_fight', 'doctor_fight', 'botm', 'flym', 'boss'))}</div></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2>
@@ -369,7 +370,7 @@ def build_poses():
     s = head(t, "여성 실측 비율로 만든 입체 인형과 관절점 17개 뼈대로 주요 자세와 이어지는 동작을 돌려 보고 내려받습니다.", "og_index.jpg", "poses.html")
     s += nav([("#pv", "돌려 보기"), ("#labsec", "프롬프트 분해"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법"), ("cast.html", "겹쳐 보기")])
     picks = ""
-    for n in range(1, 12): picks += f"<b>{n}부</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
+    for n in range(1, 12): picks += f"<b>{n}장</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
     seq = "".join(f'<button type="button" data-q="{i}">{x}</button>' for i, x in enumerate(["정권 지르기", "옆차기", "피하기", "맞고 무너지기", "필살기의 세 순간"]))
     minis = "".join(f'<button type="button" data-w="{w}"><span class="mini"><canvas></canvas><svg viewBox="0 0 300 400" aria-hidden="true"></svg></span>{n}</button>' for w, n in [("body", "인형")] + XWHO)
     pre = "".join(f'<button type="button" data-v="{v}">{n}</button>' for n, v in (("정면", "0,0,3.2"), ("비스듬한 앞", "35,0,3.2"), ("옆", "90,0,3.2"), ("뒤", "180,0,3.2"), ("로우 앵글", "20,-20,1.4"), ("바닥에서 올려다보기", "-25,-30,0.95"), ("하이 앵글", "25,35,2.4"), ("탑다운", "0,75,2.6"), ("망원", "25,0,5"), ("광각", "10,5,0.8")))
@@ -382,7 +383,7 @@ def build_poses():
     cards = ""
     for k, v in POSES.items():
         g = f'<img src="assets/img/{v[3]}.webp" alt="{E(v[0])} — 연구실 그림" loading="lazy">' if v[3] and has_img(v[3]) else "<span></span>"
-        cards += f'''<div class="posecard" id="p-{k}"><div class="trio">{g}<img src="assets/pose/{k}.webp" alt="{E(v[0])} — 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(v[0])} — 뼈대" width="600" height="800" loading="lazy"></div><h3>{E(v[0])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in v[4])}</ul><p class="muted" style="font-size:13.5px">{E(pose_num(k))}</p><p style="font-size:14px"><a href="#{k}">돌려 보기</a> · <a href="assets/pose/{k}.webp" download>인형</a> · <a href="assets/pose/{k}_skel.png" download>뼈대</a> · <a href="{files[v[1]]}#s{v[2].split('_')[1]}">{v[1]}부에서 배우기</a></p></div>'''
+        cards += f'''<div class="posecard" id="p-{k}"><div class="trio">{g}<img src="assets/pose/{k}.webp" alt="{E(v[0])} — 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(v[0])} — 뼈대" width="600" height="800" loading="lazy"></div><h3>{E(v[0])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in v[4])}</ul><p class="muted" style="font-size:13.5px">{E(pose_num(k))}</p><p style="font-size:14px"><a href="#{k}">돌려 보기</a> · <a href="assets/pose/{k}.webp" download>인형</a> · <a href="assets/pose/{k}_skel.png" download>뼈대</a> · <a href="{files[v[1]]}#s{v[2].split('_')[1]}">{v[1]}장에서 배우기</a></p></div>'''
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 자세와 앵글을 정하고, 문장으로 나눠 옮긴다</h1>
 <p class="lead">자세를 고르면 타이즈를 입은 X1·X2·X3가 인형과 같은 뼈대, 같은 크기로 그 자세를 잡습니다. 카메라 앵글까지 정하면, 그 장면을 그리는 문장이 <b>자세 · 구도 · 화풍과 느낌 · 세부</b> 네 덩어리로 나뉘어 나옵니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
@@ -415,7 +416,7 @@ def build_poses():
 <h3>뼈대의 색</h3><p>빨강·주황은 인물의 왼팔, 노랑은 오른팔, 파랑은 왼다리, 보라는 오른다리, 초록은 몸통, 회색은 목입니다. 앞모습에서는 인물의 왼쪽이 화면 오른쪽에 옵니다.</p>
 <p>관절점 전체: <a href="assets/pose/poses.json" download>poses.json</a> ({len(POSES)}개 자세, 2차원·3차원)</p>
 <div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다. X1~X3의 키와 뼈 길이는 비교하기 쉽게 모두 같게 두었습니다.</div>
-<div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1부 콘트라포스토 →</a></div></div></section>
+<div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1장 콘트라포스토 →</a></div></div></section>
 <script type="application/json" id="pv-data">{data}</script>
 """
     s += footer().replace("</body>", '<script src="assets/pose3d.js"></script></body>')
@@ -467,12 +468,12 @@ def build_cast():
 
 def build_practice():
     pre = "../"
-    t = f"{SERIES} 13부 — 실전 연습장"
-    d = "포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12부를 함께 연습합니다."
+    t = f"{SERIES} 13장 — 실전 연습장"
+    d = "포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12장을 함께 연습합니다."
     s = head(t, d, "og_13.jpg", "practice/index.html", pre)
     s += nav([("#fix", "포즈 교정소"), ("#guess", "실루엣 대기실"), ("#workshop", "문장 공방"), ("#desk", "진단 데스크"), ("#wrap", "마무리")], pre)
     s += cover("cover_13", PROMPTS["cover_13"]["alt"], [("haru", "e15"), ("jupanbot", "e16"), ("teacher", "e15"), ("fruitfly", "e09")], pre)
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">13부 · 마지막 장</span><h1>실전 연습장</h1>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">13장 · 마지막 장</span><h1>실전 연습장</h1>
 <p class="lead">최종 전투 다음 날, 격투장이 연습장으로 바뀌었습니다. 몬스터 역할을 마친 주판봇과 초파리도 동료로 돌아왔습니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="practice"><div class="wrap">
@@ -488,20 +489,20 @@ def build_practice():
     s += sc("fix", "포즈 교정소 — 차렷 자세를 살려 내기", "주판봇이 저주 그림을 한 장 남겨 두었습니다. 하루가 차렷 자세로 굳어 있습니다. 주문에 맞게 두 선, 몸의 기울기, 다리, 머리카락을 고쳐 주세요.",
             '<label>주문 <select name="target"><option value="guard">겨눔 — 단단히 버티기</option><option value="dash">돌진 — 왼쪽으로 달려들기</option><option value="quiet">고요 — 조용한 필살기 직전</option></select></label>',
             R6("hp", "골반선(°)", -16, 16, 1, 0) + R6("sh", "어깨선(°)", -16, 16, 1, 0) + R6("lean", "몸의 기울기(− 왼쪽, °)", -36, 36, 2, 0) + R6("w", "다리 벌림(°)", 2, 36, 1, 3) + R6("hf", "머리카락(− 왼쪽 / + 오른쪽, °)", -80, 80, 5, 0) + '<label><input type="checkbox" name="kick"> 뒷발을 접어 다음 걸음 준비</label>',
-            ["겨눔 주문 완성", "돌진 주문 완성", "고요 주문 완성"], [("01_contrapposto.html#s1", "1부 두 선"), ("06_balance.html#s1", "6부 중심선"), ("06_balance.html#s3", "6부 다음 발"), ("07_hair_cloth.html#s1", "7부 반대쪽")])
+            ["겨눔 주문 완성", "돌진 주문 완성", "고요 주문 완성"], [("01_contrapposto.html#s1", "1장 두 선"), ("06_balance.html#s1", "6장 중심선"), ("06_balance.html#s3", "6장 다음 발"), ("07_hair_cloth.html#s1", "7장 반대쪽")])
     s += sc("guess", "실루엣 대기실 — 막 뒤의 포즈 맞히기", "막 뒤에서 선수들이 몸을 풉니다. 검은 모양만 보고 어떤 동작인지 고르면 막이 걷힙니다.", '<span class="hint">포즈는 여덟 가지 가운데 무작위로 나옵니다.</span>', '<div class="gopts" style="width:100%"></div>',
-            ["3개 연속 맞히기", "포즈 여섯 가지 이상 맞히기", "틀리지 않고 5개 맞히기"], [("05_silhouette.html#s1", "5부 빈 곳"), ("05_silhouette.html#s2", "5부 도형"), ("09_action.html#s1", "9부 순간")])
+            ["3개 연속 맞히기", "포즈 여섯 가지 이상 맞히기", "틀리지 않고 5개 맞히기"], [("05_silhouette.html#s1", "5장 빈 곳"), ("05_silhouette.html#s2", "5장 도형"), ("09_action.html#s1", "9장 순간")])
     s += sc("workshop", "필살기 문장 공방 — 일곱 조각으로 주문 쓰기", "하루의 필살기를 그림 도구에 주문합니다. 시끄러운 필살기와 조용한 필살기, 두 가지 주문서를 완성하세요.", '<label>주문 <select name="goal"><option value="loud">시끄러운 필살기 — 날아오는 주먹</option><option value="quiet">조용한 필살기 — 끝난 뒤의 고요</option></select></label>', '<div class="ow" style="width:100%"></div>',
-            ["시끄러운 필살기 문장을 어긋난 곳 없이 완성", "조용한 필살기 문장을 어긋난 곳 없이 완성", "두 주문서를 모두 완성"], [("04_overpers.html#s1", "4부 원근"), ("10_special.html#s1", "10부 세 순간"), ("10_special.html#s2", "10부 효과선"), ("10_special.html#s3", "10부 고요함")],
+            ["시끄러운 필살기 문장을 어긋난 곳 없이 완성", "조용한 필살기 문장을 어긋난 곳 없이 완성", "두 주문서를 모두 완성"], [("04_overpers.html#s1", "4장 원근"), ("10_special.html#s1", "10장 세 순간"), ("10_special.html#s2", "10장 효과선"), ("10_special.html#s3", "10장 고요함")],
             '<div class="promptbox"><b>조립된 필살기 문장</b><pre aria-live="polite"></pre><button type="button" class="btn copy">복사하기</button></div>')
     s += sc("desk", "진단 데스크 — 처음 틀린 곳 맞히기", "증상이 적힌 쪽지가 하나씩 들어옵니다. 다섯 줄 점검표를 떠올리며 원인을 고르세요.", '<span class="hint">증상은 무작위로 들어옵니다.</span>', '<div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div>',
-            ["3개 연속 정답", "8종 원인을 모두 한 번 이상 맞히기", "틀리지 않고 5개 맞히기"], [("12_failure_lab.html#s1", "12부 진단 순서"), ("12_failure_lab.html#fails", "12부 실패 8종")])
+            ["3개 연속 정답", "8종 원인을 모두 한 번 이상 맞히기", "틀리지 않고 5개 맞히기"], [("12_failure_lab.html#s1", "12장 진단 순서"), ("12_failure_lab.html#fails", "12장 실패 8종")])
     s += f"""</div></section>
 <section id="wrap"><div class="wrap"><h2>마무리 — 내 캐릭터의 첫 경기</h2>
 <div class="box"><p>네 작업대가 묻는 것은 같습니다. <b>이 사람은 지금 무엇을 하고 있고, 다음 순간에는 어떻게 될까?</b> 그 답이 그림에서 읽히면 좋은 포즈입니다.</p>
-<p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12부의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
+<p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12장의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
 <p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 실제 무술 동작을 가르치는 것이 아니니 따라 하지 마세요.</p></div>
-<div class="next"><a href="{pre}12_failure_lab.html">← 12부 실패 실험실</a><a href="{pre}index.html">목차로 →</a></div></div></section>
+<div class="next"><a href="{pre}12_failure_lab.html">← 12장 실패 실험실</a><a href="{pre}part2/index.html">2부 구도와 프롬프트로 →</a></div></div></section>
 """
     s += kg_block("practice_index", ["practice/index.html"]) + footer(pre)
     open(os.path.join(ROOT, "practice", "index.html"), "w").write(s)

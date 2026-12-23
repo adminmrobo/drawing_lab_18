@@ -1,4 +1,4 @@
-/* ===================== 실험 1~6부 ===================== */
+/* ===================== 실험 1~6장 ===================== */
 var PW=560,PH=340,GY=316;
 P.p1_1=function(h){panelOf(h,PW,PH,function(s,v){var L=v.w==='L';floor(s,GY);
   var p=fighter(s,{x:180,H:40,gy:GY,who:'haru',sh:v.sh,hp:v.hp,curve:(v.sh-v.hp)/70,la:[-30,70],ra:[14,8],ll:L?[-2,1]:[-14,-6],rl:L?[14,6]:[2,-1],face:'calm'});

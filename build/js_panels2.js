@@ -1,4 +1,4 @@
-/* ===================== 실험 7~12부 ===================== */
+/* ===================== 실험 7~12장 ===================== */
 P.p7_1=function(h){panelOf(h,PW,PH,function(s,v){floor(s,GY);var u=v.u,wd=v.wd,f=wd+u;/* 몸은 왼쪽(−)으로 u m/s, 바람은 오른쪽(+)이 양수 → 머리카락이 느끼는 바람 = 바람 + 몸 속도 */var hf=Math.atan2(f,3.5)*180/Math.PI;if(v.bad)hf=-hf;
   var k=u/8;var p=fighter(s,{x:230,H:38,gy:GY,who:'sia',lean:-22*k,la:[-20-40*k,-40-80*k],ra:[16+40*k,-6-40*k],ll:[-6-40*k,-6+14*k],rl:[8+24*k,8+40*k],hf:hf,hl:2.3,look:-1,fd:{ll:-1,rl:-1},face:'calm'});
   if(u)arrow(s,120,60,120-u*9,60,{stroke:C.orange,w:4,head:13});lab(s,96,44,'몸 '+f2(u,0)+' m/s',{fill:C.orange,size:12.5});if(wd)arrow(s,wd>0?20:150,96,(wd>0?20:150)+wd*9,96,{stroke:C.blue,w:4,head:13});lab(s,96,122,'바람 '+num(wd,0)+' m/s',{fill:C.blue,size:12.5});
@@ -81,7 +81,7 @@ P.p11_3=function(h){panelOf(h,PW,PH,function(s,v){el('rect',{x:20,y:12,width:370
   frame(s,20,12,370,316,{fill:'none',w:2.4});var lay=1+(v.front&&n>1?1:0)+(n>0?1:0);ktxt(s,408,70,'겹 '+(n?lay:1)+'겹',{size:20,fill:C.navy,weight:'bold'});okRow(s,404,110,'앞뒤로 감쌈',v.front&&n>1);okRow(s,404,136,'얼굴이 보임',v.face);
   return (v.front&&n>1?'뒤의 빛 → 인물 → 앞의 빛, <b>세 겹</b>으로 겹쳐 인물이 마법 속에 들어가 있습니다. ':'빛이 모두 뒤에만 있으면 배경 그림 앞에 선 것처럼 보입니다. ')+(v.face?'얼굴은 가리지 않았습니다.':'<b>빛이 얼굴을 덮었습니다.</b> 눈과 입이 보이게 길을 틔워 주세요.');});};
 
-/* ---------------- 12부 진단 */
+/* ---------------- 12장 진단 */
 var FCHK=['① 기울기와 곡선 — 어깨·골반이 반대인가','② 관절과 원근 — 꺾임·덩어리·배율','③ 무게 — 중심선이 발 안에 있거나 다음 발이 있나','④ 흐름과 감정 — 머리·옷의 방향, 얼굴과 몸','⑤ 효과와 고정값 — 빛의 출발점, 가림, 장식'];
 var FCASE=[['차렷 자세로 겨누는 하루',1],['팔꿈치가 거꾸로 꺾인 박사',2],['막대 팔로 내지르는 모아',2],['허공에 기댄 시아',3],['머리카락이 앞으로 날리는 하루',4],['웃는 얼굴로 화내는 모아',4],['빛이 얼굴을 덮은 작화선생',5],['리본이 반대쪽인 모아',5]];
 function failFig(s,x,gy,H,i,mark){function rg(p,r){if(mark!==false)el('circle',{cx:p[0],cy:p[1],r:r,fill:'none',stroke:C.red,'stroke-width':2.8,'stroke-dasharray':'6 4'},s);}var o={x:x+(i===4?16:i===2?-16:0),H:H,gy:gy},p;if(i>0){o.sh=-6;o.hp=7;}function go(e){for(var k in e)o[k]=e[k];p=fighter(s,o);}

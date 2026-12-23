@@ -1,7 +1,7 @@
 import asyncio, sys
 from playwright.async_api import async_playwright
 import os,glob
-PAGES=["index.html","poses.html","cast.html"]+sorted(os.path.basename(f) for f in glob.glob(os.path.join(os.path.dirname(__file__),"..","[01]*_*.html")))+["practice/index.html"]
+PAGES=["index.html","poses.html","cast.html"]+sorted(os.path.basename(f) for f in glob.glob(os.path.join(os.path.dirname(__file__),"..","[01]*_*.html")))+["practice/index.html"]+sorted("part2/"+os.path.basename(f) for f in glob.glob(os.path.join(os.path.dirname(__file__),"..","part2","*.html")))
 async def main(shots=False):
     async with async_playwright() as p:
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
@@ -12,7 +12,7 @@ async def main(shots=False):
             for u in PAGES:
                 errs.clear();await pg.goto("http://localhost:8765/"+u);await pg.wait_for_timeout(1500)
                 ov=await pg.evaluate("document.documentElement.scrollWidth-window.innerWidth")
-                fails=await pg.evaluate("[...document.querySelectorAll('[data-panel]')].filter(h=>h.textContent.includes('불러오지 못했')).map(h=>h.dataset.panel)")
+                fails=await pg.evaluate("[...document.querySelectorAll('[data-panel],[data-p2]')].filter(h=>h.textContent.includes('불러오지 못했')).map(h=>h.dataset.panel||h.dataset.p2)")
                 e=[x for x in errs if 'fonts' not in x and 'net::' not in x and 'Failed to load resource' not in x]
                 if ov>2 or fails or e: bad+=1
                 print(w,u,"overflow",ov,"failpanels",fails,"err",e[:3])

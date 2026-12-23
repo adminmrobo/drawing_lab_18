@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>구조 먼저 그리기 연구실 18 · 포즈·격투 편 13부 — 실전 연습장</title>
-<meta name="description" content="포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12부를 함께 연습합니다.">
-<meta property="og:type" content="article"><meta property="og:title" content="구조 먼저 그리기 연구실 18 · 포즈·격투 편 13부 — 실전 연습장"><meta property="og:description" content="포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12부를 함께 연습합니다.">
+<title>구조 먼저 그리기 연구실 18 · 포즈·격투 편 13장 — 실전 연습장</title>
+<meta name="description" content="포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12장을 함께 연습합니다.">
+<meta property="og:type" content="article"><meta property="og:title" content="구조 먼저 그리기 연구실 18 · 포즈·격투 편 13장 — 실전 연습장"><meta property="og:description" content="포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크 네 곳을 직접 운영하며 1~12장을 함께 연습합니다.">
 <meta property="og:image" content="https://adminmrobo.github.io/drawing_lab_18/assets/og/og_13.jpg"><meta property="og:url" content="https://adminmrobo.github.io/drawing_lab_18/practice/index.html"><meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="안상선"><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <div id="prog"></div>
 <nav class="top"><div class="row"><a class="logo" href="../index.html">구조 먼저 그리기 <i>· 포즈·격투 편</i></a><div class="links"><a href="#fix">포즈 교정소</a><a href="#guess">실루엣 대기실</a><a href="#workshop">문장 공방</a><a href="#desk">진단 데스크</a><a href="#wrap">마무리</a></div></div></nav>
 <div class="cover"><div class="frame" data-img="cover_13"><img class="art" src="../assets/img/cover_13.webp" alt="최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루와 막 뒤의 실루엣" width="1600" height="1067" fetchpriority="high" decoding="async"></div></div>
-<header class="hero"><div class="wrap"><span class="kicker">13부 · 마지막 장</span><h1>실전 연습장</h1>
+<header class="hero"><div class="wrap"><span class="kicker">13장 · 마지막 장</span><h1>실전 연습장</h1>
 <p class="lead">최종 전투 다음 날, 격투장이 연습장으로 바뀌었습니다. 몬스터 역할을 마친 주판봇과 초파리도 동료로 돌아왔습니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-23 · v1.0</p></div></header>
 <section id="practice"><div class="wrap">
@@ -24,25 +24,25 @@
 <div class="scene" id="fix"><h2>포즈 교정소 — 차렷 자세를 살려 내기</h2><div class="box"><b>상황</b> — 주판봇이 저주 그림을 한 장 남겨 두었습니다. 하루가 차렷 자세로 굳어 있습니다. 주문에 맞게 두 선, 몸의 기울기, 다리, 머리카락을 고쳐 주세요.</div>
 <div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env"><label>주문 <select name="target"><option value="guard">겨눔 — 단단히 버티기</option><option value="dash">돌진 — 왼쪽으로 달려들기</option><option value="quiet">고요 — 조용한 필살기 직전</option></select></label></div><div class="ctrl ctl-me"><label>골반선(°) <input type="range" name="hp" min="-16" max="16" step="1" value="0"></label><label>어깨선(°) <input type="range" name="sh" min="-16" max="16" step="1" value="0"></label><label>몸의 기울기(− 왼쪽, °) <input type="range" name="lean" min="-36" max="36" step="2" value="0"></label><label>다리 벌림(°) <input type="range" name="w" min="2" max="36" step="1" value="3"></label><label>머리카락(− 왼쪽 / + 오른쪽, °) <input type="range" name="hf" min="-80" max="80" step="5" value="0"></label><label><input type="checkbox" name="kick"> 뒷발을 접어 다음 걸음 준비</label></div>
 <div class="board" aria-live="polite"></div><div class="pair"><div class="g1"></div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions"><li>겨눔 주문 완성</li><li>돌진 주문 완성</li><li>고요 주문 완성</li></ol></div>
-<p class="muted">배운 곳 다시 보기: <a href="../01_contrapposto.html#s1">1부 두 선</a> · <a href="../06_balance.html#s1">6부 중심선</a> · <a href="../06_balance.html#s3">6부 다음 발</a> · <a href="../07_hair_cloth.html#s1">7부 반대쪽</a></p></div>
+<p class="muted">배운 곳 다시 보기: <a href="../01_contrapposto.html#s1">1장 두 선</a> · <a href="../06_balance.html#s1">6장 중심선</a> · <a href="../06_balance.html#s3">6장 다음 발</a> · <a href="../07_hair_cloth.html#s1">7장 반대쪽</a></p></div>
 <div class="scene" id="guess"><h2>실루엣 대기실 — 막 뒤의 포즈 맞히기</h2><div class="box"><b>상황</b> — 막 뒤에서 선수들이 몸을 풉니다. 검은 모양만 보고 어떤 동작인지 고르면 막이 걷힙니다.</div>
 <div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env"><span class="hint">포즈는 여덟 가지 가운데 무작위로 나옵니다.</span></div><div class="ctrl ctl-me"><div class="gopts" style="width:100%"></div></div>
 <div class="board" aria-live="polite"></div><div class="pair"><div class="g1"></div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions"><li>3개 연속 맞히기</li><li>포즈 여섯 가지 이상 맞히기</li><li>틀리지 않고 5개 맞히기</li></ol></div>
-<p class="muted">배운 곳 다시 보기: <a href="../05_silhouette.html#s1">5부 빈 곳</a> · <a href="../05_silhouette.html#s2">5부 도형</a> · <a href="../09_action.html#s1">9부 순간</a></p></div>
+<p class="muted">배운 곳 다시 보기: <a href="../05_silhouette.html#s1">5장 빈 곳</a> · <a href="../05_silhouette.html#s2">5장 도형</a> · <a href="../09_action.html#s1">9장 순간</a></p></div>
 <div class="scene" id="workshop"><h2>필살기 문장 공방 — 일곱 조각으로 주문 쓰기</h2><div class="box"><b>상황</b> — 하루의 필살기를 그림 도구에 주문합니다. 시끄러운 필살기와 조용한 필살기, 두 가지 주문서를 완성하세요.</div>
 <div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env"><label>주문 <select name="goal"><option value="loud">시끄러운 필살기 — 날아오는 주먹</option><option value="quiet">조용한 필살기 — 끝난 뒤의 고요</option></select></label></div><div class="ctrl ctl-me"><div class="ow" style="width:100%"></div></div>
 <div class="board" aria-live="polite"></div><div class="pair"><div class="g1"><div class="promptbox"><b>조립된 필살기 문장</b><pre aria-live="polite"></pre><button type="button" class="btn copy">복사하기</button></div></div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions"><li>시끄러운 필살기 문장을 어긋난 곳 없이 완성</li><li>조용한 필살기 문장을 어긋난 곳 없이 완성</li><li>두 주문서를 모두 완성</li></ol></div>
-<p class="muted">배운 곳 다시 보기: <a href="../04_overpers.html#s1">4부 원근</a> · <a href="../10_special.html#s1">10부 세 순간</a> · <a href="../10_special.html#s2">10부 효과선</a> · <a href="../10_special.html#s3">10부 고요함</a></p></div>
+<p class="muted">배운 곳 다시 보기: <a href="../04_overpers.html#s1">4장 원근</a> · <a href="../10_special.html#s1">10장 세 순간</a> · <a href="../10_special.html#s2">10장 효과선</a> · <a href="../10_special.html#s3">10장 고요함</a></p></div>
 <div class="scene" id="desk"><h2>진단 데스크 — 처음 틀린 곳 맞히기</h2><div class="box"><b>상황</b> — 증상이 적힌 쪽지가 하나씩 들어옵니다. 다섯 줄 점검표를 떠올리며 원인을 고르세요.</div>
 <div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env"><span class="hint">증상은 무작위로 들어옵니다.</span></div><div class="ctrl ctl-me"><div style="width:100%"><p class="sym" style="font-weight:600"></p><div class="opts deskopts"></div></div></div>
 <div class="board" aria-live="polite"></div><div class="pair"><div class="g1"></div><div class="g2"></div></div><div class="talk"></div><h4>미션</h4><ol class="missions"><li>3개 연속 정답</li><li>8종 원인을 모두 한 번 이상 맞히기</li><li>틀리지 않고 5개 맞히기</li></ol></div>
-<p class="muted">배운 곳 다시 보기: <a href="../12_failure_lab.html#s1">12부 진단 순서</a> · <a href="../12_failure_lab.html#fails">12부 실패 8종</a></p></div>
+<p class="muted">배운 곳 다시 보기: <a href="../12_failure_lab.html#s1">12장 진단 순서</a> · <a href="../12_failure_lab.html#fails">12장 실패 8종</a></p></div>
 </div></section>
 <section id="wrap"><div class="wrap"><h2>마무리 — 내 캐릭터의 첫 경기</h2>
 <div class="box"><p>네 작업대가 묻는 것은 같습니다. <b>이 사람은 지금 무엇을 하고 있고, 다음 순간에는 어떻게 될까?</b> 그 답이 그림에서 읽히면 좋은 포즈입니다.</p>
-<p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12부의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
+<p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12장의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
 <p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 실제 무술 동작을 가르치는 것이 아니니 따라 하지 마세요.</p></div>
-<div class="next"><a href="../12_failure_lab.html">← 12부 실패 실험실</a><a href="../index.html">목차로 →</a></div></div></section>
+<div class="next"><a href="../12_failure_lab.html">← 12장 실패 실험실</a><a href="../part2/index.html">2부 구도와 프롬프트로 →</a></div></div></section>
 <section id="kg"><div class="wrap"><h2>지식 색인 — 이 페이지의 낱말 찾기</h2>
 <p class="muted">이 페이지에 나온 개념·방법·비유·쓰임을 모았습니다. 검색하고, "설명 보러 가기"로 본문에 돌아갑니다.</p><div id="kg-mount"></div></div></section>
 <section id="export"><div class="wrap"><h2>온톨로지·서지 꾸러미 내려받기</h2>
@@ -59,7 +59,7 @@
 <p>등장인물은 모두 성인입니다(하루·시아·모아는 20대, 작화선생은 30대 후반, 박사는 성인 남성). 이 편의 격투는 보호 장갑과 매트를 갖춘 친선 스포츠로, 다치거나 피가 나는 장면은 그리지 않습니다. 실제 무술을 가르치는 글이 아니니 따라 하지 마세요. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-23 · v1.0</p>
-<p><a href="../index.html">목차</a> · <a href="../01_contrapposto.html">1부</a> · <a href="../02_s_curve.html">2부</a> · <a href="../03_joints.html">3부</a> · <a href="../04_overpers.html">4부</a> · <a href="../05_silhouette.html">5부</a> · <a href="../06_balance.html">6부</a> · <a href="../07_hair_cloth.html">7부</a> · <a href="../08_emotion.html">8부</a> · <a href="../09_action.html">9부</a> · <a href="../10_special.html">10부</a> · <a href="../11_magic.html">11부</a> · <a href="../12_failure_lab.html">12부</a> · <a href="../practice/index.html">13부 실전 연습장</a> · <a href="https://github.com/adminmrobo/drawing_lab_18">저장소</a></p>
+<p><a href="../index.html">목차</a> · <a href="../01_contrapposto.html">1장</a> · <a href="../02_s_curve.html">2장</a> · <a href="../03_joints.html">3장</a> · <a href="../04_overpers.html">4장</a> · <a href="../05_silhouette.html">5장</a> · <a href="../06_balance.html">6장</a> · <a href="../07_hair_cloth.html">7장</a> · <a href="../08_emotion.html">8장</a> · <a href="../09_action.html">9장</a> · <a href="../10_special.html">10장</a> · <a href="../11_magic.html">11장</a> · <a href="../12_failure_lab.html">12장</a> · <a href="../practice/index.html">13장 실전 연습장</a> · <a href="../part2/index.html">2부 구도와 프롬프트</a> · <a href="https://github.com/adminmrobo/drawing_lab_18">저장소</a></p>
 </div></footer>
 <script src="../assets/panels.js"></script>
 </body></html>

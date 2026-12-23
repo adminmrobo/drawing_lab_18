@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""9~12부 본문"""
+"""9~12장 본문"""
 from dsl import *
 from panels_ctrl import FNAMES
-P9 = PART(9, "action", "액션 — 다 뻗은 순간보다 뻗는 도중", "액션", "3관 살아 있는 몸 · 9부 · 모델 하루·시아",
+P9 = PART(9, "action", "액션 — 다 뻗은 순간보다 뻗는 도중", "액션", "3관 살아 있는 몸 · 9장 · 모델 하루·시아",
  "가장 빠른 순간은 동작의 한가운데입니다. 도중의 자세, 앞길 비우기, 일부러 무너뜨리기로 멈춘 그림에 움직임을 넣습니다.",
  "결승 1라운드. 하루와 시아가 맞붙습니다. 주판봇이 저주 카메라의 셔터를 누르자 두 사람이 멈춥니다. 주먹을 끝까지 뻗고 멈춘 하루. 멋진데… 왜 기념사진 같을까요?",
  ("동작의 어느 순간을 그릴지 고르고, 화면 전체가 그 움직임을 돕게 합니다.", "다 끝난 자세를 그리면 속도가 0인 순간이라 멈춘 것처럼 보입니다.", "격투, 스포츠, 달리기 장면과 영상의 한 장면 고르기에 씁니다."),
@@ -33,7 +33,7 @@ P9 = PART(9, "action", "액션 — 다 뻗은 순간보다 뻗는 도중", "액�
   ("오른쪽으로 달리는 인물은 화면의 어디에 두면 좋을까요?", ["왼쪽에 두고 오른쪽을 비운다", "오른쪽 끝에 붙인다", "기둥 바로 뒤에 둔다"], 0, "가는 쪽을 넓게 비웁니다.", "시아가 왼쪽으로 달릴 때는 오른쪽에 섰습니다."),
   B=("B — 앞길 막기", "시아 — 달려가는 얼굴 바로 앞에 굵은 기둥이 선 장면", "a thick vertical pillar stands directly in front of her face, blocking the way, vertical lines in the background", ["A의 앞쪽 공간이 절반보다 넓은가", "B에서 부딪힐 것 같은 느낌이 드나", "시아의 자세는 두 그림이 비슷한가"])),
  ST(9, 3, "맞은 쪽은 일부러 무너뜨린다", "균형이 무너져야 상대의 힘이 보입니다", "일부러 불안정하게", "볼링핀",
-  ["6부에서 배운 대로 두 사람 모두 균형을 잡아 그리고 싶어집니다.", "정타를 맞은 사람이 꼿꼿이 서 있으면 주먹이 솜방망이처럼 보입니다.", "점수를 내준 쪽은 중심선을 발 밖으로 보냅니다. 다친 모습 대신 기울기와 놀란 표정으로 힘을 보여 줍니다."],
+  ["6장에서 배운 대로 두 사람 모두 균형을 잡아 그리고 싶어집니다.", "정타를 맞은 사람이 꼿꼿이 서 있으면 주먹이 솜방망이처럼 보입니다.", "점수를 내준 쪽은 중심선을 발 밖으로 보냅니다. 다친 모습 대신 기울기와 놀란 표정으로 힘을 보여 줍니다."],
   "때린 쪽의 힘은 맞은 쪽이 그린다.", "볼링공이 얼마나 센지는 공이 아니라 핀이 날아가는 모습을 보고 압니다.",
   "액션 영화에서도 주먹보다 맞는 배우의 연기가 힘을 만듭니다. 게임에서는 맞은 쪽이 잠깐 멈추는 연출로 충격을 더합니다.",
   "박사:e07|하루의 주먹이 시아의 보호대에 닿았다. 시아를 어떻게 그릴까?\n주판|상처를 추가할까요?\nX2|상처는 필요 없습니다. 균형만 무너뜨려 보세요.\n시아:e24|0.8로 기울이니 중심선이 발 밖이에요. …아프진 않은데, 졌다는 느낌이 나요.",
@@ -49,7 +49,7 @@ P9 = PART(9, "action", "액션 — 다 뻗은 순간보다 뻗는 도중", "액�
  [("1단계 순간", "속도는 한가운데가 최고, 양 끝은 0", "아직 굽은 팔꿈치"), ("2단계 앞길", "앞쪽 공간 55% 이상(예시)", "얼굴 앞의 세로선 치우기"), ("3단계 무너짐", "맞은 쪽의 중심선을 발 밖으로", "상처 대신 기울기")],
  "박사|마지막 라운드. 여기서는 평범한 기술로는 안 돼.\n하루:e24|저, 아껴 둔 게 있어요.\n시아:e14|저도 하나 있어요.\nX1|잠깐만요, 4관 안쪽에서 두 가지 소리가 나요. 삐걱삐걱, 그리고 날갯소리…")
 
-P10 = PART(10, "special", "필살기 — 세 순간과 효과선", "필살기", "4관 빛나는 몸 · 10부 · 모델 하루·박사",
+P10 = PART(10, "special", "필살기 — 세 순간과 효과선", "필살기", "4관 빛나는 몸 · 10장 · 모델 하루·박사",
  "필살기의 직전·한가운데·직후 가운데 하나를 고르고, 효과선으로 시선을 모읍니다. 거의 움직이지 않는 조용한 필살기도 실험합니다.",
  "결승 2라운드. 1점 뒤진 하루가 눈을 감고 숨을 고릅니다. 4관의 어둠 속에서 주판봇과 초파리가 함께 지켜봅니다. 주판봇이 폭죽 버튼에 손을 올리자 박사가 소리칩니다. '효과는 마지막이야. 먼저 어느 순간을 보일지 정해!'",
  ("가장 멋진 한 장면을 만들기 위해 순간, 효과, 고요함을 고릅니다.", "계획 없이 효과만 쏟으면 무엇을 하는지 모르는 그림이 됩니다.", "만화의 큰 장면, 게임의 기술 컷, 포스터의 주인공 그림에 씁니다."),
@@ -97,7 +97,7 @@ P10 = PART(10, "special", "필살기 — 세 순간과 효과선", "필살기", 
  [("1단계 세 순간", "직전 = 매력, 한가운데 = 박력, 직후 = 여운", "도중에 바꾸지 않기"), ("2단계 효과선", "선의 수 × 각 ÷ 360 = 20~50%(예시)", "모이는 점부터 정하기"), ("3단계 고요함", "작은 동작 + 밝기 차 + 원", "그 인물다운가")],
  "박사|우승은 정해졌지만 마지막 문이 남았다. 이번엔 다 함께 간다. 그 전에 마법을 익혀 두자.\n모아:e19|마법이요?!\n시아:e14|지팡이는… 제가 챙겨 왔어요.\n선생:e15|저는 연필이면 충분해요.")
 
-P11 = PART(11, "magic", "마법 — 빛이 어디에서 나오는가", "마법", "4관 빛나는 몸 · 11부 · 모델 시아·모아·작화선생",
+P11 = PART(11, "magic", "마법 — 빛이 어디에서 나오는가", "마법", "4관 빛나는 몸 · 11장 · 모델 시아·모아·작화선생",
  "전투형·마법소녀형·비밀형으로 마법 포즈를 나누고, 빛의 출발점과 마법진의 자리, 앞뒤로 겹치는 효과를 실험합니다.",
  "최종 보스와 싸우기 전 마지막 훈련, 마법 태그전입니다. 시아와 모아가 한 팀, 작화선생과 박사가 한 팀입니다. 네 가지 빛이 한꺼번에 날아다니는데, X1은 누가 쏜 빛인지 모르겠다고 합니다. 빛에도 주인이 있어야 합니다.",
  ("마법의 유형을 고르고, 빛이 손이나 지팡이에서 나와 인물을 감싸게 합니다.", "빛을 아무 데나 넣으면 누가 쓰는 마법인지, 배경 조명인지 알 수 없습니다.", "판타지 일러스트, 게임 기술 장면, 포스터의 빛 연출에 씁니다."),
@@ -109,7 +109,7 @@ P11 = PART(11, "magic", "마법 — 빛이 어디에서 나오는가", "마법",
   "유형이 포즈와 빛의 양을 정한다.", "큰 소리로 손을 흔드는 인사, 윙크하는 인사, 고개만 끄덕이는 인사. 뜻은 같아도 사람마다 어울리는 것이 다릅니다.",
   "비밀형은 한 장으로 그리기가 가장 어렵습니다. 효과가 없으니 손짓과 함께 '벌어진 일'(떠오른 책, 놀란 사람)을 한 화면에 넣어야 합니다.",
   "박사:e07|시아, 모아, 작화선생. 누가 어떤 유형일까?\n주판|전원 전투형, 효과 100%로 통일하겠습니다!\nX2|유형마다 초록 구간이 다릅니다. 바꿔 보세요.\n선생:e15|저는 비밀형이네요. 효과 10%, 책 한 권만 떠오르게 할게요.",
-  ["전투형은 효과 60% 이상, 마법소녀형은 40~85%, 비밀형은 20% 이하가 어울립니다(예시).", "마법소녀형은 1부의 두 선과 2부의 S자를 가장 많이 씁니다. 곡선이 약하면 귀여움도 약해집니다.", "두 유형을 섞어도 됩니다. 다만 하나를 확실히 익힌 뒤에 섞습니다."],
+  ["전투형은 효과 60% 이상, 마법소녀형은 40~85%, 비밀형은 20% 이하가 어울립니다(예시).", "마법소녀형은 1장의 두 선과 2장의 S자를 가장 많이 씁니다. 곡선이 약하면 귀여움도 약해집니다.", "두 유형을 섞어도 됩니다. 다만 하나를 확실히 익힌 뒤에 섞습니다."],
   ("시아(전투형)·모아(마법소녀형)·작화선생(비밀형) — 유형마다 다른 마법 포즈 셋", ["sia", "moa", "teacher"], "three characters in three separate areas of one wide picture: Sia thrusting her open palm forward with a big blue energy circle (battle type); Moa in a cute S-curve pose on one leg raising a heart wand with sparkles (magical performer type); the Drawing Teacher calmly lifting one finger while a single book floats beside her (secret type)", W),
   ("AI에게 'magic'이라고만 적었더니 셋 다 똑같은 빛 구슬을 들었습니다. 어떻게 할까요?", "사람마다 줄을 나눠 유형과 효과의 양을 적습니다. 'the Teacher: almost no visible effect, only a floating book'처럼 '없음'도 분명히 적어야 합니다."),
   "세 유형은 작법에서 흔히 쓰는 구분을 이 편에 맞게 정리한 것입니다. 여기에 속하지 않는 마법도 많습니다.",
@@ -147,21 +147,21 @@ def F(n, who, title, asked, alt, fixalt, symptom, ans, ok, no, link, fix, en, fi
     return dict(key=f"f{n}_fail", fix_key=f"f{n}_fixed", who=who, ar=ar, title=f"실패 {n} · {title}", asked=asked, alt=alt, fix_alt=fixalt, symptom=symptom, q="처음 걸리는 점검 줄은?",
                 opts=["① 기울기와 곡선", "② 관절과 원근", "③ 무게", "④ 흐름과 감정", "⑤ 효과와 고정값"], ans=ans, ok=ok, no=no, link=link, fix=fix, en=en, fixen=fixen)
 FAILS = [
- F(1, ["haru"], FNAMES[0], "겨눔 자세로 노려보는 하루의 전신", "하루 — 어깨와 골반이 수평이고 좌우가 똑같은 겨눔 자세(의도적 실패)", "하루 — 골반과 어깨가 반대로 기운 겨눔 자세", "주먹은 들었는데 차렷 자세에 손만 올린 것 같다.", 0, "첫 줄에서 걸립니다. 골반선부터 다시 정합니다.", "맨 위의 줄부터 보세요. 두 선이 어떤가요?", ("01_contrapposto.html#s1", "1부 1단계 두 선"),
+ F(1, ["haru"], FNAMES[0], "겨눔 자세로 노려보는 하루의 전신", "하루 — 어깨와 골반이 수평이고 좌우가 똑같은 겨눔 자세(의도적 실패)", "하루 — 골반과 어깨가 반대로 기운 겨눔 자세", "주먹은 들었는데 차렷 자세에 손만 올린 것 같다.", 0, "첫 줄에서 걸립니다. 골반선부터 다시 정합니다.", "맨 위의 줄부터 보세요. 두 선이 어떤가요?", ("01_contrapposto.html#s1", "1장 1단계 두 선"),
    "Pose: weight on her left leg, left hip raised, shoulders tilted the opposite way, torso slightly twisted.", "a completely stiff and symmetrical guard pose, shoulders and hips perfectly level, feet together", "a natural guard pose, weight on one leg with that hip raised, shoulders tilted the opposite way, feet apart"),
- F(2, ["doctor"], FNAMES[1], "팔을 뻗어 막는 박사의 전신", "박사 — 앞으로 뻗은 팔의 팔꿈치가 반대로 꺾인 전신(의도적 실패, 다친 묘사 없음)", "박사 — 팔꿈치가 안쪽으로 자연스럽게 굽은 막기 자세", "자세는 힘찬데 팔꿈치가 반대로 돌아가 보기만 해도 불편하다.", 1, "관절에서 걸립니다. 접히는 쪽이 어디를 향하는지 적습니다.", "어깨와 골반은 잘 기울었습니다. 그다음 줄을 보세요.", ("03_joints.html#s1", "3부 1단계 경첩"),
+ F(2, ["doctor"], FNAMES[1], "팔을 뻗어 막는 박사의 전신", "박사 — 앞으로 뻗은 팔의 팔꿈치가 반대로 꺾인 전신(의도적 실패, 다친 묘사 없음)", "박사 — 팔꿈치가 안쪽으로 자연스럽게 굽은 막기 자세", "자세는 힘찬데 팔꿈치가 반대로 돌아가 보기만 해도 불편하다.", 1, "관절에서 걸립니다. 접히는 쪽이 어디를 향하는지 적습니다.", "어깨와 골반은 잘 기울었습니다. 그다음 줄을 보세요.", ("03_joints.html#s1", "3장 1단계 경첩"),
    "Arm: elbow bends naturally inward, forearm raised in front of the chest.", "a drawing mistake: the extended arm has an anatomically impossible elbow direction like a badly assembled mannequin, no injury, no pain, neutral face", "a solid blocking pose, elbow naturally bent inward, forearm in front of the chest"),
- F(3, ["moa"], FNAMES[2], "앞으로 주먹을 내지르는 모아", "모아 — 주먹부터 어깨까지 굵기가 같아 막대처럼 보이는 정권(의도적 실패)", "모아 — 주먹·아래팔·위팔이 차례로 작아지는 정권", "앞으로 뻗었다는데 옆으로 든 짧은 팔처럼 보인다.", 1, "원근에서 걸립니다. 세 덩어리의 크기를 따로 적습니다.", "팔꿈치는 바르게 굽었습니다. 크기를 견주어 보세요.", ("04_overpers.html#s1", "4부 1단계 세 덩어리"),
+ F(3, ["moa"], FNAMES[2], "앞으로 주먹을 내지르는 모아", "모아 — 주먹부터 어깨까지 굵기가 같아 막대처럼 보이는 정권(의도적 실패)", "모아 — 주먹·아래팔·위팔이 차례로 작아지는 정권", "앞으로 뻗었다는데 옆으로 든 짧은 팔처럼 보인다.", 1, "원근에서 걸립니다. 세 덩어리의 크기를 따로 적습니다.", "팔꿈치는 바르게 굽었습니다. 크기를 견주어 보세요.", ("04_overpers.html#s1", "4장 1단계 세 덩어리"),
    "Perspective: fist close to the camera about 2.5 times larger, forearm smaller, upper arm smallest.", "punching toward the viewer but without any foreshortening, the arm is a uniform tube of the same thickness from shoulder to fist, looks flat", "punching toward the viewer with strong foreshortening: very large fist, smaller forearm, smallest upper arm"),
- F(4, ["sia"], FNAMES[3], "여유롭게 몸을 기울인 시아의 전신", "시아 — 두 발을 모은 채 몸이 크게 기울어 허공에 기댄 듯한 전신(의도적 실패)", "시아 — 기운 몸 아래로 발을 벌려 버티는 전신", "여유로워 보이려 했는데 보이지 않는 벽에 기댄 것 같다.", 2, "무게에서 걸립니다. 중심선 아래에 발을 놓습니다.", "두 선과 관절은 괜찮습니다. 배꼽에서 아래로 선을 그어 보세요.", ("06_balance.html#s1", "6부 1단계 중심선"),
+ F(4, ["sia"], FNAMES[3], "여유롭게 몸을 기울인 시아의 전신", "시아 — 두 발을 모은 채 몸이 크게 기울어 허공에 기댄 듯한 전신(의도적 실패)", "시아 — 기운 몸 아래로 발을 벌려 버티는 전신", "여유로워 보이려 했는데 보이지 않는 벽에 기댄 것 같다.", 2, "무게에서 걸립니다. 중심선 아래에 발을 놓습니다.", "두 선과 관절은 괜찮습니다. 배꼽에서 아래로 선을 그어 보세요.", ("06_balance.html#s1", "6장 1단계 중심선"),
    "Weight: center of gravity between both feet, one foot stepped out to the side to support the lean, contact shadows.", "leaning far to the side about thirty degrees with both feet together and nothing to lean on, looks like floating", "leaning to the side with one foot stepped wide to support her weight, feet planted, contact shadows"),
- F(5, ["haru"], FNAMES[4], "왼쪽으로 달려가는 하루", "하루 — 왼쪽으로 달리는데 긴 머리카락도 왼쪽 앞으로 날리는 전신(의도적 실패)", "하루 — 왼쪽으로 달리고 머리카락은 오른쪽으로 흐르는 전신", "힘껏 달리는데 뒤에서 태풍이 미는 것 같다.", 3, "흐름에서 걸립니다. 몸과 머리카락의 방향을 둘 다 적습니다.", "달리는 자세 자체는 좋습니다. 머리카락을 보세요.", ("07_hair_cloth.html#s1", "7부 1단계 반대쪽"),
+ F(5, ["haru"], FNAMES[4], "왼쪽으로 달려가는 하루", "하루 — 왼쪽으로 달리는데 긴 머리카락도 왼쪽 앞으로 날리는 전신(의도적 실패)", "하루 — 왼쪽으로 달리고 머리카락은 오른쪽으로 흐르는 전신", "힘껏 달리는데 뒤에서 태풍이 미는 것 같다.", 3, "흐름에서 걸립니다. 몸과 머리카락의 방향을 둘 다 적습니다.", "달리는 자세 자체는 좋습니다. 머리카락을 보세요.", ("07_hair_cloth.html#s1", "7장 1단계 반대쪽"),
    "Flow: she runs to the LEFT, hair and belt stream to the RIGHT.", "running to the left while her very long hair blows forward to the left past her face", "running to the left while her very long hair streams behind her to the right", W),
- F(6, ["moa"], FNAMES[5], "화가 난 모아의 상반신", "모아 — 주먹을 치켜들고 화난 자세인데 얼굴은 활짝 웃는 상반신(의도적 실패)", "모아 — 치켜든 주먹과 찌푸린 눈썹이 맞는 화난 상반신", "화난 장면이라는데 어쩐지 무섭다.", 3, "감정에서 걸립니다. 얼굴과 몸을 같은 감정으로 맞춥니다.", "흐르는 머리카락은 괜찮습니다. 얼굴과 몸을 따로 가려 보세요.", ("08_emotion.html#s3", "8부 3단계 맞춤과 어긋남"),
+ F(6, ["moa"], FNAMES[5], "화가 난 모아의 상반신", "모아 — 주먹을 치켜들고 화난 자세인데 얼굴은 활짝 웃는 상반신(의도적 실패)", "모아 — 치켜든 주먹과 찌푸린 눈썹이 맞는 화난 상반신", "화난 장면이라는데 어쩐지 무섭다.", 3, "감정에서 걸립니다. 얼굴과 몸을 같은 감정으로 맞춥니다.", "흐르는 머리카락은 괜찮습니다. 얼굴과 몸을 따로 가려 보세요.", ("08_emotion.html#s3", "8장 3단계 맞춤과 어긋남"),
    "Face: angry eyebrows, shouting mouth. Body: raised shoulders, clenched fist.", "angry body language with raised shoulders and a clenched raised fist, but a big cheerful smile on her face", "angry body language with raised shoulders and a clenched raised fist, matching angry eyebrows and shouting mouth"),
- F(7, ["teacher"], FNAMES[6], "마법을 쓰는 작화선생의 상반신", "작화선생 — 초록빛 띠가 눈과 입을 지나가 얼굴이 보이지 않는 상반신(의도적 실패)", "작화선생 — 빛의 띠가 허리 앞과 등 뒤로 지나가 얼굴이 또렷한 상반신", "빛은 예쁜데 누구인지 모르겠다.", 4, "효과에서 걸립니다. 빛이 지나가도 되는 곳을 적습니다.", "포즈도 흐름도 맞습니다. 맨 아래 줄만 남았네요.", ("11_magic.html#s3", "11부 3단계 세 겹"),
+ F(7, ["teacher"], FNAMES[6], "마법을 쓰는 작화선생의 상반신", "작화선생 — 초록빛 띠가 눈과 입을 지나가 얼굴이 보이지 않는 상반신(의도적 실패)", "작화선생 — 빛의 띠가 허리 앞과 등 뒤로 지나가 얼굴이 또렷한 상반신", "빛은 예쁜데 누구인지 모르겠다.", 4, "효과에서 걸립니다. 빛이 지나가도 되는 곳을 적습니다.", "포즈도 흐름도 맞습니다. 맨 아래 줄만 남았네요.", ("11_magic.html#s3", "11장 3단계 세 겹"),
    "Effects: light ribbons pass only behind her and in front of her waist, face completely unobstructed.", "casting magic, a thick green light ribbon passes directly across her eyes and mouth hiding her face", "casting magic, green light ribbons pass behind her back and in front of her waist only, her face completely visible"),
- F(8, ["moa"], FNAMES[7], "승리 포즈를 한 모아의 상반신", "모아 — 흰 리본이 오른쪽 귀(보는 사람 왼쪽)에 달린 상반신(의도적 실패)", "모아 — 흰 리본이 왼쪽 귀(보는 사람 오른쪽)에 달린 상반신", "다 좋은데 거울에 비친 모아 같다.", 4, "고정값에서 걸립니다. 좌우는 '보는 사람 기준'까지 적습니다.", "포즈와 빛은 맞습니다. 장식을 보세요.", ("12_failure_lab.html#s1", "12부 1단계 진단 순서"),
+ F(8, ["moa"], FNAMES[7], "승리 포즈를 한 모아의 상반신", "모아 — 흰 리본이 오른쪽 귀(보는 사람 왼쪽)에 달린 상반신(의도적 실패)", "모아 — 흰 리본이 왼쪽 귀(보는 사람 오른쪽)에 달린 상반신", "다 좋은데 거울에 비친 모아 같다.", 4, "고정값에서 걸립니다. 좌우는 '보는 사람 기준'까지 적습니다.", "포즈와 빛은 맞습니다. 장식을 보세요.", ("12_failure_lab.html#s1", "12장 1단계 진단 순서"),
    "EXACTLY ONE white ribbon over her LEFT ear (viewer's RIGHT side).", "victory pose, but the white ribbon is placed over her RIGHT ear (viewer's left side)", "victory pose, the white ribbon is over her LEFT ear (viewer's right side)"),
 ]
 _s = ST(12, 1, "진단 순서 — 큰 것에서 작은 것으로", "기울기·곡선 → 관절·원근 → 무게 → 흐름·감정 → 효과·고정값", "다섯 줄 점검표", "병원의 문진표",
@@ -174,7 +174,7 @@ _s = ST(12, 1, "진단 순서 — 큰 것에서 작은 것으로", "기울기·�
   "다섯 줄은 이 편에서 배운 순서로 만든 점검표입니다. 비율이나 손 모양은 14 몸 부품 편의 점검표를 함께 쓰세요.",
   ("팔꿈치도 이상하고 리본도 반대쪽입니다. 무엇부터 고칠까요?", ["팔꿈치(② 관절)", "리본(⑤ 고정값)", "둘을 한꺼번에"], 0, "위쪽 줄부터 하나씩 고칩니다.", "점검표의 번호를 견주어 보세요."))
 _s["panel"] = PC("p12_order"); _s["img"] = None; _s["A"] = None
-P12 = PART(12, "failure_lab", "실패 사례 실험실 — 처음 틀린 곳 하나", "실패 실험실", "4관 빛나는 몸 · 12부 · 의도적 실패 8종",
+P12 = PART(12, "failure_lab", "실패 사례 실험실 — 처음 틀린 곳 하나", "실패 실험실", "4관 빛나는 몸 · 12장 · 의도적 실패 8종",
  "최종 보스가 던진 저주 그림 여덟 장을 다섯 줄 점검표로 진단하고, 고치는 문장 하나로 풀어냅니다.",
  "마지막 문 안쪽. 주판봇의 어깨에 초파리가 올라타 하나의 몬스터가 되었습니다. 저주 그림 여덟 장이 날아옵니다. 맞으면 그림처럼 굳어 버립니다. X2가 점검표를 펼칩니다. '다 틀린 그림이 아닙니다. 처음 틀린 곳이 하나씩 있을 뿐입니다.'",
  ("실패한 포즈를 다섯 줄로 차례차례 짚어, 처음 틀린 곳을 찾아 한 문장으로 고칩니다.", "감으로 고치면 같은 실패를 되풀이하고, 맞던 곳까지 망가집니다.", "AI 그림을 고를 때, 팀에서 수정 의견을 쓸 때, 내 그림을 스스로 볼 때 씁니다."),
@@ -187,6 +187,6 @@ P12 = PART(12, "failure_lab", "실패 사례 실험실 — 처음 틀린 곳 하
  "주판:e15|몬스터 역할, 더웠습니다. 제 포즈부터 고쳐 주십시오!\n초파|나는 재밌었는데. 약점 찾는 건 원래 하던 일이고.\nX1|연습장이 열렸어요. 포즈 교정소, 실루엣 대기실, 필살기 문장 공방, 진단 데스크예요!\n박사|이론은 끝이다. 마지막은 직접 해 보는 순서.")
 P12["fails"] = FAILS
 P12["drift"] = dict(title="낱말 하나로 어려 보이는 쏠림", body=[
- "포즈가 맞아도 인물이 어려 보일 때가 있습니다. '마법소녀(magical girl)', '귀여운(cute)', '소녀(girl)' 같은 낱말이 들어가면 AI가 머리를 키우고 다리를 줄이기 쉽습니다. 11부의 마법소녀형이 특히 그렇습니다.",
+ "포즈가 맞아도 인물이 어려 보일 때가 있습니다. '마법소녀(magical girl)', '귀여운(cute)', '소녀(girl)' 같은 낱말이 들어가면 AI가 머리를 키우고 다리를 줄이기 쉽습니다. 11장의 마법소녀형이 특히 그렇습니다.",
  "이 편의 하루·시아·모아는 20대, 작화선생은 30대 후반, 박사는 성인 남성입니다. 유형 이름 대신 옷과 동작을 풀어 적고, 'adult woman in her twenties, about 7 heads tall'을 함께 넣습니다. 예: 'heart wand, ruffled stage costume, S-curve pose, adult woman in her twenties'.",
  "격투 장면도 마찬가지입니다. 'fighting girls' 대신 'two adult athletes sparring with protective gear'라고 적으면 나이와 수위가 함께 안정됩니다."])
