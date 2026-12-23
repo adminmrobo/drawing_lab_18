@@ -602,6 +602,294 @@
    "part": "13부 표지",
    "alt": "최종 전투 다음 날의 연습장 · 주판봇의 자세를 고쳐 주는 하루, 흰 막 앞의 작화선생, 점검표를 든 초파리",
    "ready": true
+  },
+  "c01_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 01",
+   "alt": "하루 — 겨눔, 눈높이 · 비스듬한 앞",
+   "ready": false
+  },
+  "c01_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 01",
+   "alt": "시아 — 겨눔, 눈높이 · 비스듬한 앞",
+   "ready": false
+  },
+  "c01_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 01",
+   "alt": "모아 — 겨눔, 눈높이 · 비스듬한 앞",
+   "ready": false
+  },
+  "c01_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 01",
+   "alt": "작화선생 — 겨눔, 눈높이 · 비스듬한 앞",
+   "ready": false
+  },
+  "c02_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 02",
+   "alt": "하루 — 뛰어오르기, 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c02_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 02",
+   "alt": "시아 — 뛰어오르기, 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c02_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 02",
+   "alt": "모아 — 뛰어오르기, 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c02_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 02",
+   "alt": "작화선생 — 뛰어오르기, 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c03_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 03",
+   "alt": "하루 — S자 피하기, 하이 앵글 · 비스듬한 앞",
+   "ready": false
+  },
+  "c03_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 03",
+   "alt": "시아 — S자 피하기, 하이 앵글 · 비스듬한 앞",
+   "ready": false
+  },
+  "c03_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 03",
+   "alt": "모아 — S자 피하기, 하이 앵글 · 비스듬한 앞",
+   "ready": false
+  },
+  "c03_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 03",
+   "alt": "작화선생 — S자 피하기, 하이 앵글 · 비스듬한 앞",
+   "ready": false
+  },
+  "c04_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 04",
+   "alt": "하루 — 옆차기, 낮은 눈높이 · 정면",
+   "ready": false
+  },
+  "c04_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 04",
+   "alt": "시아 — 옆차기, 낮은 눈높이 · 정면",
+   "ready": false
+  },
+  "c04_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 04",
+   "alt": "모아 — 옆차기, 낮은 눈높이 · 정면",
+   "ready": false
+  },
+  "c04_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 04",
+   "alt": "작화선생 — 옆차기, 낮은 눈높이 · 정면",
+   "ready": false
+  },
+  "c05_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 05",
+   "alt": "하루 — 화면 앞 주먹, 눈높이 · 아주 가까이",
+   "ready": false
+  },
+  "c05_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 05",
+   "alt": "시아 — 화면 앞 주먹, 눈높이 · 아주 가까이",
+   "ready": false
+  },
+  "c05_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 05",
+   "alt": "모아 — 화면 앞 주먹, 눈높이 · 아주 가까이",
+   "ready": false
+  },
+  "c05_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 05",
+   "alt": "작화선생 — 화면 앞 주먹, 눈높이 · 아주 가까이",
+   "ready": false
+  },
+  "c06_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 06",
+   "alt": "하루 — 낮게 버티기, 하이 앵글 · 많이 내려다봄",
+   "ready": false
+  },
+  "c06_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 06",
+   "alt": "시아 — 낮게 버티기, 하이 앵글 · 많이 내려다봄",
+   "ready": false
+  },
+  "c06_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 06",
+   "alt": "모아 — 낮게 버티기, 하이 앵글 · 많이 내려다봄",
+   "ready": false
+  },
+  "c06_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 06",
+   "alt": "작화선생 — 낮게 버티기, 하이 앵글 · 많이 내려다봄",
+   "ready": false
+  },
+  "c07_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 07",
+   "alt": "하루 — 돌진, 로우 앵글 · 달려오는 앞",
+   "ready": false
+  },
+  "c07_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 07",
+   "alt": "시아 — 돌진, 로우 앵글 · 달려오는 앞",
+   "ready": false
+  },
+  "c07_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 07",
+   "alt": "모아 — 돌진, 로우 앵글 · 달려오는 앞",
+   "ready": false
+  },
+  "c07_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 07",
+   "alt": "작화선생 — 돌진, 로우 앵글 · 달려오는 앞",
+   "ready": false
+  },
+  "c08_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 08",
+   "alt": "하루 — 기쁨(뒷모습), 뒤에서 · 비스듬히",
+   "ready": false
+  },
+  "c08_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 08",
+   "alt": "시아 — 기쁨(뒷모습), 뒤에서 · 비스듬히",
+   "ready": false
+  },
+  "c08_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 08",
+   "alt": "모아 — 기쁨(뒷모습), 뒤에서 · 비스듬히",
+   "ready": false
+  },
+  "c08_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 08",
+   "alt": "작화선생 — 기쁨(뒷모습), 뒤에서 · 비스듬히",
+   "ready": false
+  },
+  "c09_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 09",
+   "alt": "하루 — 필살기 직전, 강한 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c09_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 09",
+   "alt": "시아 — 필살기 직전, 강한 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c09_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 09",
+   "alt": "모아 — 필살기 직전, 강한 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c09_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 09",
+   "alt": "작화선생 — 필살기 직전, 강한 로우 앵글 · 가까이",
+   "ready": false
+  },
+  "c10_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 10",
+   "alt": "하루 — 필살기 직후, 하이 앵글 · 위에서",
+   "ready": false
+  },
+  "c10_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 10",
+   "alt": "시아 — 필살기 직후, 하이 앵글 · 위에서",
+   "ready": false
+  },
+  "c10_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 10",
+   "alt": "모아 — 필살기 직후, 하이 앵글 · 위에서",
+   "ready": false
+  },
+  "c10_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 10",
+   "alt": "작화선생 — 필살기 직후, 하이 앵글 · 위에서",
+   "ready": false
+  },
+  "c11_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 11",
+   "alt": "하루 — 마법 쏘기, 손 앞에서 · 가까이",
+   "ready": false
+  },
+  "c11_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 11",
+   "alt": "시아 — 마법 쏘기, 손 앞에서 · 가까이",
+   "ready": false
+  },
+  "c11_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 11",
+   "alt": "모아 — 마법 쏘기, 손 앞에서 · 가까이",
+   "ready": false
+  },
+  "c11_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 11",
+   "alt": "작화선생 — 마법 쏘기, 손 앞에서 · 가까이",
+   "ready": false
+  },
+  "c12_haru": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 12",
+   "alt": "하루 — 지팡이 들고 한 발, 조금 위에서 · 비스듬한 앞",
+   "ready": false
+  },
+  "c12_sia": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 12",
+   "alt": "시아 — 지팡이 들고 한 발, 조금 위에서 · 비스듬한 앞",
+   "ready": false
+  },
+  "c12_moa": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 12",
+   "alt": "모아 — 지팡이 들고 한 발, 조금 위에서 · 비스듬한 앞",
+   "ready": false
+  },
+  "c12_teacher": {
+   "page": "cast.html",
+   "part": "겹쳐 보기 12",
+   "alt": "작화선생 — 지팡이 들고 한 발, 조금 위에서 · 비스듬한 앞",
+   "ready": false
   }
  }
 }

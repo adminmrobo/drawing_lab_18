@@ -96,6 +96,18 @@ def redo(key, sheet, scene_en, who):
     p["prompt"] = f"Illustration, wide 3:2.\n{_POSE}{_SIL}Scene: {scene_en}\nUse the character reference images only for the outer shape of the hair, accessories and outfit.\n{base(who)}"
 redo("b5_2", "pose_four_shapes", "four solid black full-body silhouettes of the same adult woman in one row on a plain white background, from left to right: a wide low stance with fists on the hips (triangle), a leap with both arms spread up (inverted triangle), a curled one-leg spin (circle), a cheer with both arms up and feet together (Y shape). Each has a chin-length bob, a thin pencil sticking out behind the ear on the viewer's right side, a belted martial-arts jacket, wide training pants and bare feet. A thin soft blue floor line under them.", ["teacher"])
 redo("match_05", "pose_shadow_duel", "a large glowing white backlit screen fills the picture, held by a thin frame; behind it two solid black full-body silhouettes stand side by side facing each other. Left: a woman with a chin-length bob and a thin pencil sticking out behind her ear, one fist raised diagonally overhead, the other fist on her hip. Right: a woman with two round hair buns on top of her head and waist-long hair, in a fighting guard with both fists up. Both wear belted martial-arts jackets and wide training pants, barefoot. A blue mat lies in front of the screen.", ["teacher", "haru"])
+# 겹쳐 보기: 같은 뼈대·같은 카메라로 네 사람
+from cast import CAST, WHO, FACE
+from poses import POSES as _PO
+def cast_job(c, w, n):
+    p = (f"Illustration, vertical 2:3.\nReference image 1 is a pose and camera guide: a plain mannequin on a floor grid. Redraw the character in EXACTLY this pose, seen from EXACTLY this camera. Keep the same position, the same size and the same margins in the frame: the head, both hands, elbows, knees and feet must land on the same spots as in image 1. Keep the same foreshortening.\n"
+         f"Camera: {c['en']}.\nPose: {_PO[c['pose']][5]}.\nExpression: {FACE[c['id']]}.\n"
+         f"Do not draw the mannequin, its blue bodysuit, its joint lines, or the grid lines. Long hair and loose clothes may flow, but must not hide the joints: keep the sleeves and trousers close enough to the body that elbows, knees and ankles are easy to find.\n"
+         f"Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading.\nThe other reference images show who she is: match her face, hair, colors, accessories and tournament outfit.\n{who_lines([w])}\n"
+         f"Plain white background, a plain pale blue mat floor drawn in the same perspective as the grid in image 1, a soft contact shadow.\n{base([w])}")
+    add(f"{c['id']}_{w}", "cast.html", f"겹쳐 보기 {c['id'][1:]}", f"{n} — {_PO[c['pose']][0]}, {c['shot']}", p, [f"refs/{c['id']}.png", f"out:ref_{w}_fight", "refs/" + ("teacher_sheet.png" if w == "teacher" else f"{w}_anime_base.png")], "2/3")
+for _c in CAST:
+    for _w, _n in WHO: cast_job(_c, _w, _n)
 if __name__ == "__main__":
     D = os.path.join(ROOT, "docs", "gpt_jobs"); os.makedirs(D, exist_ok=True)
     with open(os.path.join(D, "jobs.jsonl"), "w") as fh:

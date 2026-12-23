@@ -30,7 +30,7 @@ function blend(a,b,t){if(t<=0)return a;if(t>=1)return b;var o={bones:{},hand:t<.
 function cam(o,v){v=v||{};var y=(v.yaw||0)*Math.PI/180,p=(v.pitch||0)*Math.PI/180,D=v.dist||3.2;var J=o.J,mn=[9,9,9],mx=[-9,-9,-9];for(var k in J)for(var i=0;i<3;i++){mn[i]=Math.min(mn[i],J[k][i]);mx[i]=Math.max(mx[i],J[k][i]);}
   var c=mix(mn,mx,.5);c[1]=(Math.min(mn[1],0)+mx[1])/2;var f=[-Math.sin(y)*Math.cos(p),-Math.sin(p),-Math.cos(y)*Math.cos(p)],r=[Math.cos(y),0,-Math.sin(y)],u=crs(r,f);var e=sub(c,mul(f,D));var C={e:e,f:f,r:r,u:u,D:D,s:1,ox:0,oy:0};
   var a=1e9,b=-1e9,d=1e9,h=-1e9;var L=[];for(var q in J)L.push(q);L.forEach(function(q){var m=q==='top'?.02:q[0]==='w'&&q.length>1?.075:.05;var z=raw(C,J[q]),g=m/z[2];a=Math.min(a,z[0]-g);b=Math.max(b,z[0]+g);d=Math.min(d,z[1]-g);h=Math.max(h,z[1]+g);});
-  var asp=v.asp||.72,pad=1.1;C.ox=(a+b)/2;C.oy=(d+h)/2;C.s=Math.max((h-d)/2*pad,(b-a)/2/asp*pad);C.asp=asp;return C;}
+  var asp=v.asp||.72,pad=v.pad||1.1;C.ox=(a+b)/2;C.oy=(d+h)/2;C.s=Math.max((h-d)/2*pad,(b-a)/2/asp*pad);C.asp=asp;return C;}
 function raw(C,p){var d=sub(p,C.e),z=dot(d,C.f);return [dot(d,C.r)/z,dot(d,C.u)/z,z];}
 function proj(C,p,W,H){var q=raw(C,p);return [W/2+(q[0]-C.ox)/C.s*H/2,H/2-(q[1]-C.oy)/C.s*H/2,q[2]];}
 /* 관절점 17개(COCO 순서): 코·눈·귀·어깨·팔꿈치·손목·엉덩이·무릎·발목 */

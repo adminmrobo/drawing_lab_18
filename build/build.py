@@ -328,7 +328,7 @@ def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
     d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
     s = head(t, d, "og_index.jpg", "index.html")
-    s += nav([("#parts", "편 목록"), ("poses.html", "포즈 구조도"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("#parts", "편 목록"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
@@ -344,7 +344,7 @@ def build_index():
 <section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
-<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 돌려 보고, 이어지는 동작을 재생하고, 참고 그림으로 저장합니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a></p></div></div></div></div></section>
+<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 돌려 보고, 이어지는 동작을 재생하고, 참고 그림으로 저장합니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">네 사람과 겹쳐 보기 →</a></p></div></div></div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
 <p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
@@ -364,7 +364,7 @@ def build_index():
 def build_poses():
     t = f"{SERIES} — 포즈 구조도"
     s = head(t, "여성 실측 비율로 만든 입체 인형과 관절점 17개 뼈대로 주요 자세와 이어지는 동작을 돌려 보고 내려받습니다.", "og_index.jpg", "poses.html")
-    s += nav([("#pv", "돌려 보기"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법")])
+    s += nav([("#pv", "돌려 보기"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법"), ("cast.html", "겹쳐 보기")])
     picks = ""
     for n in range(1, 12): picks += f"<b>{n}부</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
     seq = "".join(f'<button type="button" data-q="{i}">{x}</button>' for i, x in enumerate(["정권 지르기", "옆차기", "피하기", "맞고 무너지기", "필살기의 세 순간"]))
@@ -405,6 +405,50 @@ def build_poses():
 """
     s += footer().replace("</body>", '<script src="assets/pose3d.js"></script></body>')
     open(os.path.join(ROOT, "poses.html"), "w").write(s)
+
+from cast import CAST, WHO, FIT
+CINFO = json.load(open(os.path.join(ROOT, "assets", "cast", "cast.json")))
+def cam_words(c):
+    y = c["yaw"]; a = "정면" if abs(y) < 10 else f"{'오른쪽' if y > 0 else '왼쪽'}으로 {abs(y)}°"
+    p = c["pitch"]; b = "눈높이" if abs(p) < 6 else f"{'위에서' if p > 0 else '아래에서'} {abs(p)}°"
+    d = c["dist"]; e = "아주 가까이" if d < 1 else "가까이" if d < 1.6 else "보통" if d < 2.7 else "멀리"
+    return a, b, f"{e}(키의 {d:g}배)"
+def cam_svg(c):
+    """왼쪽: 위에서 본 카메라 자리, 오른쪽: 옆에서 본 카메라 높이"""
+    import math
+    y, p = math.radians(c["yaw"]), math.radians(c["pitch"]); R = 30 + 12 * min(1, max(0, (c["dist"] - .7) / 2.5))
+    x1, y1 = 60 + R * math.sin(y), 58 + R * math.cos(y); x2, y2 = 190 + R * math.cos(p), 62 - R * math.sin(p)
+    eye = lambda x, z: f'<circle cx="{x:.1f}" cy="{z:.1f}" r="6" fill="#e0337f"/>'
+    return (f'<svg viewBox="0 0 250 120" role="img" aria-label="카메라 자리" style="width:100%;max-width:300px;height:auto"><circle cx="60" cy="58" r="42" fill="none" stroke="#dfe5ec"/><circle cx="60" cy="58" r="9" fill="#8fa9cc"/><path d="M60 67v9" stroke="#8fa9cc" stroke-width="4"/><path d="M60 58L{x1:.1f} {y1:.1f}" stroke="#e0337f" stroke-dasharray="4 3"/>{eye(x1, y1)}'
+            f'<path d="M140 104H246" stroke="#b9c3cf" stroke-width="2"/><rect x="185" y="36" width="10" height="68" rx="5" fill="#8fa9cc"/><circle cx="190" cy="28" r="8" fill="#8fa9cc"/><path d="M190 62L{x2:.1f} {y2:.1f}" stroke="#e0337f" stroke-dasharray="4 3"/>{eye(x2, y2)}<text x="60" y="117" text-anchor="middle" font-size="11" fill="#5a6776">위에서 본 자리</text><text x="196" y="117" text-anchor="middle" font-size="11" fill="#5a6776">옆에서 본 높이</text></svg>')
+def cast_layer(c, w, n, lazy=True):
+    k = f"{c['id']}_{w}"; ok = os.path.exists(os.path.join(ROOT, "assets", "cast", k + ".webp")); src = k if ok else c["id"] + "_body"
+    s0, dx, dy = FIT.get(k, (1, 0, 0)); st = f' style="transform:translate({dx / 10.24:.2f}%,{dy / 15.36:.2f}%) scale({s0})"' if k in FIT else ""
+    alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{POSES[c['pose']][0]} 인형, {c['shot']}"
+    return f'<div class="ov"><img class="ph" src="assets/cast/{src}.webp" alt="{E(alt)}" width="800" height="1200"{" loading=lazy" if lazy else ""}><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536"{" loading=lazy" if lazy else ""}{st}>{"" if ok else "<span class=wait>" + n + " 그림 준비 중</span>"}</div>'
+def build_cast():
+    t = f"{SERIES} — 뼈대와 카메라로 겹쳐 보기"
+    s = head(t, "같은 뼈대, 같은 카메라로 하루·시아·모아·작화선생을 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
+    s += nav([("#scenes", "장면 12개"), ("#how", "읽는 법"), ("poses.html", "포즈 구조도")])
+    toc = "".join(f'<a href="#{c["id"]}">{i}. {E(POSES[c["pose"]][0])}</a>' for i, c in enumerate(CAST, 1)); body = ""
+    for i, c in enumerate(CAST, 1):
+        a, b, d = cam_words(c); q = CINFO[c["id"]]["info"]
+        body += f'''<article class="castsc" id="{c["id"]}"><h3>{i}. {E(POSES[c["pose"]][0])} <small class="muted">{E(c["shot"])}</small></h3>
+<div class="scinfo"><div>{cam_svg(c)}</div><div><p>{E(c["why"])}</p><ul><li><b>옆 회전</b> {a}</li><li><b>위아래</b> {b}</li><li><b>거리</b> {d}</li><li><b>중심선</b> {"공중" if q["air"] else "디딘 곳 안" if q["ins"] else "디딘 곳 밖"}</li></ul></div></div>
+<div class="five"><figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_body.webp" alt="{E(POSES[c["pose"]][0])} 인형, {E(c["shot"])}" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>인형</figcaption></figure>{"".join(f"<figure>{cast_layer(c, w, n)}<figcaption>{n}</figcaption></figure>" for w, n in WHO)}</div>
+<details><summary>이 장면의 요청문과 참고 그림</summary><div class="promptbox"><pre>{E(PROMPTS[c["id"] + "_haru"]["prompt"])}</pre><button type="button" class="btn cpy">복사하기</button></div><p style="font-size:14px">첫째 참고 그림: <a href="assets/refs/{c["id"]}.png" download>인형과 바닥 격자</a> · 뼈대: <a href="assets/cast/{c["id"]}.svg" download>SVG</a> · 다른 사람은 Character 줄과 캐릭터 참고 그림만 바꿉니다.</p></details></article>'''
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>겹쳐 보기 — 같은 뼈대, 같은 카메라, 네 사람</h1>
+<p class="lead">자세(뼈대)와 카메라(옆 회전·위아래·거리)를 먼저 정하고, 그 안에 하루·시아·모아·작화선생을 넣었습니다. 그림 위에 뼈대를 겹쳐 보면 자세가 지켜졌는지 바로 보입니다.</p>
+<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
+<section id="scenes"><div class="wrap"><h2>장면 12개</h2><div class="casttoc">{toc}</div>
+<div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 뼈대</label><label>뼈대 진하기 <input type="range" id="ov-op" min="15" max="100" value="85"></label></div>
+{body}</div></section>
+<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람의 그림에서 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 머리카락과 옷이 어떻게 덧붙었는지 봅니다.</li></ol></div>
+<div class="limit"><b>주의할 점</b> — 인형은 실제 사람 비율(7.5등신)이고 캐릭터는 약 7등신이라 머리와 어깨 자리는 조금 어긋날 수 있습니다. 그림 AI가 자세를 조금씩 바꾸는 일도 있어, 어긋난 곳은 감추지 않고 그대로 보여 줍니다.</div>
+<div class="next"><a href="poses.html">← 포즈 구조도</a><a href="index.html">목차 →</a></div></div></section>
+<script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
+"""
+    open(os.path.join(ROOT, "cast.html"), "w").write(s + footer())
 
 def build_practice():
     pre = "../"
@@ -456,7 +500,7 @@ if __name__ == "__main__":
         build_part(P)
     build_practice()
     open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_viewer.js')))
-    build_poses()
+    build_poses(); build_cast()
     man = {k: dict(page=v["page"], part=v["part"], alt=ALT.get(k, v["alt"]), ready=has_img(k)) for k, v in PROMPTS.items() if not k.startswith("ref_")}
     json.dump(dict(series=SERIES, date=DATE, version=VER, images=man), open(os.path.join(ROOT, "cover_manifest.json"), "w"), ensure_ascii=False, indent=1)
-    print("built", len(PARTS) + 3, "pages")
+    print("built", len(PARTS) + 4, "pages")
