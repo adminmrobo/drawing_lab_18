@@ -24,6 +24,8 @@
 
 ## 포즈 구조도
 [poses.html](https://adminmrobo.github.io/drawing_lab_18/poses.html) — 여성 실측 비율(ANSUR II 2012 여성 평균)의 입체 인형과 관절점 17개 뼈대. 주요 자세 28개와 이어지는 동작 5가지를 돌려 보고 PNG·JSON으로 내려받습니다.
+
+인형 자리에 하루·시아·모아·작화선생이 **같은 크기, 같은 자세**로 서고, '카메라 앵글 설정'에서 옆 회전·위아래·거리를 끌어서 정합니다. 네 사람은 `build/js_char3d.js`가 같은 뼈대 위에 바로 그리는 간단한 입체 캐릭터입니다.
 - 자세 값 `build/js_poses.js` · 엔진 `build/js_pose3d.js` · 화면 `build/js_viewer.js` · 이름과 문장 `build/poses.py`
 - 자세를 고치면 `python3 build/make_pose.py`(로컬 서버 8765 필요) 다음에 `build.py`
 

@@ -326,3 +326,18 @@ nav.top .i18n-pick select{max-width:34vw}
 .ovctl{position:sticky;top:52px;z-index:3;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:12px 0}
 .ovctl label{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:760px){.scinfo{grid-template-columns:1fr}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five figure:first-child{grid-column:1/-1;max-width:62%;margin:0 auto;width:100%}}
+/* 사람 고르기와 카메라 설정 */
+#pv-minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
+@media (max-width:760px){#pv-minis{grid-template-columns:repeat(5,132px);overflow-x:auto;padding-bottom:6px}}
+.pv-stage,.cams,#pv-minis{user-select:none;-webkit-user-select:none}
+#pv-minis button{font:inherit;font-size:14px;padding:3px 3px 5px;border:2px solid var(--rule);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}
+#pv-minis button.on{border-color:var(--teal);color:var(--teal);font-weight:700}
+#pv-minis .mini{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:6px}
+#pv-minis canvas,#pv-minis svg{position:absolute;inset:0;width:100%;height:100%}
+.cambox{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin:8px 0}
+.cambox h4{margin:0 0 6px}
+.cams{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px}
+.cams figure{margin:0;text-align:center}.cams svg{width:100%;height:auto;touch-action:none;cursor:grab;background:var(--panel);border-radius:10px}
+.cams figcaption{font-size:13.5px;line-height:1.45;margin-top:4px}
+#cam-txt{margin:8px 0;font-size:15px}
+#cam-pre button{font-size:13.5px;padding:5px 10px}

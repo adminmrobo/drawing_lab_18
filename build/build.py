@@ -361,6 +361,7 @@ def build_index():
     s += kg_block("index", list(PG.values())) + footer()
     open(os.path.join(ROOT, "index.html"), "w").write(s)
 
+from cast import WHO
 def build_poses():
     t = f"{SERIES} — 포즈 구조도"
     s = head(t, "여성 실측 비율로 만든 입체 인형과 관절점 17개 뼈대로 주요 자세와 이어지는 동작을 돌려 보고 내려받습니다.", "og_index.jpg", "poses.html")
@@ -368,6 +369,8 @@ def build_poses():
     picks = ""
     for n in range(1, 12): picks += f"<b>{n}부</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
     seq = "".join(f'<button type="button" data-q="{i}">{x}</button>' for i, x in enumerate(["정권 지르기", "옆차기", "피하기", "맞고 무너지기", "필살기의 세 순간"]))
+    minis = "".join(f'<button type="button" data-w="{w}"><span class="mini"><canvas></canvas><svg viewBox="0 0 300 400" aria-hidden="true"></svg></span>{n}</button>' for w, n in [("body", "인형")] + WHO)
+    pre = "".join(f'<button type="button" data-v="{v}">{n}</button>' for n, v in (("정면", "0,0,3.2"), ("비스듬한 앞", "35,0,3.2"), ("옆", "90,0,3.2"), ("뒤", "180,0,3.2"), ("로우 앵글", "20,-20,1.4"), ("바닥에서 올려다보기", "-25,-30,0.95"), ("하이 앵글", "25,35,2.4"), ("탑다운", "0,75,2.6"), ("망원", "25,0,5"), ("광각", "10,5,0.8")))
     data = E(json.dumps({k: dict(n=v[0], p=pose_prompt(k)) for k, v in POSES.items()}, ensure_ascii=False)).replace("&quot;", '"').replace("&#x27;", "'")
     rows = "".join(f"<tr><td>{E(a)}</td><td>{b * 100:.1f}%</td><td>{'—' if c is None else f'{c:.1f}'}</td><td>{E(d)}</td></tr>" for a, b, c, d in RATIO)
     files = {P["no"]: P["file"] for P in PARTS}
@@ -375,20 +378,27 @@ def build_poses():
     for k, v in POSES.items():
         g = f'<img src="assets/img/{v[3]}.webp" alt="{E(v[0])} — 연구실 그림" loading="lazy">' if v[3] and has_img(v[3]) else "<span></span>"
         cards += f'''<div class="posecard" id="p-{k}"><div class="trio">{g}<img src="assets/pose/{k}.webp" alt="{E(v[0])} — 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(v[0])} — 뼈대" width="600" height="800" loading="lazy"></div><h3>{E(v[0])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in v[4])}</ul><p class="muted" style="font-size:13.5px">{E(pose_num(k))}</p><p style="font-size:14px"><a href="#{k}">돌려 보기</a> · <a href="assets/pose/{k}.webp" download>인형</a> · <a href="assets/pose/{k}_skel.png" download>뼈대</a> · <a href="{files[v[1]]}#s{v[2].split('_')[1]}">{v[1]}부에서 배우기</a></p></div>'''
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 뼈대와 인형으로 보는 주요 자세</h1>
-<p class="lead">옷과 머리카락을 걷어 내고 자세만 남겼습니다. 여성 실측 비율로 만든 인형이라 어느 쪽에서 봐도 팔다리 길이가 바뀌지 않습니다. 마음에 드는 각도로 돌려 저장하면 그림 AI의 자세 참고 그림으로 쓸 수 있습니다.</p>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 자세와 카메라를 정하면 네 사람이 그대로 선다</h1>
+<p class="lead">자세를 고르면 하루·시아·모아·작화선생이 인형과 같은 뼈대, 같은 크기로 그 자세를 잡습니다. 카메라의 옆 회전, 높이, 거리를 정해 보고, 마음에 드는 화면을 저장해 그림 AI의 참고 그림으로 쓰세요.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="pv"><div class="wrap"><h2>돌려 보기</h2>
 <div class="pv-pick">{picks}</div>
 <div class="pv-seq"><b style="align-self:center;font-size:13px;color:var(--muted)">이어지는 동작</b>{seq}</div>
-<div class="pvgrid"><div><div class="pv-stage" aria-label="포즈 인형. 좌우로 끌면 돌아갑니다"><canvas id="pv-c"></canvas><svg id="pv-o" viewBox="0 0 300 400" aria-hidden="true"></svg></div>
-<p class="hint" style="text-align:center">인형을 좌우로 끌면 돌아갑니다.</p><p id="pv-nogl" class="hint" hidden>이 브라우저에서는 입체 인형을 그릴 수 없어 뼈대만 보입니다. 인형 그림은 아래 자세 모음에서 내려받으세요.</p></div>
-<div><h3 id="pv-name" style="margin-top:0"></h3>
+<p class="hint" style="margin:10px 0 4px">같은 자세, 같은 카메라, 같은 크기입니다. 누르면 아래에 크게 나옵니다.</p>
+<div id="pv-minis">{minis}</div>
+<div class="pvgrid"><div><div class="pv-stage" aria-label="자세를 잡은 캐릭터. 좌우로 끌면 돌아갑니다"><canvas id="pv-c"></canvas><svg id="pv-o" viewBox="0 0 300 400" aria-hidden="true"></svg></div>
+<p class="hint" style="text-align:center">좌우로 끌면 돌아갑니다. 사람은 위에서 고르세요.</p>
+<p id="pv-nogl" class="hint" hidden>이 기기에서는 입체 캐릭터를 그릴 수 없어 인형이나 뼈대만 보입니다.</p></div>
+<div><h3 style="margin-top:0"><span id="pv-who"></span> · <span id="pv-name"></span></h3>
+<div class="cambox"><h4>카메라 앵글 설정</h4><div class="cams"><figure><svg id="cam-a" viewBox="0 0 200 200" role="img" aria-label="위에서 본 카메라 자리. 끌어서 옮깁니다"><circle cx="100" cy="100" r="78" fill="none" stroke="#dfe5ec"/><circle cx="100" cy="100" r="26" fill="none" stroke="#dfe5ec" stroke-dasharray="3 4"/><path id="cam-fov" fill="#e0337f" opacity=".10"/><ellipse cx="100" cy="100" rx="17" ry="9" fill="#8fa9cc"/><circle cx="100" cy="101" r="8" fill="#5f7fa8"/><path d="M95 112l5 8 5-8z" fill="#5f7fa8"/><line id="cam-tl" x1="100" y1="100" stroke="#e0337f" stroke-dasharray="4 3"/><circle id="cam-top" r="10" fill="#e0337f"/></svg><figcaption>위에서 본 자리<br><small>끌면 옆 회전과 거리</small></figcaption></figure>
+<figure><svg id="cam-b" viewBox="0 0 200 200" role="img" aria-label="옆에서 본 카메라 높이. 끌어서 옮깁니다"><path d="M10 168H190" stroke="#b9c3cf" stroke-width="2"/><path d="M60 26A74 74 0 0 1 130 124" fill="none" stroke="#dfe5ec" stroke-width="2"/><rect x="50" y="62" width="20" height="104" rx="10" fill="#8fa9cc"/><circle cx="60" cy="44" r="14" fill="#5f7fa8"/><line id="cam-sl" x1="60" y1="100" stroke="#e0337f" stroke-dasharray="4 3"/><circle id="cam-side" r="10" fill="#e0337f"/></svg><figcaption>옆에서 본 높이<br><small>끌면 위아래 각도</small></figcaption></figure></div>
+<p id="cam-txt" aria-live="polite"></p>
+<div class="pv-seq" id="cam-pre">{pre}</div>
+<div class="ctrl"><label>옆 회전 <input type="range" name="yaw" min="-180" max="180" value="0"></label><label>위아래 <input type="range" name="pitch" min="-35" max="80" value="0"></label><label>거리 <input type="range" name="dist" min="0.75" max="5" step="0.05" value="3.2"></label></div></div>
+<div class="ctrl"><label><input type="checkbox" name="body" checked> 사람</label><label><input type="checkbox" name="bone" checked> 뼈대</label><label><input type="checkbox" name="com"> 중심선</label><label><input type="checkbox" name="grid" checked> 바닥 격자</label><label><input type="checkbox" name="lines" checked> 인형의 가운데 선</label><label>머리 크기 <select name="ratio"><option value="7">캐릭터 약 7등신</option><option value="7.5">실제 사람 7.5등신</option></select></label></div>
 <div class="ctrl"><label>동작의 때 <input type="range" id="pv-t" min="0" max="100" value="0"></label><button type="button" class="btn" id="pv-play">▶ 재생</button></div>
-<div class="ctrl"><label>옆 회전 <input type="range" name="yaw" min="-180" max="180" value="0"></label><label>위아래 <input type="range" name="pitch" min="-35" max="70" value="0"></label><label>카메라 거리 <input type="range" name="dist" min="0.75" max="5" step="0.05" value="3.2"></label></div>
-<div class="ctrl"><label><input type="checkbox" name="body" checked> 인형</label><label><input type="checkbox" name="bone" checked> 뼈대</label><label><input type="checkbox" name="lines" checked> 가운데 선</label><label><input type="checkbox" name="com"> 중심선</label><label>비율 <select name="ratio"><option value="7.5">실제 사람 7.5등신</option><option value="7">캐릭터 약 7등신</option></select></label></div>
 <div id="pv-info" aria-live="polite"></div>
-<div class="ctrl"><button type="button" class="btn" id="pv-s1">인형 저장(PNG)</button><button type="button" class="btn" id="pv-s2">뼈대 저장(PNG)</button><button type="button" class="btn" id="pv-s3">관절점 저장(JSON)</button><label><input type="checkbox" name="dark"> 뼈대 배경을 검게</label></div>
+<div class="ctrl"><button type="button" class="btn" id="pv-s1">이 사람 저장(PNG)</button><button type="button" class="btn" id="pv-s4">다섯 모습 나란히 저장</button><button type="button" class="btn" id="pv-s2">뼈대 저장(PNG)</button><button type="button" class="btn" id="pv-s3">관절점 저장(JSON)</button><label><input type="checkbox" name="dark"> 뼈대 배경을 검게</label></div>
 <div class="promptbox"><b>함께 쓰는 자세 문장</b><pre id="pv-prompt"></pre><button type="button" class="btn" id="pv-copy">복사하기</button></div></div></div></div></section>
 <section id="ratio"><div class="wrap"><h2>인체 비율 — 인형의 길이는 어디서 왔나</h2>
 <div class="pair"><div><p>미국 육군이 2012년에 여성 1,986명을 잰 자료(ANSUR II)의 평균을 키로 나눈 값입니다. 자세가 바뀌어도 이 길이는 그대로이고, 화면에서 짧아 보이는 것은 카메라 쪽으로 향했을 때뿐입니다.</p>
@@ -396,10 +406,10 @@ def build_poses():
 <p class="hint">군인 여성의 평균이라 모든 사람이나 한국인 평균을 대표하지 않습니다. 머리 크기는 그리기의 7.5등신을 따랐고, 살의 두께는 보기 좋게 다듬은 어림값입니다.</p></div>
 <div><img src="assets/pose/attn.webp" alt="차렷 자세의 여성 비율 인형" width="600" height="800" loading="lazy" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto"></div></div></div></section>
 <section id="all"><div class="wrap"><h2>자세 모음 — {len(POSES)}개</h2><p class="muted">왼쪽부터 연구실 그림, 인형, 뼈대입니다. 그림을 보며 관절을 직접 잡았으므로 그림과 조금씩 다릅니다.</p><div class="posecards">{cards}</div></div></section>
-<section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>자세를 고르고 원하는 각도로 돌립니다.</li><li>인형이나 뼈대를 저장합니다. 앞뒤가 헷갈리는 자세(뒷모습, 화면 앞 주먹)는 인형 쪽이 덜 틀립니다.</li><li>그림 AI에 첫째 그림으로 구조도, 둘째 그림으로 캐릭터 기준 그림을 올리고 자세 문장을 붙입니다.</li><li>나온 그림의 어깨선, 골반선, 무릎을 구조도와 견줍니다.</li></ol></div>
+<section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>자세를 고르고 원하는 각도로 돌립니다.</li><li>캐릭터나 인형, 뼈대를 저장합니다. 앞뒤가 헷갈리는 자세(뒷모습, 화면 앞 주먹)는 인형 쪽이 덜 틀립니다.</li><li>그림 AI에 첫째 그림으로 구조도, 둘째 그림으로 캐릭터 기준 그림을 올리고 자세 문장을 붙입니다.</li><li>나온 그림의 어깨선, 골반선, 무릎을 구조도와 견줍니다.</li></ol></div>
 <h3>뼈대의 색</h3><p>빨강·주황은 인물의 왼팔, 노랑은 오른팔, 파랑은 왼다리, 보라는 오른다리, 초록은 몸통, 회색은 목입니다. 앞모습에서는 인물의 왼쪽이 화면 오른쪽에 옵니다.</p>
 <p>관절점 전체: <a href="assets/pose/poses.json" download>poses.json</a> ({len(POSES)}개 자세, 2차원·3차원)</p>
-<div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다.</div>
+<div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다. 네 사람은 컴퓨터가 바로 그리는 간단한 입체라서 옷 주름과 머릿결은 그림보다 단순합니다. 키와 뼈 길이는 비교하기 쉽게 모두 같게 두었습니다.</div>
 <div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1부 콘트라포스토 →</a></div></div></section>
 <script type="application/json" id="pv-data">{data}</script>
 """
@@ -422,10 +432,10 @@ def cam_svg(c):
     return (f'<svg viewBox="0 0 250 120" role="img" aria-label="카메라 자리" style="width:100%;max-width:300px;height:auto"><circle cx="60" cy="58" r="42" fill="none" stroke="#dfe5ec"/><circle cx="60" cy="58" r="9" fill="#8fa9cc"/><path d="M60 67v9" stroke="#8fa9cc" stroke-width="4"/><path d="M60 58L{x1:.1f} {y1:.1f}" stroke="#e0337f" stroke-dasharray="4 3"/>{eye(x1, y1)}'
             f'<path d="M140 104H246" stroke="#b9c3cf" stroke-width="2"/><rect x="185" y="36" width="10" height="68" rx="5" fill="#8fa9cc"/><circle cx="190" cy="28" r="8" fill="#8fa9cc"/><path d="M190 62L{x2:.1f} {y2:.1f}" stroke="#e0337f" stroke-dasharray="4 3"/>{eye(x2, y2)}<text x="60" y="117" text-anchor="middle" font-size="11" fill="#5a6776">위에서 본 자리</text><text x="196" y="117" text-anchor="middle" font-size="11" fill="#5a6776">옆에서 본 높이</text></svg>')
 def cast_layer(c, w, n, lazy=True):
-    k = f"{c['id']}_{w}"; ok = os.path.exists(os.path.join(ROOT, "assets", "cast", k + ".webp")); src = k if ok else c["id"] + "_body"
+    k = f"{c['id']}_{w}"; ok = os.path.exists(os.path.join(ROOT, "assets", "cast", k + ".webp")); src = k if ok else k + "_3d"
     s0, dx, dy = FIT.get(k, (1, 0, 0)); st = f' style="transform:translate({dx / 10.24:.2f}%,{dy / 15.36:.2f}%) scale({s0})"' if k in FIT else ""
-    alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{POSES[c['pose']][0]} 인형, {c['shot']}"
-    return f'<div class="ov"><img class="ph" src="assets/cast/{src}.webp" alt="{E(alt)}" width="800" height="1200"{" loading=lazy" if lazy else ""}><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536"{" loading=lazy" if lazy else ""}{st}>{"" if ok else "<span class=wait>" + n + " 그림 준비 중</span>"}</div>'
+    alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{n}(입체 캐릭터) — {POSES[c['pose']][0]}, {c['shot']}"
+    return f'<div class="ov"><img class="ph" src="assets/cast/{src}.webp" alt="{E(alt)}" width="800" height="1200"{" loading=lazy" if lazy else ""}><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536"{" loading=lazy" if lazy else ""}{st}></div>'
 def build_cast():
     t = f"{SERIES} — 뼈대와 카메라로 겹쳐 보기"
     s = head(t, "같은 뼈대, 같은 카메라로 하루·시아·모아·작화선생을 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
@@ -443,8 +453,8 @@ def build_cast():
 <section id="scenes"><div class="wrap"><h2>장면 12개</h2><div class="casttoc">{toc}</div>
 <div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 뼈대</label><label>뼈대 진하기 <input type="range" id="ov-op" min="15" max="100" value="85"></label></div>
 {body}</div></section>
-<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람의 그림에서 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 머리카락과 옷이 어떻게 덧붙었는지 봅니다.</li></ol></div>
-<div class="limit"><b>주의할 점</b> — 인형은 실제 사람 비율(7.5등신)이고 캐릭터는 약 7등신이라 머리와 어깨 자리는 조금 어긋날 수 있습니다. 그림 AI가 자세를 조금씩 바꾸는 일도 있어, 어긋난 곳은 감추지 않고 그대로 보여 줍니다.</div>
+<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 머리카락과 옷이 어떻게 덧붙었는지 봅니다.</li></ol></div>
+<div class="limit"><b>주의할 점</b> — 네 사람은 컴퓨터가 뼈대 위에 바로 그린 간단한 입체 캐릭터입니다. 아래 요청문으로 그림 AI에게 다시 그리게 하면 옷 주름과 머릿결이 살아나지만, 자세가 조금씩 바뀔 수 있으니 뼈대와 견주어 보세요.</div>
 <div class="next"><a href="poses.html">← 포즈 구조도</a><a href="index.html">목차 →</a></div></div></section>
 <script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
 """
@@ -499,7 +509,7 @@ if __name__ == "__main__":
     for P in PARTS:
         build_part(P)
     build_practice()
-    open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_viewer.js')))
+    open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_char3d.js', 'js_viewer.js')))
     build_poses(); build_cast()
     man = {k: dict(page=v["page"], part=v["part"], alt=ALT.get(k, v["alt"]), ready=has_img(k)) for k, v in PROMPTS.items() if not k.startswith("ref_")}
     json.dump(dict(series=SERIES, date=DATE, version=VER, images=man), open(os.path.join(ROOT, "cover_manifest.json"), "w"), ensure_ascii=False, indent=1)
