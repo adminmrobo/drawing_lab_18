@@ -51,13 +51,13 @@ C1 = PT(1, "camera", "카메라 — 같은 자세, 다른 이야기", "카메라
  MEET("박사|첫 장 회의다. A안은 바닥에서 가까이, B안은 가슴 높이 정면.\nX1|저희가 한눈에·원리·자연스러움을 10점씩 볼게요.", "첫 장에 실을 사진", ["한눈에(인물이 돋보이나)", "원리(카메라가 이야기와 맞나)", "자연스러움"], ("A안 낮은 카메라", [9, 9, 8]), ("B안 정면", [6, 5, 9]),
   "X1|A안의 저는 정말 문지기 같아요!\nX2|B안은 정확하지만, 정확한 증명사진입니다.\nX3|A안은 신발 바닥이 조금 크게 나왔어요. 그래도 좋아요.", "박사:e19|26 대 20. 첫 장은 낮은 카메라로 간다.\n주판:e04|못… 뽑겠습니다."),
  [("1단계 올려다보기", "머리 ÷ 발 = 발까지 거리 ÷ 머리까지 거리", "낮게 + 가까이, 두 마디로"), ("2단계 내려다보기", "몸 × cos, 바닥 × sin", "10~40°, 바닥 무늬 넣기"), ("3단계 눈높이선", "같은 키면 같은 곳을 지난다", "선부터 긋고 사람 놓기")],
- "박사|카메라는 정했다. 그런데 화면 안에서 무엇이 먼저 눈에 들어오지?\n하루:e07|큰 모양이요! 다음은 저예요. 타이즈도 챙겨 입었어요.")
+ "박사|카메라는 정했다. 그런데 화면 안에서 무엇이 먼저 눈에 들어오지?\n하루:e07|큰 모양이요! 다음은 저예요. 운동복도 갈아입었어요.")
 
 C2 = PT(2, "shape", "큰 모양 — 삼각형, 가운데, 원", "큰 모양", ["haru"],
  "멀리서 보면 그림은 큰 모양 하나로 읽힙니다. 삼각형과 역삼각형, 가운데에 크게 두기, 원으로 감싸기를 실험하고 문장으로 옮깁니다.",
  "하루가 여러 자세로 사진을 찍었습니다. 모두 멋진데 작게 줄여 놓으니 어떤 사진은 힘차고, 어떤 사진은 밋밋합니다. 초파리가 눈을 가늘게 뜹니다. '모양만 봐.'",
  ("인물과 소품이 만드는 큰 모양을 정해 안정, 긴장, 부드러움을 만듭니다.", "세부를 먼저 그리면 작게 줄였을 때 무엇인지 알아볼 수 없습니다.", "책 표지, 작은 섬네일, 캐릭터 한 명을 돋보이게 할 때 씁니다."),
- ("작게 줄인 사진을 벽에 붙이고 멀리서 바라보는 하루와 초파리", ["haru", "fly", "bot"], "a studio wall covered with small blank photo prints showing only simple shapes (triangle, circle); Haru in a plain opaque lavender full-body athletic suit steps back and squints at the wall; the Fruit Fly points at one print; AbaBot measures a print with a ruler"),
+ ("작게 줄인 사진을 벽에 붙이고 멀리서 바라보는 하루와 초파리", ["haru", "fly", "bot"], "a studio wall covered with small blank photo prints showing only simple shapes (triangle, circle); Haru in a gray ribbed sleeveless cropped sports top and gray drawstring training joggers, no cap steps back and squints at the wall; the Fruit Fly points at one print; AbaBot measures a print with a ruler"),
  "박사|하루, 왜 이렇게 멀리 서서 보나?\n하루:e07|작게 보면 좋은 사진이 바로 보인다고 해서요!\n주판|저는 가까이에서 주름 개수를 세는 중입니다.\n초파|주름은 나중. 눈을 가늘게 뜨고 큰 모양부터.",
  [ST(2, 1, "아래가 넓으면 버티고, 위가 넓으면 흔들린다", "삼각형과 역삼각형으로 느낌을 고릅니다", "위쪽 폭 ÷ 아래쪽 폭", "피라미드와 팽이",
    ["자세를 고를 때 팔다리의 멋만 보기 쉽습니다.", "위아래 폭이 비슷하면 기둥처럼 보여 단단하지도, 움직이지도 않습니다.", "아래를 넓혀 삼각형으로 만들면 버티는 느낌, 위를 넓혀 역삼각형으로 만들면 곧 움직일 것 같은 느낌이 납니다."],
@@ -107,7 +107,7 @@ C3 = PT(3, "divide", "나누기 — 대각선, 반, 셋, 여백", "화면 나누
  "화면에 선을 몇 개 그어 보면 어디에 세울지가 정해집니다. 대각선으로 힘을 주고, 반과 셋으로 나누고, 앞자리를 비우는 실험입니다.",
  "시아가 옥상에 섰습니다. 하늘도 넓고 바닥도 넓은데, 주판봇은 늘 화면 한가운데에 지평선을 둡니다. 어디를 넓히느냐에 따라 이야기가 달라질까요?",
  ("화면에 보이지 않는 선을 그어 인물과 하늘, 땅의 자리를 정합니다.", "눈대중으로 놓으면 반도 아니고 셋 중 하나도 아닌 어중간한 화면이 됩니다.", "풍경 속 인물, 달리는 장면, 배경이 있는 AI 그림에 씁니다."),
- ("옥상에서 하늘과 바닥의 비율을 재는 주판봇과 난간에 기댄 시아", ["sia", "bot", "fly"], "a wide laboratory rooftop at bright noon with a big sky; Sia in a plain opaque charcoal full-body athletic suit leans calmly on the railing; AbaBot stretches a tape measure along the horizon; the Fruit Fly holds up an empty picture frame"),
+ ("옥상에서 하늘과 바닥의 비율을 재는 주판봇과 난간에 기댄 시아", ["sia", "bot", "fly"], "a wide laboratory rooftop at bright noon with a big sky; Sia in a gray ribbed sleeveless cropped sports top and gray drawstring training joggers, no cap leans calmly on the railing; AbaBot stretches a tape measure along the horizon; the Fruit Fly holds up an empty picture frame"),
  "시아:e07|여긴 바람이 좋네요.\n주판|하늘 50%, 땅 50%! 가장 공평한 화면입니다!\n초파|공평하면 재미가 없을 때도 있지. 뭘 보여 주고 싶은데?\n박사|좋은 질문이다. 선을 그어 보자.",
  [ST(3, 1, "비스듬한 몸은 화면의 대각선에 맞춘다", "몸의 중심이 귀퉁이에서 귀퉁이로 흐르게 합니다", "몸의 선 ↔ 대각선", "미끄럼틀 타기",
    ["움직이는 장면에서 팔다리를 크게 벌려도 화면이 얌전할 때가 있습니다.", "몸의 가운데 선이 곧게 서 있으면 화면의 네모와 나란해 멈춰 보입니다.", "발에서 머리까지 이은 선을 기울여 화면의 대각선에 맞춥니다. 화면에서 가장 긴 선을 쓰는 셈입니다."],
@@ -159,7 +159,7 @@ C4 = PT(4, "lead", "눈길 — 액자, Z, 나눈 화면, 밑그림 글자", "눈
  "보는 사람의 눈을 주인공까지 데려가는 방법입니다. 틀로 가두고, 읽는 차례에 놓고, 화면을 나누고, 익숙한 글자 모양에 맞춰 봅니다.",
  "모아의 사진이 벽에 걸렸습니다. 그런데 모두 모아보다 뒤의 화분을 먼저 봅니다. 모아가 볼을 부풀립니다. '저 여기 있는데요!'",
  ("틀, 읽는 차례, 나눈 화면, 글자 모양으로 눈길이 갈 길을 만듭니다.", "좋은 인물을 그려도 눈이 다른 곳에 먼저 가면 이야기가 전해지지 않습니다.", "만화 페이지, 포스터, 여러 요소가 들어가는 AI 그림에 씁니다."),
- ("창틀 안에서 손을 흔드는 모아와 화분을 먼저 보는 식구들", ["moa", "doctor", "fly"], "inside the bright studio a big empty window frame prop; Moa in a plain opaque wine-red full-body athletic suit waves from behind the window frame; the Professor and the Fruit Fly are looking at a large potted plant instead"),
+ ("창틀 안에서 손을 흔드는 모아와 화분을 먼저 보는 식구들", ["moa", "doctor", "fly"], "inside the bright studio a big empty window frame prop; Moa in a gray ribbed sleeveless cropped sports top and gray drawstring training joggers, no cap waves from behind the window frame; the Professor and the Fruit Fly are looking at a large potted plant instead"),
  "모아:e04|왜 다들 화분만 보세요!\n박사|미안하다. 화분이 더 크고 밝아서 그만.\n주판|화살표를 그려 넣으면 해결입니다!\n초파|화살표 없이 데려가야지. 틀, 차례, 크기로.",
  [ST(4, 1, "틀은 어둡게, 안은 밝게", "창, 나뭇잎, 문틈이 액자가 됩니다", "틀과 안쪽의 밝기 차이", "극장의 어두운 객석",
    ["창문이나 나뭇잎을 앞에 그리면 저절로 액자가 된다고 여기기 쉽습니다.", "틀과 안쪽의 밝기가 같으면 틀이 있는지도 모릅니다.", "틀을 어둡게, 안을 밝게 합니다. 색을 다르게 하거나 틀만 흐리게 해도 됩니다."],

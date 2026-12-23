@@ -9,8 +9,8 @@ C5["steps"].append(S5_4)
 import make_requests as R1
 CHS = [C1, C2, C3, C4, C5, C6, C7, C8, C9]
 ROOT = R1.ROOT
-SUIT = "a plain opaque full-body athletic training suit like a speed skater's or gymnast's warm-up suit: thick matte fabric from the neck to the wrists and ankles, bare feet, no logo"
-OUT2 = {"haru": f"{SUIT}, soft lavender with one navy seam line along each side", "sia": f"{SUIT}, charcoal with one light-gray seam line along each side", "moa": f"{SUIT}, deep wine red with one cream seam line along each side", "teacher": f"{SUIT}, slate gray with one mustard-yellow seam line along each side",
+SUIT = "sportswear: a gray ribbed sleeveless cropped sports top, gray drawstring cargo joggers, a thin black choker, gold bracelets and white training sneakers; no cap, no hat"
+OUT2 = {"haru": SUIT, "sia": SUIT, "moa": SUIT, "teacher": SUIT,
         "doctor": "a white shirt with rolled-up sleeves, a dark vest and gray trousers"}
 XB = "an adult stand-in model shown as a solid dark navy full-body figure with thin light seam lines, a featureless smooth face with only two white oval eyes, natural adult proportions of about 7 heads tall"
 XC = {"x1": f"X1 ({XB}, a side ponytail tied with ONE pink bow)", "x2": f"X2 ({XB}, a navy beret and teal round glasses)", "x3": f"X3 ({XB}, a cat-ear hood shape on the head with two yellow pompoms)"}
@@ -24,12 +24,12 @@ DB = {"tang": "Tang (adult man aged 30, short black textured hair with shaved si
       "sanghyun": "Sanghyun (adult man aged 22, neat short black hair swept to one side, clean-shaven, friendly dark eyes, slim build, clearly an adult)", "junseo": "Junseo (adult man aged 39, tousled dark brown hair, light stubble, calm brown eyes, mature face)"}
 CH2.update(DB); REF2.update({k: [f"double_{k}.png"] for k in DB})
 KO = {"tang": "탕(대역)", "miki": "미키(대역)", "sanghyun": "상현(대역)", "junseo": "준서(대역)", "haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생", "doctor": "박사", "x1": "X1", "x2": "X2", "x3": "X3"}
-ANI = "Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.\nMatch the attached reference images exactly (face, hair, colors, accessories, suit)."
+ANI = "Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.\nMatch the attached reference images exactly (face, hair, colors, accessories, outfit)."
 def ex(who):
     o = []
     for k in who: o += ["x1", "x2", "x3"] if k == "x123" else [k]
     return o
-ACT = "a sports training photo shoot, natural adult body shapes, fitted suits"
+ACT = "a sports training photo shoot, natural adult body shapes, sportswear or fitted suits"
 def base(who, role=False):
     if role: return base(who).replace(ACT, "a scene from a fantasy drama film shoot, everyone fully dressed in costume")
     who = ex(who); a = []
@@ -58,14 +58,14 @@ def scene(who, en, ar, role=False):
     head = "Illustration, wide 16:9." if ar == "16/9" else "Illustration, vertical 2:3."
     st = ANI.replace(", two-tone cel shading", "") if "shading" in en else ANI
     if any(w in en for w in ("brush strokes", "ink lines")): st = st.replace(", clean confident lineart", "")
-    if role: return f"{head}\n{st.replace('accessories, suit', 'accessories, costume')}\n{lines(who, True)}\nScene: {en}.\nPaint a simple background that fits the scene; the people stay clearest.\n{base(who, True)}"
+    if role: return f"{head}\n{st.replace('accessories, outfit', 'accessories, costume')}\n{lines(who, True)}\nScene: {en}.\nPaint a simple background that fits the scene; the people stay clearest.\n{base(who, True)}"
     bg = "Keep the background simple and bright." if any(w in en for w in ("background", "studio", "rooftop", "floor", "window", "space", "light")) else "Plain bright white or off-white background."
     return f"{head}\n{st}\n{lines(who)}\nScene: {en}.\n{bg}\n{base(who)}"
 PIX = R1.PIX.replace("Bright daytime laboratory gym, soft sunlight through large windows, clean white walls, a soft blue sparring mat.", "Bright daytime laboratory, soft sunlight through large windows, clean white walls.")
 def cover(key, page, part, alt, who, en, role=False):
     add(key, page, part, alt, f"Website top cover illustration, wide 16:9.\n{PIX}\n{lines(who, role)}\nScene: {en.rstrip('.')}.\nComposition: every face and hand inside the central safe area (12% margin left and right, 15% margin top and bottom); clear silhouettes.\n{base(who, role)}", rf(who, True, role), "16/9")
 for k in ("haru", "sia", "moa", "teacher"):
-    add(f"ref_{k}_suit", "(참고용)", "연구용 타이즈 설정 시트", f"{KO[k]} — 구도 연구용 타이즈 설정 시트", f"Character outfit sheet, wide 16:9.\nArt style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.\nMatch the attached reference images exactly for face, hair, colors and accessories; only the outfit is new.\n{lines([k])}\nThree full-body views side by side on a plain white background: front view, three-quarter view, back view, standing upright in a neutral relaxed pose with arms slightly away from the body, same height.\n{base([k])}", ["refs/" + x for x in R1.REFS[k]], "16/9")
+    add(f"ref_{k}_suit", "(참고용)", "연구용 운동복 설정 시트", f"{KO[k]} — 구도 연구용 운동복 설정 시트", f"Character outfit sheet, wide 16:9.\nArt style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.\nMatch the attached reference images exactly for face, hair, colors and accessories; only the outfit is new. Reference image 1 shows the sportswear: copy its top, joggers and accessories, but draw her WITHOUT any cap and ignore its pose and framing.\n{lines([k])}\nThree full-body views side by side on a plain white background: front view, three-quarter view, back view, standing upright in a neutral relaxed pose with arms slightly away from the body, same height.\n{base([k])}", [f"refs/sport_{k}.png"] + ["refs/" + x for x in R1.REFS[k]], "16/9")
 for k in ROLE:
     w = k in OUT2; add(f"ref_{k}_role", "(참고용)", "용사물 의상 설정 시트", f"{KO[k]} — 용사물 의상 설정 시트", f"Character costume sheet, wide 16:9.\nArt style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions of about 7 heads tall.\n" + ("Match the attached reference images exactly for face, hair, colors and accessories; only the costume is new.\n" if w else "The attached picture is a small pixel-art design of this man. Use it only for his hair, face and skin tone, and redraw him as a handsome adult man in anime style with adult proportions (not chibi, no pixel art).\n") + f"{lines([k], True)}\nThree full-body views side by side on a plain white background: front view, three-quarter view, back view, standing upright in a relaxed pose, same height, plus one head close-up.\n{base([k], True)}", ["refs/" + x for x in (R1.REFS[k] if w else REF2[k])], "16/9")
 ALLW = ["haru", "sia", "moa", "teacher", "doctor", "bot", "fly"]
