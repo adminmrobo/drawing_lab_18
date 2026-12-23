@@ -22,6 +22,7 @@ PAIR = {"p_stand": "{w:[0,0,0],e:'smile',ph:.51,r:{at:[-.08,.02],ft:[-.3,0,1]},l
  "p_hugm": "{w:[0,0,0],e:'smile',ph:.505,cu:[0,1,.10],hu:[0,1,.10],hf:[0,-.18,1],r:{at:[-.10,.05],ft:[-.3,0,1]},l:{at:[.10,-.07],ft:[.3,0,1]},R:{ua:[-.35,-.55,.76],fa:[.55,-.05,.85],h:'open'},L:{ua:[.35,-.55,.76],fa:[-.55,-.05,.85],h:'open'}}",
  "p_lean": "{w:[0,0,0],e:'smile',ph:.51,cu:[0,1,.16],hu:[0,1,.22],hf:[0,0,1],r:{at:[-.08,.06],ft:[-.3,0,1]},l:{at:[.08,-.05],ft:[.3,0,1]},R:{ua:[-.14,-1,-.05],fa:[-.05,-1,.2]},L:{ua:[.14,-1,-.05],fa:[.05,-1,.2]}}"}
 for q in PAIR: a("x1_" + q, "x1", q, -90, 0, 6, "smile", 0); a("d1_" + q, "d1", q, 90, 0, 6, "calm", 0)
+for v, dy in (("wq", -45), ("mq", 45), ("wb", -90)): a("x1_v_" + v, "x1", "p_lean", -90 + dy, 0, 6, "smile", 0); a("d1_v_" + v, "d1", "p_lean", 90 + dy, 0, 6, "calm", 0)
 a("d1_quiet", "d1", "quiet", 10, wind=0); a("d1_shy", "d1", "sad", 150, wind=0)
 JS = """([c,W,H])=>{const cv=document.getElementById('c');cv.width=W*2;cv.height=H*2;window.RC=window.RC||TIGHTS3D.gl(cv);const o0=POSE3D.solve(POSES[c.pose]),o=Object.create(o0);if(c.face)o.face=c.face;o.wind=POSE3D.v3.mul(o0.wind,c.wind);const C=POSE3D.cam(o0,{asp:W/H,yaw:c.yaw,pitch:c.pitch,dist:c.dist,pad:1.32});RC(o,C,c.who,{clear:1});
  const P=k=>POSE3D.proj(C,o0.J[k],W,H).slice(0,2).map(x=>+x.toFixed(1)),J={};for(const k in o0.J)J[k]=P(k);return {img:cv.toDataURL('image/png'),J:J,kp:POSE3D.kp17(o0).map(p=>POSE3D.proj(C,p,W,H).slice(0,2).map(x=>+x.toFixed(1)))}}"""

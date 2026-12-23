@@ -4,7 +4,7 @@ import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from p2_a import C1, C2, C3, C4
 from p2_b import C5, C6, C7, C8
-from p2_c import S5_4, C9, AFTER, RPG
+from p2_c import S5_4, C9, AFTER, RPG, MORE
 C5["steps"].append(S5_4)
 import make_requests as R1
 CHS = [C1, C2, C3, C4, C5, C6, C7, C8, C9]
@@ -82,6 +82,8 @@ for P in CHS:
             _, balt, ben, _ = s["B"]
             if ben == "NEW": add(s["key"] + "_b", f, f"2부 {n}장 {s['i']}단계 비교 B", balt, f"Illustration, vertical 2:3.\nA cool fight scene, anime woman, dynamic, aesthetic, masterpiece, best quality.\n{base(['haru']).replace('Haru, Sia and Moa are women in their twenties', 'the woman is in her twenties')}", [], ar)
             else: add(s["key"] + "_b", f, f"2부 {n}장 {s['i']}단계 비교 B", balt, scene(who, en, ar, RO) + f"\nSame image as the attached first picture. Change only: {ben}. This change overrides the scene line above. Keep everything else the same.", [f"out:{s['key']}"] + rf(who, role=RO), ar)
+for _t, _d, L, _s in MORE.values():
+    for k, alt, who, en, ar, _ in L: add(k, C9["file"], "2부 9장 3단계 뒤에서 담기", alt, scene(who, en, ar, True), rf(who, role=True), ar)
 for k, alt, who, en, _, _ in AFTER: add(k, C9["file"], "2부 9장 촬영이 끝난 뒤", alt, scene(who, en, "16/9", True), rf(who, role=True), "16/9")
 cover("p2_cover_09", "part2/practice.html", "2부 연습장 표지", "완성된 화보집을 펼쳐 든 식구들과 빈 쪽을 가리키는 주판봇", ALLW[:4] + ["bot", "fly"], "a huge open photo book with blank white pages lies on the studio floor; Haru, Sia, Moa and the Drawing Teacher arrange blank photo prints on it; AbaBot points at one empty page, the Fruit Fly holds a small paintbrush")
 REDO = ["b5_2", "match_05"]

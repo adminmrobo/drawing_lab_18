@@ -4,7 +4,7 @@ import os, sys, json, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 import build as B
 from build import E, ROOT, AUTHOR_URL, REPO, CHARREPO, talk, face, art, quiz, three, head, REFS_DL
-from make_requests2 import CHS, PR, KO, ex, AFTER, DB
+from make_requests2 import CHS, PR, KO, ex, AFTER, DB, MORE
 from meta18_p2 import ABBR2, K2, EDGES2, REFS2, FLOW2, BENCH, ONE, DESK, NOTE2
 VER, DATE = "v1.0", "2026-12-24"
 pre = "../"
@@ -32,6 +32,10 @@ def flow(cur=None):
     it = [(P["no"], P["short"], FN(P)) for P in CHS] + [(10, "연습장", "practice.html")]
     return '<div class="flowgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px">' + "".join(f'<a href="{f}"' + (' style="border-color:var(--orange);background:var(--orange-soft)"' if n == cur else "") + f'><b>{n}장</b>{E(t)}</a>' for n, t, f in it) + "</div>"
 def cover(key, cast): return B.cover(key, PR[key]["alt"], cast, pre)
+def more(k):
+    if k not in MORE: return ""
+    t, d, L, st = MORE[k]
+    return f'<h4>{E(t)}</h4><p>{E(d)}</p>' + "".join(art(i, alt, ar, cap, pre, "tall" if ar == "2/3" else "") for i, alt, _, _, ar, cap in L) + f'<div class="promptbox"><b>눈에 보이는 말 — 카메라 자리, 앞에 오는 것, 가려지는 것</b><pre>{E(st)}</pre><button type="button" class="btn copy">복사하기</button></div>'
 def step(P, s):
     lab = ["무엇이 문제인가", "그냥 하면 막히는 곳", "이렇게 푼다"]
     why = '<div class="box why"><h4>왜 이렇게 하나</h4><ol>' + "".join(f"<li><b>{lab[k]}</b> — {E(x)}</li>" for k, x in enumerate(s["why"])) + f'</ol><div class="easy"><b>쉽게 말하면</b> — {E(s["easy"])}</div></div>'
@@ -47,7 +51,7 @@ def step(P, s):
 <div class="solve"><h4>풀이</h4>{"".join(f"<p>{E(x)}</p>" for x in s['solve'])}</div>
 <div class="box"><h4>문장으로 옮기기</h4><p><span class="chip">흐릿한 말</span><span class="weak">{E(s['weak'])}</span></p><div class="promptbox"><b>눈에 보이는 말 — {E(s['strong'][1])}</b><pre>{E(s['strong'][0])}</pre><button type="button" class="btn copy">복사하기</button></div></div>
 {art(s['key'], A[0], A[3], A[0], pre, "tall" if A[3] == "2/3" else "")}
-<h4>용사물 장면에 쓰면</h4>
+{more(s["key"])}<h4>용사물 장면에 쓰면</h4>
 {art(s['key'] + "_c", PR[s['key'] + "_c"]["alt"], PR[s['key'] + "_c"]["ar"], PR[s['key'] + "_c"]["alt"], pre, "tall" if PR[s['key'] + "_c"]["ar"] == "2/3" else "")}<details class="code"><summary>이 장면의 프롬프트 보기</summary><div class="promptbox"><pre>{E(PR[s['key'] + "_c"]["prompt"])}</pre><button type="button" class="btn copy">복사하기</button></div></details>
 <div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(s['ai'][0])}</p><details class="code"><summary>답 보기</summary><p>{E(s['ai'][1])}</p></details></div>
 <div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>

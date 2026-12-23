@@ -52,8 +52,8 @@ C9 = PT(9, "close_up", "특집 촬영 — 거리가 0이 되는 순간", "특집
    "직전은 설렘, 직후는 부끄러움.", "촛불을 끄기 직전에는 숨을 모으고, 끈 다음에는 웃습니다. 사진은 셋 가운데 하나만 고를 수 있습니다.",
    "방송에서는 역광으로 검은 모양만 보이거나, 망토나 우산으로 살짝 가리는 방법도 씁니다. 보여 주지 않아도 더 설레는 장면이 됩니다.",
    "박사:e07|모아, 상현. 닿기 3cm 전에서 멈춰 보게.\n주판|0cm까지 0.5초면 도착합니다!\n초파|서두르지 마. 3cm에서 셋을 세 봐.\n상현|모아 씨가 눈을 감으니까… 대사를 잊어버렸습니다.\n모아:e15|대, 대사 없는 장면이에요!",
-   "시간을 옮겨 세 순간을 봅니다", R("t", "시간(0 = 다가가기 전, 50 = 닿음, 100 = 떨어진 뒤)", 0, 100, 1, 0) + S("light", "빛", [("n", "보통"), ("b", "뒤에서 오는 빛(검은 모양)")]) + S("shot", "담는 범위", [("face", "얼굴"), ("bust", "가슴 위"), ("full", "전신")], "bust"),
-   ["얼굴 사이가 2~8cm면 직전입니다. 가장 설레는 구간입니다(예시 구간).", "검은 모양으로 바꾸면 표정 대신 두 옆얼굴의 선이 이야기를 합니다.", "작업에서는 순간을 먼저 적고, 눈을 감았는지와 고개의 기울기를 적습니다."],
+   "시간과 카메라 방향을 옮겨 봅니다", R("t", "시간(0 = 다가가기 전, 50 = 닿음, 100 = 떨어진 뒤)", 0, 100, 1, 0) + S("view", "카메라 방향", [("s", "옆에서"), ("wq", "모아의 뒤 비스듬히"), ("mq", "상현의 뒤 비스듬히"), ("wb", "모아의 바로 뒤")]) + S("light", "빛", [("n", "보통"), ("b", "뒤에서 오는 빛(검은 모양)")]) + S("shot", "담는 범위", [("face", "얼굴"), ("bust", "가슴 위"), ("full", "전신")], "bust"),
+   ["얼굴 사이가 2~8cm면 직전입니다. 가장 설레는 구간입니다(예시 구간).", "카메라를 뒤로 돌리면 입술은 가려지고, 얼굴이 보이는 사람의 마음을 읽게 됩니다. 바로 뒤에서 담으면 보는 사람이 상상합니다.", "작업에서는 순간을 먼저 적고, 눈을 감았는지와 고개의 기울기를 적습니다."],
    "kissing scene", ("the moment just before a kiss, their lips about three centimeters apart, seen from the side, her eyes closed, heads tilted in opposite directions", "순간, 남은 거리, 옆모습, 고개"),
    ("입술이 닿기 직전, 눈을 감은 모아와 상현의 옆모습", ["moa", "sanghyun"], "a tender scene in a moonlit chapel, fully dressed in fantasy costumes; the moment just before a kiss, their lips about three centimeters apart, seen from the side, her eyes closed, heads tilted in opposite directions", W),
    ("그림 도구가 키스 장면 요청을 거절했습니다. 어떻게 할까요?", "두 사람이 성인이고 옷을 갖춰 입은 드라마 장면임을 앞에 적습니다. 그래도 막히면 직전이나 직후, 역광의 검은 모양으로 바꿉니다. 대개 그쪽이 더 설레는 장면이 됩니다."),
@@ -76,8 +76,14 @@ C9 = PT(9, "close_up", "특집 촬영 — 거리가 0이 되는 순간", "특집
    math=M("각도는 어떻게 구해요?", "눈높이 차를 거리로 나눕니다. 그 값이 비탈의 가파른 정도이고, 표에서 각도를 찾습니다.", ["15 ÷ 60 = 0.25 → 약 14°", "15 ÷ 20 = 0.75 → 약 37°", "낮은 계단으로 차이를 5cm로 줄이면 5 ÷ 20 = 0.25 → 약 14°"], "삼각비의 tan입니다(중학교 3학년).", "비탈 = 눈높이 차 ÷ 거리", [("눈높이 차", "두 사람 눈의 높이 차이"), ("거리", "두 눈 사이의 가로 거리")], "3장의 대각선 각도와 같은 계산이네요!"))],
  MEET("박사|마지막 회의다. A안은 닿기 직전, B안은 닿은 순간.\n모아:e14|둘 다 저예요… 빨리 골라 주세요.", "특집의 큰 사진", ["한눈에", "원리(순간이 하나로 읽히나)", "자연스러움"], ("A안 닿기 직전", [9, 10, 9]), ("B안 닿은 순간", [9, 8, 9]),
   "X1|역시 프로는 다르다!\nX2|역시 프로는 다르다. 3cm를 정확히 지켰습니다.\nX3|역시 프로는 다르다… 저는 숨도 못 쉬었어요.", "박사:e19|28 대 26. 표지는 A안, 다음 쪽에 B안을 싣는다. 둘 다 훌륭하다.\n주판:e19|역시 프로배우!"),
- [("1단계 손끝", "남은 틈 ÷ 담은 폭", "조금 남기고 크게 담기"), ("2단계 포옹", "15~40cm, 얼굴 하나는 보이게", "검은 모양으로 확인"), ("3단계 세 순간", "직전 2~8cm", "순간부터 적기"), ("4단계 눈높이", "비탈 = 눈높이 차 ÷ 거리", "눈과 눈을 선으로 잇기")],
+ [("1단계 손끝", "남은 틈 ÷ 담은 폭", "조금 남기고 크게 담기"), ("2단계 포옹", "15~40cm, 얼굴 하나는 보이게", "검은 모양으로 확인"), ("3단계 세 순간", "직전 2~8cm, 옆·비스듬히·뒤", "순간과 카메라 방향부터 적기"), ("4단계 눈높이", "비탈 = 눈높이 차 ÷ 거리", "눈과 눈을 선으로 잇기")],
  "박사|촬영은 모두 끝났다. 이제 화보집의 빈 쪽을 채우자.\n하루:e14|네! 빨리 다른 일을 해요. 빨리요!")
+# 단계에 덧붙는 그림: 키 → (제목, 설명, [(키, 그림 설명, 인물, 영어 장면, 비율, 한 줄)], 보이는 말)
+MORE = {"q9_3": ("카메라를 뒤로 돌리면", "입맞춤을 꼭 옆에서 정면으로 보여 주지 않아도 됩니다. 뒤에서 담으면 입술 대신 손, 어깨, 기울어진 고개가 이야기를 합니다. 다른 두 쌍도 카메라 앞에 섰습니다.", [
+ ("q9_3_d", "탕의 어깨 너머로 눈을 감은 하루의 얼굴이 반쯤 보이는 입맞춤", ["haru", "tang"], "a gentle kiss on a castle balcony at night, seen from behind him at a three-quarter angle; his back and shoulder fill the near side, only her closed eyes and forehead are visible past his cheek, the lips are hidden; her hand holds the back of his cloak", W, "상대의 뒤 비스듬히 — 얼굴이 보이는 하루의 마음을 읽게 됩니다."),
+ ("q9_3_e", "시아의 뒤에서 비스듬히 본, 고개 숙인 미키와의 입맞춤", ["sia", "miki"], "a gentle kiss in falling snow, seen from behind her at a three-quarter angle; her long black hair and back fill the near side, he bends his head down to her, only his closed eyes are visible above her head, the lips are hidden; his hand rests on her hair", T, "시아의 뒤 비스듬히 — 이번에는 미키의 마음이 보입니다."),
+ ("q9_3_f", "망토를 두른 모아의 바로 뒤에서 본, 하나로 겹친 두 사람", ["moa", "sanghyun"], "a couple kissing at the end of a long bridge at sunrise, seen from directly behind her at a distance; her white cloak and wavy hair hide both faces, his arms are around her back, their two figures form one shape, long shadows on the bridge", T, "모아의 바로 뒤 — 얼굴은 하나도 안 보이지만 가장 많이 상상하게 됩니다.")],
+ "seen from behind him at a three-quarter angle, his shoulder in the foreground, only her closed eyes visible, the lips hidden")}
 # 촬영이 끝난 뒤: (키, 그림 설명, 인물, 영어 장면, 제목, 대화)
 AFTER = [
  ("q9_after1", "등을 돌리고 새빨개진 얼굴을 두 손으로 가린 하루와 뒤통수를 긁는 탕", ["haru", "tang", "fly"], "right after the shoot on the film set: Haru turns her back and covers her bright red blushing face with both hands; Tang scratches the back of his head and looks away, also blushing; the tiny Fruit Fly hovers between them with a teasing grin", "하루와 탕",
