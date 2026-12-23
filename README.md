@@ -15,9 +15,10 @@
 | 마지막 장 | 13 실전 연습장(포즈 교정소 · 실루엣 대기실 · 필살기 문장 공방 · 진단 데스크) |
 
 ## 2부 구도와 프롬프트
-[part2/](https://adminmrobo.github.io/drawing_lab_18/part2/index.html) — 대회 뒤 화보집을 만들며 화면을 배웁니다. 1 카메라 · 2 큰 모양 · 3 화면 나누기 · 4 눈길 · 5 깊이와 자르기 · 6 담는 범위 · 7 여럿 · 8 네 덩어리로 나눠 적기 · 9 연습장.
-- 본문 `build/p2_a.py`(1~4장) · `p2_b.py`(5~8장) · 자료 `meta18_p2.py` · 실험 `js_part2.js` · 빌드 `build2.py`(`build.py` 다음에 실행)
+[part2/](https://adminmrobo.github.io/drawing_lab_18/part2/index.html) — 대회 뒤 화보집을 만들며 화면을 배웁니다. 1 카메라 · 2 큰 모양 · 3 화면 나누기 · 4 눈길 · 5 깊이와 자르기 · 6 담는 범위 · 7 여럿 · 8 네 덩어리로 나눠 적기 · 9 특집 촬영(포옹·키스 장면) · 10 연습장.
+- 본문 `build/p2_a.py`(1~4장) · `p2_b.py`(5~8장) · `p2_c.py`(5장 4단계, 9장, 촬영 뒤, 단계별 용사물 장면) · 자료 `meta18_p2.py` · 실험 `js_part2.js` · 빌드 `build2.py`(`build.py` 다음에 실행)
 - 그림 요청 `make_requests2.py` → `docs/gpt_jobs/jobs_part2.jsonl` · 검산과 미션 판정 `check_part2.py`
+- 스킨십·포옹·키스 장면의 상대역은 [AI 손님 방명록](https://github.com/adminmrobo/ahn_boat_reviewer_lab)의 남성 손님 넷이 대역으로 맡습니다: 탕(하루) · 니시우치 미키(시아) · 박상현(모아) · 조준서(작화선생)
 - 실험 속 인물은 `make_sprites.py`·`make_camframes.py`로 미리 그려 `part2/sp`, `part2/cam`에 둡니다.
 
 ## 역할

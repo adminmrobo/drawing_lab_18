@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from make_requests import PARTS
 ITEMS = [("og_index", "cover_index", "구조 먼저 그리기 연구실 18", "포즈·격투 편 — 네 개의 문과 몬스터", ["haru", "sia", "moa", "teacher", "doctor"])] + [(P["og"][:-4], P["cover_key"], f"{P['no']}장 {P['short']}", P["title"].split(" — ")[1], [k for k, _ in P["cover_cast"]][:4]) for P in PARTS] + [("og_13", "cover_13", "13장 실전 연습장", "포즈 교정소·실루엣·문장 공방·진단", ["haru", "jupanbot", "teacher", "fruitfly"])]
 from make_requests2 import CHS
-ITEMS += [("og_p2_index", "p2_cover_index", "2부 구도와 프롬프트", "화보집을 만드는 여덟 장", ["haru", "sia", "moa", "teacher"])] + [(f"og_p2_{P['no']:02d}", f"p2_cover_{P['no']:02d}", f"2부 {P['no']}장 {P['short']}", P["title"].split(" — ")[1], P["who"][:3] + ["jupanbot"]) for P in CHS] + [("og_p2_09", "p2_cover_09", "2부 9장 실전 연습장", "조립소·한 곳만 고치기·진단", ["haru", "jupanbot", "teacher", "fruitfly"])]
+ITEMS += [("og_p2_index", "p2_cover_index", "2부 구도와 프롬프트", "화보집을 만드는 아홉 장", ["haru", "sia", "moa", "teacher"])] + [(f"og_p2_{P['no']:02d}", "p2_cover_sp" if P['no'] == 9 else f"p2_cover_{P['no']:02d}", f"2부 {P['no']}장 {P['short']}", P["title"].split(" — ")[1], P["who"][:3] + ["jupanbot"]) for P in CHS] + [("og_p2_10", "p2_cover_09", "2부 10장 실전 연습장", "조립소·한 곳만 고치기·진단", ["haru", "jupanbot", "teacher", "fruitfly"])]
 os.makedirs(os.path.join(ROOT, "assets", "og"), exist_ok=True)
 for key, cover, t1, t2, cast in ITEMS:
     cp = os.path.join(ROOT, "assets", "img", cover + ".webp")

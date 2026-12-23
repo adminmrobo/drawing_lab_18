@@ -4,22 +4,23 @@ import os, sys, json, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 import build as B
 from build import E, ROOT, AUTHOR_URL, REPO, CHARREPO, talk, face, art, quiz, three, head, REFS_DL
-from make_requests2 import CHS, PR, KO, ex
+from make_requests2 import CHS, PR, KO, ex, AFTER, DB
 from meta18_p2 import ABBR2, K2, EDGES2, REFS2, FLOW2, BENCH, ONE, DESK, NOTE2
 VER, DATE = "v1.0", "2026-12-24"
 pre = "../"
 S2 = "구조 먼저 그리기 연구실 18 · 2부 구도와 프롬프트"
-B.CH = dict(B.CH); B.COLOR = B.COLOR
+DN = {"tang": ("탕", "대역 · 하루의 상대역"), "miki": ("미키", "대역 · 시아의 상대역"), "sanghyun": ("상현", "대역 · 모아의 상대역"), "junseo": ("준서", "대역 · 작화선생의 상대역")}
+B.CH.update(DN); B.COLOR.update({k: "robo" for k in DN}); RV = "https://adminmrobo.github.io/ahn_boat_reviewer_lab/"
 FN = lambda P: P["file"].split("/")[1]
 BY = f'<p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p>'
 def T(l): return talk(l, pre)
 def nav(links): return f'<nav class="top"><div class="row"><a class="logo" href="index.html">2부 <i>· 구도와 프롬프트</i></a><div class="links">' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in links) + '</div></div></nav>\n'
 def foot():
     refs = "".join(f"<tr><td>[{i+1}]</td><td>{E(r['author'])} ({r['year']}). {E(r['title'])}</td><td>{E(r['note'])}</td></tr>" for i, r in enumerate(REFS2))
-    links = " · ".join([f'<a href="{pre}index.html">1부 포즈·격투</a>', '<a href="index.html">2부 목차</a>'] + [f'<a href="{FN(P)}">{P["no"]}장</a>' for P in CHS] + ['<a href="practice.html">9장 연습장</a>', f'<a href="{pre}poses.html">포즈 구조도</a>', f'<a href="{REPO}">저장소</a>'])
+    links = " · ".join([f'<a href="{pre}index.html">1부 포즈·격투</a>', '<a href="index.html">2부 목차</a>'] + [f'<a href="{FN(P)}">{P["no"]}장</a>' for P in CHS] + ['<a href="practice.html">10장 연습장</a>', f'<a href="{pre}poses.html">포즈 구조도</a>', f'<a href="{REPO}">저장소</a>'])
     return f"""<footer><div class="wrap"><h3>출처·참고</h3><div class="tbl"><table><thead><tr><th>#</th><th>자료</th><th>어디에 썼나</th></tr></thead><tbody>{refs}</tbody></table></div>
 <h3>예시값·설명용 숫자</h3><p>{E(NOTE2)}</p>
-<p>등장인물은 모두 성인입니다(하루·시아·모아와 X1·X2·X3는 20대, 작화선생은 30대 후반, 박사는 성인 남성). 이 편의 타이즈는 몸의 방향을 보기 위한 두껍고 비치지 않는 연구용 운동복입니다. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
+<p>등장인물은 모두 성인입니다(하루·시아·모아와 X1·X2·X3는 20대, 작화선생은 30대 후반, 박사는 성인 남성, 대역 배우 네 명은 22~39세). 9장의 포옹과 키스는 드라마 촬영 장면입니다. 이 편의 타이즈는 몸의 방향을 보기 위한 두껍고 비치지 않는 연구용 운동복입니다. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CHARREPO}">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p><p>{links}</p></div></footer>
 <script src="{pre}assets/panels.js"></script><script src="{pre}assets/part2.js"></script>
@@ -28,7 +29,7 @@ def foot():
 def math(m):
     return B.mathbox(m).replace('src="assets/', f'src="{pre}assets/')
 def flow(cur=None):
-    it = [(P["no"], P["short"], FN(P)) for P in CHS] + [(9, "연습장", "practice.html")]
+    it = [(P["no"], P["short"], FN(P)) for P in CHS] + [(10, "연습장", "practice.html")]
     return '<div class="flowgrid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:16px">' + "".join(f'<a href="{f}"' + (' style="border-color:var(--orange);background:var(--orange-soft)"' if n == cur else "") + f'><b>{n}장</b>{E(t)}</a>' for n, t, f in it) + "</div>"
 def cover(key, cast): return B.cover(key, PR[key]["alt"], cast, pre)
 def step(P, s):
@@ -46,11 +47,17 @@ def step(P, s):
 <div class="solve"><h4>풀이</h4>{"".join(f"<p>{E(x)}</p>" for x in s['solve'])}</div>
 <div class="box"><h4>문장으로 옮기기</h4><p><span class="chip">흐릿한 말</span><span class="weak">{E(s['weak'])}</span></p><div class="promptbox"><b>눈에 보이는 말 — {E(s['strong'][1])}</b><pre>{E(s['strong'][0])}</pre><button type="button" class="btn copy">복사하기</button></div></div>
 {art(s['key'], A[0], A[3], A[0], pre, "tall" if A[3] == "2/3" else "")}
+<h4>용사물 장면에 쓰면</h4>
+{art(s['key'] + "_c", PR[s['key'] + "_c"]["alt"], PR[s['key'] + "_c"]["ar"], PR[s['key'] + "_c"]["alt"], pre, "tall" if PR[s['key'] + "_c"]["ar"] == "2/3" else "")}<details class="code"><summary>이 장면의 프롬프트 보기</summary><div class="promptbox"><pre>{E(PR[s['key'] + "_c"]["prompt"])}</pre><button type="button" class="btn copy">복사하기</button></div></details>
 <div class="solve"><h4>AI 결과, 그대로 써도 될까?</h4><p>{E(s['ai'][0])}</p><details class="code"><summary>답 보기</summary><p>{E(s['ai'][1])}</p></details></div>
 <div class="limit"><b>주의할 점</b> — {E(s['limit'])}</div>
 {quiz(*q)}
 </div></section>
 """
+def after(P):
+    if P["no"] != 9: return ""
+    from dsl import D
+    return '<section class="room" id="after"><div class="wrap"><div class="roomno">2부 9장 · 촬영 뒤</div><h2>촬영이 끝난 뒤 — 역시 프로배우</h2><p class="muted">카메라가 꺼지면 배우도 사람입니다. 직후의 부끄러움은 그림으로 남기기 좋은 순간이기도 합니다.</p>' + "".join(f'<h3 id="{k}">{E(t)}</h3>{art(k, alt, "16/9", alt, pre)}{T(D(l))}' for k, alt, _, _, t, l in AFTER) + '<div class="box"><h4>그림으로 옮길 때</h4><p>부끄러움은 볼의 붉은색 하나로는 약합니다. 6장에서 배운 대로 <b>돌린 등, 가린 손, 빨개진 귀, 마주치지 않는 눈</b> 가운데 두세 가지를 고릅니다.</p><div class="promptbox"><b>눈에 보이는 말</b><pre>turned away, face hidden behind both hands, ears bright red, he looks at the ceiling and scratches the back of his head</pre><button type="button" class="btn copy">복사하기</button></div></div></div></section>'
 def make(P):
     ts = [s for s in P["steps"] if s["B"]]
     dl = " · ".join(f'<a href="{pre}assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in ["x123_suit.png"] + REFS_DL)
@@ -73,7 +80,7 @@ def meet(P):
 <div class="judge"><h4>평가단 채점</h4><div class="score"><span></span><b>{E(an)}</b><b>{E(bn)}</b>{rows}</div><div class="tbl" style="margin-top:10px"><table><thead><tr><th>항목</th><th>{E(an)}</th><th>{E(bn)}</th></tr></thead><tbody>{tb}<tr><th>합계</th><th>{sum(a)}</th><th>{sum(b)}</th></tr></tbody></table></div>{T(J['comments'])}</div>
 {T(J['result'])}<p class="hint">점수는 이야기 속 예시입니다. 실제 그림을 평가한 값이 아닙니다.</p></div></section>
 """
-KGN = [(i, t, ko, en, f"part2/{'practice.html' if n == 9 else FN(CHS[n-1])}", "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in K2]
+KGN = [(i, t, ko, en, f"part2/{'practice.html' if n == 10 else FN(CHS[n-1])}", "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in K2]
 def kg(page, pages):
     B.KG, B.KG_EDGES, B.SERIES, B.REFS, B.DATE = KGN, EDGES2, S2, REFS2, DATE
     return B.kg_block(page, pages).replace("structure_first_drawing_18", "structure_first_drawing_18_part2")
@@ -81,15 +88,15 @@ def write(f, s): open(os.path.join(ROOT, f), "w").write(s)
 def chapter(P):
     i = P["no"] - 1; no = P["no"]
     prv = ("index.html", "← 2부 목차") if i == 0 else (FN(CHS[i-1]), f"← {i}장 {CHS[i-1]['short']}")
-    nxt = ("practice.html", "9장 실전 연습장 →") if i == 7 else (FN(CHS[i+1]), f"{i+2}장 {CHS[i+1]['short']} →")
+    nxt = ("practice.html", "10장 실전 연습장 →") if i == 8 else (FN(CHS[i+1]), f"{i+2}장 {CHS[i+1]['short']} →")
     s = head(f"{S2} {no}장 — {P['title']}", P["desc"], f"og_p2_{no:02d}.jpg", P["file"], pre)
-    s += nav([(f"#{x['id']}", f"{x['i']}단계") for x in P["steps"]] + [("#make", "직접 만들기"), ("#judge", "편집 회의"), ("#sum", "정리"), (nxt[0], "다음 →")])
-    s += cover(f"p2_cover_{no:02d}", [(w, "e14" if w[0] != "x" else "e01") for w in P["who"]][:3] + [("jupanbot", "e16"), ("fruitfly", "e09")])
+    s += nav([(f"#{x['id']}", f"{x['i']}단계") for x in P["steps"]] + ([("#after", "촬영 뒤")] if no == 9 else []) + [("#make", "직접 만들기"), ("#judge", "편집 회의"), ("#sum", "정리"), (nxt[0], "다음 →")])
+    s += cover("p2_cover_sp" if no == 9 else f"p2_cover_{no:02d}", [(w, "e07" if w[0] != "x" else "e01") for w in P["who"]][:3] + [("jupanbot", "e16"), ("fruitfly", "e09")])
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">2부 {no}장 · 모델 {E(" · ".join(KO[w] for w in P["who"]))}</span><h1>{E(P['title'])}</h1><p class="lead">{E(P['lead'])}</p>{BY}</div></header>
 <section><div class="wrap">{three(*P['three'], ABBR2)}</div></section>
 <section><div class="wrap"><h2>오늘의 과제</h2>{T(P['intro'])}{flow(no)}</div></section>
 """
-    s += "".join(step(P, x) for x in P["steps"]) + make(P) + meet(P)
+    s += "".join(step(P, x) for x in P["steps"]) + after(P) + make(P) + meet(P)
     s += f"""<section id="sum"><div class="wrap"><h2>{no}장 정리</h2><div class="tbl"><table><thead><tr><th>주제</th><th>한 줄</th><th>작업에서는</th></tr></thead><tbody>{"".join(f"<tr><td>{E(a)}</td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in P["summary"])}</tbody></table></div></div></section>
 <section id="outro"><div class="wrap"><h2>다음으로</h2>{T(P['outro'])}<div class="next"><a href="{prv[0]}">{E(prv[1])}</a><a href="{nxt[0]}">{E(nxt[1])}</a></div></div></section>
 """
@@ -98,13 +105,13 @@ def index():
     s = head(f"{S2} — 카메라에서 나눠 적기까지", "같은 자세라도 카메라와 자리, 겹침, 담는 범위에 따라 다른 그림이 됩니다. 구도의 원리를 움직이는 실험으로 익히고 자세·구도·화풍·세부 네 덩어리의 문장으로 옮깁니다.", "og_p2_index.jpg", "part2/index.html", pre)
     s += nav([(pre + "index.html", "1부로"), ("#parts", "장 목록"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("p2_cover_index", [("x1", "e01"), ("x2", "e01"), ("x3", "e01"), ("haru", "e14"), ("sia", "e14"), ("moa", "e19"), ("teacher", "e14")])
-    cards = "".join(f'<a class="card" href="{FN(P)}">{face(P["who"][0], "e01", pre)}<span class="n">2부 {P["no"]}장</span><h3>{E(P["short"])}</h3><p>{E(P["desc"])}</p></a>' for P in CHS) + f'<a class="card" href="practice.html">{face("jupanbot", "e15", pre)}<span class="n">2부 9장 · 마지막 장</span><h3>실전 연습장</h3><p>주문서대로 장면을 조립하고, 한 곳만 고치고, 증상을 진단합니다.</p></a>'
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 18 · 2부</span><h1>구도와 프롬프트 — 화보집을 만드는 여덟 장</h1><p class="lead">대회가 끝나자 화보집 주문이 들어왔습니다. 그런데 자세는 멋진데 사진이 모두 평범합니다. 1부에서 <b>몸</b>을 배웠다면, 2부에서는 <b>화면</b>을 배웁니다. 카메라, 큰 모양, 자리, 눈길, 겹침, 담는 범위, 사람 수를 바꿔 보고, 마지막에는 그 장면을 <b>자세 · 구도 · 화풍과 느낌 · 세부</b> 네 덩어리의 문장으로 옮깁니다.</p>{BY}</div></header>
-<section><div class="wrap">{three("같은 자세를 다른 그림으로 바꾸는 구도의 원리를 실험하고, 눈에 보이는 문장으로 옮깁니다.", "자세가 좋아도 화면이 평범하면 눈길이 가지 않습니다. '멋지게'라고만 적으면 AI가 마음대로 정합니다.", "만화와 포스터, 게임 캐릭터 소개, 그림 AI에게 주문할 때 씁니다.", ABBR2)}<p class="muted" style="margin-top:12px">차례로 읽으면 두 시간쯤 걸립니다(한 장에 12분 안팎, 연습장 20분). 1부를 안 읽어도 따라올 수 있습니다. 자세가 막히면 <a href="{pre}index.html">1부 포즈·격투</a>, 직접 앵글을 돌려 보려면 <a href="{pre}poses.html">포즈 구조도</a>로 가세요.</p></div></section>
+    cards = "".join(f'<a class="card" href="{FN(P)}">{face(P["who"][0], "e01", pre)}<span class="n">2부 {P["no"]}장</span><h3>{E(P["short"])}</h3><p>{E(P["desc"])}</p></a>' for P in CHS) + f'<a class="card" href="practice.html">{face("jupanbot", "e15", pre)}<span class="n">2부 10장 · 마지막 장</span><h3>실전 연습장</h3><p>주문서대로 장면을 조립하고, 한 곳만 고치고, 증상을 진단합니다.</p></a>'
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">연구실 18 · 2부</span><h1>구도와 프롬프트 — 화보집을 만드는 아홉 장</h1><p class="lead">대회가 끝나자 화보집 주문이 들어왔습니다. 그런데 자세는 멋진데 사진이 모두 평범합니다. 1부에서 <b>몸</b>을 배웠다면, 2부에서는 <b>화면</b>을 배웁니다. 카메라, 큰 모양, 자리, 눈길, 겹침, 담는 범위, 사람 수를 바꿔 보고, 마지막에는 그 장면을 <b>자세 · 구도 · 화풍과 느낌 · 세부</b> 네 덩어리의 문장으로 옮깁니다. 끝에는 용사물 드라마 <b>특집 촬영</b>이 기다립니다.</p>{BY}</div></header>
+<section><div class="wrap">{three("같은 자세를 다른 그림으로 바꾸는 구도의 원리를 실험하고, 눈에 보이는 문장으로 옮깁니다.", "자세가 좋아도 화면이 평범하면 눈길이 가지 않습니다. '멋지게'라고만 적으면 AI가 마음대로 정합니다.", "만화와 포스터, 게임 캐릭터 소개, 그림 AI에게 주문할 때 씁니다.", ABBR2)}<p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 장에 12분 안팎, 연습장 20분). 1부를 안 읽어도 따라올 수 있습니다. 자세가 막히면 <a href="{pre}index.html">1부 포즈·격투</a>, 직접 앵글을 돌려 보려면 <a href="{pre}poses.html">포즈 구조도</a>로 가세요.</p></div></section>
 <section id="parts"><div class="wrap"><h2>장 목록</h2><div class="cards">{cards}</div></div></section>
 <section id="map"><div class="wrap"><h2>전체 흐름 — 앞에서 막힌 곳이 다음 장으로 이어지는 순서</h2>{flow()}<div class="tbl" style="margin-top:16px"><table><thead><tr><th>장</th><th>제목</th><th>앞에서 막힌 곳</th><th>여기서 배우는 것</th></tr></thead><tbody>{"".join(f"<tr><td>{n}</td><td>{E(t)}</td><td>{E(a)}</td><td>{E(b)}</td></tr>" for n, t, a, b in FLOW2)}</tbody></table></div></div></section>
-<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{"".join(f'<div class="who">{face(k, "e01", pre)}<b>{E(n)}</b><span>{E(d)}</span></div>' for k, n, d in [("doctor","박사","화보집 감독. 질문으로 열고 해석으로 닫는다"),("jupanbot","주판봇","촬영감독. 결과부터 서두르다 틀린다"),("fruitfly","초파리","편집자. 원리부터 의심하고 실험을 권한다"),("x1","X1","대역 모델(1·6장)과 평가단. 한눈에를 본다"),("x2","X2","대역 모델(1·6장)과 평가단. 원리를 본다"),("x3","X3","대역 모델(1·6장)과 평가단. 자연스러움을 본다"),("haru","하루","모델(2·7·8장)과 수식 질문 담당"),("sia","시아","모델(3·7·8장)"),("moa","모아","모델(4·7·8장)"),("teacher","작화선생","모델(5·7장)과 그림 쪽 조언")])}</div>
-<h3 style="margin-top:28px">구도 연구용 타이즈</h3><p>옷자락에 가리지 않고 몸의 방향을 보려고 입는 운동복입니다. 두껍고 비치지 않으며 목에서 손목, 발목까지 덮습니다.</p><div class="cards">{"".join(art(f"ref_{k}_suit", PR[f"ref_{k}_suit"]["alt"], "16/9", PR[f"ref_{k}_suit"]["alt"], pre) for k in ("haru","sia","moa","teacher"))}</div></div></section>
+<section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{"".join(f'<div class="who">{face(k, "e01", pre)}<b>{E(n)}</b><span>{E(d)}</span></div>' for k, n, d in [("doctor","박사","화보집 감독. 질문으로 열고 해석으로 닫는다"),("jupanbot","주판봇","촬영감독. 결과부터 서두르다 틀린다"),("fruitfly","초파리","편집자. 원리부터 의심하고 실험을 권한다"),("x1","X1","대역 모델(1·6장)과 평가단. 한눈에를 본다"),("x2","X2","대역 모델(1·6장)과 평가단. 원리를 본다"),("x3","X3","대역 모델(1·6장)과 평가단. 자연스러움을 본다"),("haru","하루","모델(2·7·8장)과 수식 질문 담당"),("sia","시아","모델(3·7·8장)"),("moa","모아","모델(4·7·8장)"),("teacher","작화선생","모델(5·7·9장)과 그림 쪽 조언"),("tang","탕","대역 배우(9장). 하루의 상대역, 용병 검사"),("miki","미키","대역 배우(9장). 시아의 상대역, 방랑 시인"),("sanghyun","상현","대역 배우(9장). 모아의 상대역, 기사"),("junseo","준서","대역 배우(9장). 작화선생의 상대역, 사냥꾼")])}</div>
+<p class="hint">대역 배우 네 명은 <a href="{RV}">AI 손님 방명록</a>의 손님입니다. 실제 사람이 아니라 만들어 낸 인물이고, 모두 성인입니다.</p><h3 style="margin-top:28px">구도 연구용 타이즈</h3><p>옷자락에 가리지 않고 몸의 방향을 보려고 입는 운동복입니다. 두껍고 비치지 않으며 목에서 손목, 발목까지 덮습니다.</p><div class="cards">{"".join(art(f"ref_{k}_suit", PR[f"ref_{k}_suit"]["alt"], "16/9", PR[f"ref_{k}_suit"]["alt"], pre) for k in ("haru","sia","moa","teacher"))}</div><h3 style="margin-top:28px">용사물 의상과 대역 배우</h3><div class="cards">{"".join(art(f"ref_{k}_role", PR[f"ref_{k}_role"]["alt"], "16/9", PR[f"ref_{k}_role"]["alt"], pre) for k in ("haru","tang","sia","miki","moa","sanghyun","teacher","junseo"))}</div></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2><p>구도의 주제는 2017년에 나온 일본 일러스트 작법서의 Part 1(p.6~118)을 참고했습니다. 책의 제목과 저자는 확인하는 대로 채웁니다. 원리만 가져왔고 그림·문장·도식은 옮기지 않았습니다. 이야기, 실험, 숫자, 그림 요청문은 연구실 식구로 새로 만들었습니다.</p><p>책과 다르게 적은 곳도 있습니다. 왼쪽은 앞날, 오른쪽은 지난날로 읽힌다는 설명은 오른쪽에서 왼쪽으로 읽는 일본 만화의 경험이라, 여기서는 '인물이 향한 쪽'을 기준으로 삼았습니다. 황금비는 아름다움의 근거가 아니라 흐름을 잡는 길잡이로만 다룹니다.</p><p>실험 속 인물은 여성 실측 비율로 만든 입체 인형을 미리 그려 둔 것입니다. 배경, 자리, 흐림, 자르기, 숫자는 페이지 안에서 바로 계산합니다.</p></div></section>
 """
     write("part2/index.html", s + kg("part2_index", [n[4] for n in KGN]) + foot())
@@ -114,9 +121,9 @@ def practice():
     ms = lambda l: '<h4>미션</h4><ol class="missions">' + "".join(f"<li>{E(x)}</li>" for x in l) + "</ol>"
     bk = lambda l: '<p class="muted">배운 곳 다시 보기: ' + " · ".join(f'<a href="{h}">{E(t)}</a>' for h, t in l) + "</p>"
     f = [FN(P) for P in CHS]
-    s = head(f"{S2} 9장 — 실전 연습장", "화보집의 빈 쪽을 채웁니다. 장면 조립소, 한 곳만 고치기, 구도 진단 데스크에서 1~8장을 함께 연습합니다.", "og_p2_09.jpg", "part2/practice.html", pre)
+    s = head(f"{S2} 10장 — 실전 연습장", "화보집의 빈 쪽을 채웁니다. 장면 조립소, 한 곳만 고치기, 구도 진단 데스크에서 1~9장을 함께 연습합니다.", "og_p2_10.jpg", "part2/practice.html", pre)
     s += nav([("#build", "장면 조립소"), ("#one", "한 곳만 고치기"), ("#desk2", "구도 진단"), ("#wrap", "마무리")]) + cover("p2_cover_09", [("haru", "e15"), ("jupanbot", "e16"), ("teacher", "e15"), ("fruitfly", "e09")])
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">2부 9장 · 마지막 장</span><h1>실전 연습장 — 화보집의 빈 쪽 채우기</h1><p class="lead">마감은 오늘 저녁, 빈 쪽은 셋입니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>{BY}</div></header>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">2부 10장 · 마지막 장</span><h1>실전 연습장 — 화보집의 빈 쪽 채우기</h1><p class="lead">마감은 오늘 저녁, 빈 쪽은 셋입니다. <span style="color:var(--green)">초록 조작판</span>은 주문, <span style="color:var(--blue)">파랑 조작판</span>은 내 결정입니다. 미션은 직접 조작해야 판정됩니다.</p>{BY}</div></header>
 <section id="practice2"><div class="wrap"><div class="tabs"><button type="button" data-t="build">장면 조립소</button><button type="button" data-t="one">한 곳만 고치기</button><button type="button" data-t="desk2">구도 진단 데스크</button></div>
 <div class="scene" id="build"><h2>장면 조립소 — 네 덩어리로 한 장면 만들기</h2><div class="box"><b>상황</b> — 주문서 세 장이 남았습니다. 자세·구도·화풍과 느낌·세부를 골라 주문에 맞는 문장을 조립하세요. 답은 하나가 아닙니다. 주문과 어긋나는 곳만 '다시'로 표시됩니다.</div>
 <div class="panel"><div class="ph"><b>조작판</b><small>초록 = 주문 · 파랑 = 내 결정</small></div><div class="ctrl ctl-env"><label>주문서 <select name="order"><option value="a">표지</option><option value="b">펼침 면</option><option value="c">마지막 쪽</option></select></label><p class="want" style="margin:0;flex:1 1 220px"></p></div>
@@ -128,7 +135,7 @@ def practice():
 </div></section>
 <section id="wrap"><div class="wrap"><h2>마무리 — 내 캐릭터의 화보집</h2><div class="box"><p>세 작업대가 묻는 것은 같습니다. <b>이 화면에서 무엇을 가장 먼저 보여 주고 싶은가?</b> 그 답을 정하면 카메라, 자리, 색이 따라옵니다.</p><p><b>실제 그림으로 이어 가기</b> — ① 조립소의 문장을 복사해 그림 생성 AI에 넣습니다. ② <a href="{pre}poses.html">포즈 구조도</a>에서 같은 자세와 앵글의 그림을 내려받아 참고 그림으로 붙입니다. ③ 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ④ 가장 크게 어긋난 덩어리 하나만 고쳐 다시 만듭니다.</p><p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 어긋난 구도가 더 좋은 그림이 될 때도 있습니다. 그때는 까닭을 말할 수 있으면 됩니다.</p></div>
 {T([("doctor", "e19", "화보집 『네 개의 문』, 오늘 인쇄소로 간다. 모두 수고했다."), ("jupanbot", "e19", "제 두루마리는 띠지로 쓰였습니다!"), ("haru", "e19", "다음 책은 여러분의 캐릭터예요.")])}
-<div class="next"><a href="{f[7]}">← 8장 나눠 적기</a><a href="index.html">2부 목차로 →</a></div></div></section>
+<div class="next"><a href="{f[8]}">← 9장 특집 촬영</a><a href="index.html">2부 목차로 →</a></div></div></section>
 """
     write("part2/practice.html", s + kg("part2_practice", ["part2/practice.html"]) + foot())
 if __name__ == "__main__":

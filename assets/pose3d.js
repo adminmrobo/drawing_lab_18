@@ -126,7 +126,7 @@ G.POSE_SEQ=[['정권 지르기',['guard','wind','mid','full']],['옆차기',['gu
    인형과 같은 뼈대·같은 살을 쓰되, 몸 전체를 이음매 없이 한 덩어리로 잇는다. 솔기 선이 몸의 가운데와 허리를 보여 준다. */
 (function(G){
 var P3=G.POSE3D,V=P3.v3,add=V.add,sub=V.sub,mul=V.mul,dot=V.dot,nz=V.nz,mix=V.mix,crs=V.crs;
-var CH={x1:{id:1,ac:[.93,.42,.58]},x2:{id:2,ac:[.18,.72,.68]},x3:{id:3,ac:[.95,.74,.24]}};
+var CH={x1:{id:1,ac:[.93,.42,.58]},x2:{id:2,ac:[.18,.72,.68]},x3:{id:3,ac:[.95,.74,.24]},d1:{id:4,ac:[.80,.88,.95]}};
 var NC=60,NE=10,NH=10,NA=10,EX={calm:0,smile:1,smile2:1,shout:2,hurt:3,sad:4,focus:5};
 var FS='precision highp float;uniform vec2 R;uniform vec3 ce,cf,cr,cu;uniform vec4 cw;uniform vec4 A[NCC],Z[NCC],H[NHH],Q[NAA],S[NAA];uniform float gr[NCC],Ef[NEE];uniform vec3 Ec[NEE],Er[NEE],X[3],Y[3],W[3],qc[NAA];uniform vec3 wp,pp,hc,ac,jp[4],jd[4];uniform float hs,who,ex,grd,ln,rs;uniform vec3 ld,tc,bc;uniform float cl;\n'
 +'vec3 hl(vec3 p){vec3 q=(p-hc)/hs;return vec3(dot(q,X[2]),dot(q,Y[2]),dot(q,W[2]));}\n'
@@ -139,6 +139,7 @@ var FS='precision highp float;uniform vec2 R;uniform vec3 ce,cf,cr,cu;uniform ve
 +'float l=min(g,f);float r=sm(t,l,.075);r=sm(r,min(a,b),.034);return sm(r,h,.030);}\n'
 +'float hair(vec3 p,vec3 l){float r=1e3;if(who<1.5){r=eb(l-vec3(0.,.020,-.007),vec3(.0545,.0565,.0630));float op=max(max(.010-l.z,l.y-(.020+.55*abs(l.x-.010)*.5)),abs(l.x)-.043);r=max(r,-op);r=max(r,-(l.y+.046));}\n'
 +'else if(who<2.5){float a=atan(l.x,l.z);r=eb(l-vec3(0.,.012,-.008),vec3(.0605,.066,.0665));r=max(r,-(l.y+.046+.007*sin(a*11.)+.004*sin(a*23.)));float op=max(max(.012-l.z,l.y-(.016+.006*sin(l.x*170.)+.10*abs(l.x))),abs(l.x)-.043);r=max(r,-op);vec3 b=l-vec3(-.008,.060,-.010);b.y+=b.x*-.22;r=sm(r,eb(b,vec3(.082,.031,.080)),.008);}\n'
++'else if(who>3.5){r=eb(l-vec3(0.,.018,-.010),vec3(.0575,.0600,.0635));r=max(r,-(l.y+.030));float op=max(max(.012-l.z,l.y-(.026+.25*(l.x+.02))),abs(l.x)-.046);r=max(r,-op);r+=.0016*sin(l.x*150.+l.z*60.)*smoothstep(.0,.04,l.y);}\n'
 +'else{r=eb(l-vec3(0.,.012,-.010),vec3(.0615,.0665,.0680));float o=max(length((l.xy-vec2(0.,-.012))/vec2(.0415,.0440))-1.,0.);r=max(r,-max((length((l.xy-vec2(0.,-.012))/vec2(.0425,.0450))-1.)*.040,.004-l.z));for(int i=0;i<2;i++){float k=i==0?-1.:1.;vec3 q=l-vec3(k*.042,.066,-.006);q.z*=1.9;q.x-=k*q.y*.22;float c=max(length(q.xz)-.024*(1.-(q.y+.012)/.062),-(q.y+.016));r=sm(r,c*.62,.010);}}\n'
 +'r*=hs;float d=1e3;for(int i=0;i<NHH-1;i++){if(H[i+1].w<0.)continue;d=sm(d,cn(p,vec4(H[i].xyz,abs(H[i].w)),H[i+1]),.016);}return sm(r,d,.010);}\n'
 +'float gls(vec3 l){if(who<1.5||who>2.5)return 1e3;vec3 q=vec3(abs(l.x)-.0205,l.y+.007,l.z-.0600+.36*max(abs(l.x)-.012,0.));return (length(vec2(length(q.xy)-.0158,q.z))-.0019)*hs;}\n'
@@ -170,6 +171,8 @@ function build(o,ch,hs){var J=o.J,K=o.K,N=o.N,P=o.P,b=o.bones,f=P3.flesh(o,hs);f
   C.forEach(function(c){if(c[4]===2){var m=mix(c[0],c[2],.5);if(near(m,'L',['s','e','wr'])<near(m,'R',['s','e','wr']))c[4]=4;}else if(c[4]===3){var q=mix(c[0],c[2],.5);if(near(q,'L',['h','k','a','t'])<near(q,'R',['h','k','a','t']))c[4]=5;}});
   /* 어깨 근육과 종아리·허벅지를 조금 더해 마디 사이를 잇는다 */
   [['R',-1,2,3],['L',1,4,5]].forEach(function(z){var S=z[0],s=J['s'+S],e=J['e'+S],h=J['h'+S],n=J['k'+S];C.push([add(s,mul(K.u,-.006)),.0315,mix(s,e,.42),.0262,z[2]]);C.push([mix(J.w,J.n,.62),.040,mix(s,e,.06),.0265,0]);C.push([add(h,mul(P.f,.006)),.052,mix(h,n,.42),.047,z[3]]);});
+  /* 대역(남성 체형): 어깨와 가슴통을 넓히고 골반을 좁힌다 */
+  if(ch.id===4){f.E=f.E.map(function(e){return e.slice();});var fe=f.E;fe[0][1]=[.094,.106,.064];fe[1][1]=[.080,.066,.056];fe[2][1]=[.075,.072,.053];[3,5].forEach(function(i){fe[i][0]=add(fe[i][0],mul(K.f,-.020));fe[i][1]=[.044,.034,.034];});[4,6].forEach(function(i){fe[i][1]=[.044,.050,.042];});C.forEach(function(c){if(c[4]===2||c[4]===4||c[4]===1){c[1]*=1.14;c[3]*=1.14;}});['R','L'].forEach(function(S){C.push([mix(J.n,J['s'+S],.55),.036,J['s'+S],.041,0]);});}
   var Hh=[],Q=[],S2=[],q3=[],wd=o.wind;function hp(x,y,z){return at(hc,N,x*hs,y*hs,z*hs);}function ac(a,ra,z,rb,c){Q.push(a.concat(ra));S2.push(z.concat(rb));q3.push(c);}
   if(ch.id===1){var p=hp(-.030,.066,-.040),g=nz(add([0,-1,0],wd)),dir=nz(add(mul(N.l,-.75),add(mul(N.u,.35),mul(N.f,-.55))));[.015,.026,.030,.030,.027,.021,.011].forEach(function(r,i){Hh.push(p.concat(i===0?-r:r));var q=add(p,mul(dir,.046));var ax=sub(J.n,J.pel),tt=Math.max(-.2,Math.min(1.1,dot(sub(q,J.pel),ax)/dot(ax,ax))),m=add(J.pel,mul(ax,tt)),v=sub(q,m),L=V.len(v),nd=.105+r;if(L<nd&&tt<1.05){v=add(v,mul(K.f,-.04));q=add(m,mul(nz(v),nd));}if(q[1]<.03)q[1]=.03;p=q;dir=nz(add(mul(dir,.42),g));});
     var pk=[.95,.45,.60],pd=[.86,.32,.48];[-1,1].forEach(function(k){ac(hp(k*.006,.080,.016),.0060,hp(k*.034,.092,.014),.0145,pk);ac(hp(k*.006,.079,.016),.0050,hp(k*.034,.078,.016),.0110,pk);});ac(hp(-.003,.080,.019),.0088,hp(.003,.080,.019),.0088,pd);

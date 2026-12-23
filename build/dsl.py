@@ -3,8 +3,8 @@
 from panels_ctrl import PC
 def D(s):
     """'박사:e07|말' 여러 줄 → 대화 목록"""
-    K = {"박사": "doctor", "하루": "haru", "시아": "sia", "모아": "moa", "선생": "teacher", "주판": "jupanbot", "초파": "fruitfly", "X1": "x1", "X2": "x2", "X3": "x3"}
-    E = {"박사": "e08", "하루": "e13", "시아": "e13", "모아": "e13", "선생": "e13", "주판": "e16", "초파": "e09", "X1": "e09", "X2": "e16", "X3": "e04"}
+    K = {"박사": "doctor", "하루": "haru", "시아": "sia", "모아": "moa", "선생": "teacher", "주판": "jupanbot", "초파": "fruitfly", "X1": "x1", "X2": "x2", "X3": "x3", "탕": "tang", "미키": "miki", "상현": "sanghyun", "준서": "junseo"}
+    E = {"박사": "e08", "하루": "e13", "시아": "e13", "모아": "e13", "선생": "e13", "주판": "e16", "초파": "e09", "X1": "e09", "X2": "e16", "X3": "e04", "탕": "e13", "미키": "e13", "상현": "e13", "준서": "e13"}
     out = []
     for l in s.strip().split("\n"):
         h, t = l.strip().split("|", 1); n, _, e = h.partition(":"); out.append((K[n], e or E[n], t))
