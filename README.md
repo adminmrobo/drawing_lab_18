@@ -25,12 +25,12 @@
 ## 포즈 구조도
 [poses.html](https://adminmrobo.github.io/drawing_lab_18/poses.html) — 여성 실측 비율(ANSUR II 2012 여성 평균)의 입체 인형과 관절점 17개 뼈대. 주요 자세 28개와 이어지는 동작 5가지를 돌려 보고 PNG·JSON으로 내려받습니다.
 
-인형 자리에 하루·시아·모아·작화선생이 **같은 크기, 같은 자세**로 서고, '카메라 앵글 설정'에서 옆 회전·위아래·거리를 끌어서 정합니다. 네 사람은 `build/js_char3d.js`가 같은 뼈대 위에 바로 그리는 간단한 입체 캐릭터입니다.
+인형 자리에 타이즈를 입은 X1·X2·X3가 **같은 크기, 같은 자세**로 섭니다(`build/js_tights3d.js`). 카메라 앵글(옆 회전·위아래·거리·기울기·담는 범위·인물 자리)을 정하면 「프롬프트 분해」(`build/js_promptlab.js`)가 그 장면을 **자세 · 구도 · 화풍과 느낌 · 세부** 네 덩어리 문장으로 나누고 다시 합칩니다. 구도 틀 12가지, 하나만 바꿔 견주는 A·B 문장을 포함합니다.
 - 자세 값 `build/js_poses.js` · 엔진 `build/js_pose3d.js` · 화면 `build/js_viewer.js` · 이름과 문장 `build/poses.py`
 - 자세를 고치면 `python3 build/make_pose.py`(로컬 서버 8765 필요) 다음에 `build.py`
 
 ## 겹쳐 보기
-[cast.html](https://adminmrobo.github.io/drawing_lab_18/cast.html) — 자세와 카메라(옆 회전·위아래·거리)를 정한 장면 12개에 하루·시아·모아·작화선생을 넣고 뼈대를 겹쳐 봅니다.
+[cast.html](https://adminmrobo.github.io/drawing_lab_18/cast.html) — 자세와 카메라(옆 회전·위아래·거리)를 정한 장면 12개에 X1·X2·X3를 세우고 뼈대를 겹쳐 봅니다.
 - 장면 값 `build/cast.py` → `make_cast.py` → `make_requests.py` → `build.py`
 - 받은 그림은 `assets/cast/{장면}_{사람}.webp`(800×1200)로 넣고, 뼈대 자리가 어긋나면 `cast.py`의 `FIT`으로 맞춥니다.
 

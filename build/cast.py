@@ -15,6 +15,7 @@ CAST = [
  dict(id="c11", pose="cast", yaw=55, pitch=-8, dist=1.25, shot="손 앞에서 · 가까이", why="손바닥 앞으로 카메라를 옮기면 옆모습 자세가 다가오는 자세로 바뀝니다.", en="wide-angle shot from in front of the outstretched palm, the open hand is large and near, the rear leg small and far"),
  dict(id="c12", pose="wand", yaw=20, pitch=16, dist=2.6, shot="조금 위에서 · 비스듬한 앞", why="들어 올린 손과 뜬 발이 한 화면에 들어옵니다.", en="slightly high camera, three-quarter front view"),
 ]
+XWHO = [("x1", "X1"), ("x2", "X2"), ("x3", "X3")]
 WHO = [("haru", "하루"), ("sia", "시아"), ("moa", "모아"), ("teacher", "작화선생")]
 FACE = {"c01": "focused, calm confident look", "c02": "excited shout", "c03": "surprised but sharp eyes", "c04": "battle cry", "c05": "fierce shout toward the viewer", "c06": "determined, mouth closed", "c07": "determined shout", "c08": "joyful, face mostly hidden", "c09": "intense confident stare", "c10": "calm, eyes lowered", "c11": "focused stare past the palm", "c12": "gentle smile"}
 # 받은 그림이 뼈대와 조금 어긋나면 뼈대를 맞춘다: {"c01_haru": (배율, 가로 이동, 세로 이동)} — 기준 화면 1024×1536

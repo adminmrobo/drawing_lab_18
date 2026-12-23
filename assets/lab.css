@@ -316,7 +316,7 @@ nav.top .i18n-pick select{max-width:34vw}
 .casttoc a{font-size:14px;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;text-decoration:none}
 .scinfo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:10px}
 .scinfo ul{margin:6px 0;padding-left:18px;font-size:15px}
-.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .five figure{margin:0}.five figcaption{text-align:center;font-size:14px;margin-top:4px}
 .ov{position:relative;aspect-ratio:2/3;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
 .ov img{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -325,10 +325,10 @@ nav.top .i18n-pick select{max-width:34vw}
 .ov .wait{position:absolute;left:6px;right:6px;bottom:6px;background:rgba(255,255,255,.92);border:1px dashed var(--rule);border-radius:8px;font-size:12.5px;text-align:center;padding:3px;color:var(--muted)}
 .ovctl{position:sticky;top:52px;z-index:3;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin:12px 0}
 .ovctl label{display:inline-flex;align-items:center;gap:6px}
-@media (max-width:760px){.scinfo{grid-template-columns:1fr}.five{grid-template-columns:repeat(2,minmax(0,1fr))}.five figure:first-child{grid-column:1/-1;max-width:62%;margin:0 auto;width:100%}}
+@media (max-width:760px){.scinfo{grid-template-columns:1fr}.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* 사람 고르기와 카메라 설정 */
-#pv-minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}
-@media (max-width:760px){#pv-minis{grid-template-columns:repeat(5,132px);overflow-x:auto;padding-bottom:6px}}
+#pv-minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
+@media (max-width:760px){#pv-minis{grid-template-columns:repeat(4,132px);overflow-x:auto;padding-bottom:6px}}
 .pv-stage,.cams,#pv-minis{user-select:none;-webkit-user-select:none}
 #pv-minis button{font:inherit;font-size:14px;padding:3px 3px 5px;border:2px solid var(--rule);border-radius:10px;background:#fff;color:var(--text);cursor:pointer}
 #pv-minis button.on{border-color:var(--teal);color:var(--teal);font-weight:700}
@@ -341,3 +341,17 @@ nav.top .i18n-pick select{max-width:34vw}
 .cams figcaption{font-size:13.5px;line-height:1.45;margin-top:4px}
 #cam-txt{margin:8px 0;font-size:15px}
 #cam-pre button{font-size:13.5px;padding:5px 10px}
+
+/* 프롬프트 분해 */
+.lbs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media (max-width:860px){.lbs{grid-template-columns:minmax(0,1fr)}}
+.lbs{align-items:start}
+.lb{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff;min-width:0;display:flex;flex-direction:column}
+.lb header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lb header b{font-size:22px;color:var(--teal)}.lb header h3{margin:0;flex:1}.lb header label{font-size:14px}
+.lb p{margin:8px 0;font-size:15px}.lb pre,.lb-all pre{white-space:pre-wrap;word-break:break-word;font-size:13.5px;line-height:1.6;background:#16212b;color:#e8eef5;border-radius:8px;padding:10px 12px;margin:10px 0 4px}
+.lb.off pre{opacity:.35;text-decoration:line-through}.lb-ko{color:var(--muted)}
+.lb-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:auto;font-size:14px}.lb-foot span{flex:1;min-width:180px}
+.lb-row{display:flex;gap:10px;align-items:baseline;margin:2px 0}.lb-row>span{flex:0 0 78px;font-size:13.5px;color:var(--muted)}.lb-row .pv-seq{margin:3px 0;min-width:0}.lb-row .pv-seq button{font-size:13.5px;padding:4px 10px}
+.lb-all{border:2px solid var(--teal);border-radius:12px;padding:16px 18px;margin:18px 0}.lb-all h3{margin-top:0}.lb-all #lb-out{max-height:440px;overflow:auto}
+.lb-ab{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px}
+.parts td{font-size:14px;vertical-align:top}.parts .weak{color:#a33}.parts code{font-size:13px;white-space:normal}

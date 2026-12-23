@@ -344,7 +344,7 @@ def build_index():
 <section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 부에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="parts"><div class="wrap"><h2>편 목록 — 네 관, 열두 부, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
-<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 돌려 보고, 이어지는 동작을 재생하고, 참고 그림으로 저장합니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">네 사람과 겹쳐 보기 →</a></p></div></div></div></div></section>
+<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 앵글을 정하면 그 장면의 문장이 자세·구도·화풍과 느낌·세부로 나뉘어 나옵니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">뼈대와 겹쳐 보기 →</a></p></div></div></div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
 <p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
@@ -354,37 +354,42 @@ def build_index():
 <section id="cast"><div class="wrap"><h2>등장인물</h2><div class="cast-grid">{''.join(f'<div class="who">{face(k, "e01")}<b>{E(CH[k][0])}</b><span>{E(CH[k][1])}</span></div>' for k in CH)}</div>
 <h3 style="margin-top:28px">대회 의상과 몬스터 설정 시트</h3><div class="cards">{''.join(art('ref_' + k, PROMPTS['ref_' + k]['alt'], '16/9', PROMPTS['ref_' + k]['alt']) for k in ('haru_fight', 'sia_fight', 'moa_fight', 'teacher_fight', 'doctor_fight', 'botm', 'flym', 'boss'))}</div></div></section>
 <section id="source"><div class="wrap"><h2>원리와 출처</h2>
-<p>포즈의 열한 가지 주제와 근육 부록은 2017년에 나온 일본 일러스트 작법서의 Part 2(p.119~170)를 참고했습니다. 책의 제목과 저자는 확인하는 대로 채웁니다. 원리만 가져왔고, 그림·문장·도식은 옮기지 않았습니다. 이야기와 실험, 예시 숫자, 그림 요청문은 연구실 식구로 새로 만들었습니다. 책에서 무기로 설명한 장면은 주먹과 소품으로, 맨몸이나 수영복 예시는 대회 의상으로 바꿨습니다.</p>
+<p>포즈의 열한 가지 주제와 근육 부록은 2017년에 나온 일본 일러스트 작법서의 Part 2(p.119~170)를 참고했습니다. 포즈 구조도의 구도 틀은 같은 책 Part 1에서 원리만 가져왔습니다. 책의 제목과 저자는 확인하는 대로 채웁니다. 원리만 가져왔고, 그림·문장·도식은 옮기지 않았습니다. 이야기와 실험, 예시 숫자, 그림 요청문은 연구실 식구로 새로 만들었습니다. 책에서 무기로 설명한 장면은 주먹과 소품으로, 맨몸이나 수영복 예시는 대회 의상으로 바꿨습니다.</p>
 <p>책과 다르게 적은 곳도 있습니다. 책은 몸에서 머리가 가장 무겁다고 설명하지만, 이 페이지에서는 몸통이 절반쯤이고 머리는 8% 안팎이라는 생체역학 자료(Winter 2009)를 따랐습니다. 무게중심 실험도 이 비율로 계산합니다.</p>
 <p>실험 인형은 페이지 안에서 직접 계산해 그립니다. 그림은 페이지에 실린 프롬프트로 GPT에서 만들었습니다(2026-12-23). 요청과 다르게 나온 그림은 설명에 그대로 적었습니다.</p></div></section>
 """
     s += kg_block("index", list(PG.values())) + footer()
     open(os.path.join(ROOT, "index.html"), "w").write(s)
 
-from cast import WHO
+from cast import WHO, XWHO
+LABSEC = '<section id="labsec"><div class="wrap"><h2>프롬프트 분해 — 네 덩어리로 나누고 다시 합치기</h2>\n<div class="box"><b>쉽게 말하면</b> — "멋진 격투 장면"이라고 한 번에 말하면 무엇이 잘못됐는지 알 수 없습니다. 자세, 구도, 화풍과 느낌, 세부로 나눠 적으면 마음에 안 드는 한 곳만 고칠 수 있습니다. 위에서 자세와 카메라를 바꾸면 아래 문장도 함께 바뀌고, 아래에서 표정·머리카락·땀·빛을 고르면 위의 인물에게 나타납니다.</div>\n<div id="lab"></div>\n<div class="limit"><b>주의할 점</b> — 위 인물은 자세와 앵글, 표정, 머리카락 방향, 땀, 빛의 방향만 보여 줍니다. 화풍, 배경, 어깨, 옷 주름은 문장으로만 나가므로 만든 그림에서 확인하세요. 그림 AI는 각도 숫자를 정확히 지키지 못합니다. 자세와 카메라는 참고 그림으로, 화풍과 세부는 문장으로 맡기는 편이 낫습니다.</div>\n<h3 id="parts">정밀함을 만드는 요소 14가지</h3><p>왼쪽은 그림에서 어디를 볼지, 오른쪽은 흐릿한 말을 눈에 보이는 말로 바꾼 예입니다.</p>\n<div class="tbl"><table class="parts"><thead><tr><th>덩어리</th><th>요소</th><th>눈으로 볼 곳</th><th>정하는 값</th><th>흐릿한 말</th><th>보이는 말로</th></tr></thead><tbody><tr><td>① 자세</td><td><b>두 기울기</b></td><td>어깨선과 골반선</td><td>기울기(°)와 방향</td><td><span class="weak">dynamic pose</span></td><td><code>hips tilted, shoulders tilted the opposite way</code></td></tr><tr><td>① 자세</td><td><b>굽힘</b></td><td>팔꿈치와 무릎</td><td>굽힌 각도</td><td><span class="weak">bent arms</span></td><td><code>right elbow sharply bent, left elbow almost straight</code></td></tr><tr><td>① 자세</td><td><b>무게</b></td><td>몸의 중심선과 발</td><td>발 안 / 발 밖 / 공중</td><td><span class="weak">balanced</span></td><td><code>her weight falls outside her feet</code></td></tr><tr><td>② 구도</td><td><b>카메라 자리</b></td><td>바닥 격자와 턱 밑</td><td>옆 회전·위아래(°)·거리</td><td><span class="weak">cool angle</span></td><td><code>low angle looking up from near the floor, wide-angle lens</code></td></tr><tr><td>② 구도</td><td><b>담는 범위와 자리</b></td><td>머리 위 여백, 잘린 곳</td><td>전신~얼굴, 왼쪽·가운데·오른쪽</td><td><span class="weak">good composition</span></td><td><code>framed from the knees up, placed on the left third</code></td></tr><tr><td>② 구도</td><td><b>구도 틀</b></td><td>큰 모양과 빈 곳</td><td>삼각형·원·대각선·삼등분·여백·겹침·액자</td><td><span class="weak">dynamic layout</span></td><td><code>diagonal composition, the body crosses the frame from corner to corner</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>선과 그림자</b></td><td>선 굵기, 그림자의 경계</td><td>선 종류, 그림자 단계</td><td><span class="weak">anime style</span></td><td><code>clean lineart, flat two-tone cel shading, crisp shadow edges</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>느낌</b></td><td>색의 양과 대비</td><td>채도·대비·빈 곳</td><td><span class="weak">emotional</span></td><td><code>muted colors, strong contrast, one small bright accent</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>빛</b></td><td>밝은 가장자리와 그림자 쪽</td><td>빛의 방향·색·세기</td><td><span class="weak">beautiful lighting</span></td><td><code>low warm light from behind, a bright rim along the hair</code></td></tr><tr><td>④ 세부</td><td><b>표정</b></td><td>눈썹·눈꺼풀·입·턱</td><td>부위마다 움직임, 세기</td><td><span class="weak">angry face</span></td><td><code>brows drawn together, upper eyelids lowered, lips pressed firmly</code></td></tr><tr><td>④ 세부</td><td><b>머리카락</b></td><td>뿌리와 끝의 방향 차이</td><td>방향·세기·덩어리 수</td><td><span class="weak">flowing hair</span></td><td><code>streaming to the left, tips lag behind the roots, three large locks</code></td></tr><tr><td>④ 세부</td><td><b>땀</b></td><td>관자놀이, 턱, 머리끝</td><td>개수·자리·튀는 방향</td><td><span class="weak">sweating</span></td><td><code>one clear drop sliding down the temple with a tiny highlight</code></td></tr><tr><td>④ 세부</td><td><b>옷 주름</b></td><td>굽힌 안쪽, 당겨진 두 점 사이</td><td>자리·종류·크기 순서</td><td><span class="weak">realistic clothes</span></td><td><code>compressed folds at the inner elbow, pulled folds from belt to armpit</code></td></tr><tr><td>④ 세부</td><td><b>잔움직임</b></td><td>발밑, 가장 빠른 손발</td><td>먼지·선·번짐의 자리</td><td><span class="weak">motion effect</span></td><td><code>motion blur only on the fastest fist, the face perfectly sharp</code></td></tr></tbody></table></div></div></section>\n'
+from make_requests import CH as RCH, OUT as ROUT
 def build_poses():
     t = f"{SERIES} — 포즈 구조도"
     s = head(t, "여성 실측 비율로 만든 입체 인형과 관절점 17개 뼈대로 주요 자세와 이어지는 동작을 돌려 보고 내려받습니다.", "og_index.jpg", "poses.html")
-    s += nav([("#pv", "돌려 보기"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법"), ("cast.html", "겹쳐 보기")])
+    s += nav([("#pv", "돌려 보기"), ("#labsec", "프롬프트 분해"), ("#ratio", "인체 비율"), ("#all", "자세 모음"), ("#use", "쓰는 법"), ("cast.html", "겹쳐 보기")])
     picks = ""
     for n in range(1, 12): picks += f"<b>{n}부</b>" + "".join(f'<button type="button" data-k="{k}">{E(v[0])}</button>' for k, v in POSES.items() if v[1] == n)
     seq = "".join(f'<button type="button" data-q="{i}">{x}</button>' for i, x in enumerate(["정권 지르기", "옆차기", "피하기", "맞고 무너지기", "필살기의 세 순간"]))
-    minis = "".join(f'<button type="button" data-w="{w}"><span class="mini"><canvas></canvas><svg viewBox="0 0 300 400" aria-hidden="true"></svg></span>{n}</button>' for w, n in [("body", "인형")] + WHO)
+    minis = "".join(f'<button type="button" data-w="{w}"><span class="mini"><canvas></canvas><svg viewBox="0 0 300 400" aria-hidden="true"></svg></span>{n}</button>' for w, n in [("body", "인형")] + XWHO)
     pre = "".join(f'<button type="button" data-v="{v}">{n}</button>' for n, v in (("정면", "0,0,3.2"), ("비스듬한 앞", "35,0,3.2"), ("옆", "90,0,3.2"), ("뒤", "180,0,3.2"), ("로우 앵글", "20,-20,1.4"), ("바닥에서 올려다보기", "-25,-30,0.95"), ("하이 앵글", "25,35,2.4"), ("탑다운", "0,75,2.6"), ("망원", "25,0,5"), ("광각", "10,5,0.8")))
-    data = E(json.dumps({k: dict(n=v[0], p=pose_prompt(k)) for k, v in POSES.items()}, ensure_ascii=False)).replace("&quot;", '"').replace("&#x27;", "'")
+    info = {k: dict(n=v[0], r=v[5]) for k, v in POSES.items()}
+    young = "a woman in her twenties"; info["_who"] = {w: dict(n=n, c=RCH[w], o=ROUT[w], a="a woman in her late thirties" if w == "teacher" else young, f="teacher_sheet.png" if w == "teacher" else w + "_sheet.png") for w, n in WHO}
+    info["_base"] = "She is an adult ({AGE}) with an adult face and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.\nBroadcast-safe, general TV level: friendly sports sparring, no blood, no injury, no weapons; fully clothed in a martial-arts outfit; no nudity, no underwear, nothing sexual.\nNot resembling any real person or famous character; no text, letters, numbers or logos in the image."
+    data = E(json.dumps(info, ensure_ascii=False)).replace("&quot;", '"').replace("&#x27;", "'")
     rows = "".join(f"<tr><td>{E(a)}</td><td>{b * 100:.1f}%</td><td>{'—' if c is None else f'{c:.1f}'}</td><td>{E(d)}</td></tr>" for a, b, c, d in RATIO)
     files = {P["no"]: P["file"] for P in PARTS}
     cards = ""
     for k, v in POSES.items():
         g = f'<img src="assets/img/{v[3]}.webp" alt="{E(v[0])} — 연구실 그림" loading="lazy">' if v[3] and has_img(v[3]) else "<span></span>"
         cards += f'''<div class="posecard" id="p-{k}"><div class="trio">{g}<img src="assets/pose/{k}.webp" alt="{E(v[0])} — 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(v[0])} — 뼈대" width="600" height="800" loading="lazy"></div><h3>{E(v[0])}</h3><ul>{"".join(f"<li>{E(x)}</li>" for x in v[4])}</ul><p class="muted" style="font-size:13.5px">{E(pose_num(k))}</p><p style="font-size:14px"><a href="#{k}">돌려 보기</a> · <a href="assets/pose/{k}.webp" download>인형</a> · <a href="assets/pose/{k}_skel.png" download>뼈대</a> · <a href="{files[v[1]]}#s{v[2].split('_')[1]}">{v[1]}부에서 배우기</a></p></div>'''
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 자세와 카메라를 정하면 네 사람이 그대로 선다</h1>
-<p class="lead">자세를 고르면 하루·시아·모아·작화선생이 인형과 같은 뼈대, 같은 크기로 그 자세를 잡습니다. 카메라의 옆 회전, 높이, 거리를 정해 보고, 마음에 드는 화면을 저장해 그림 AI의 참고 그림으로 쓰세요.</p>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>포즈 구조도 — 자세와 앵글을 정하고, 문장으로 나눠 옮긴다</h1>
+<p class="lead">자세를 고르면 타이즈를 입은 X1·X2·X3가 인형과 같은 뼈대, 같은 크기로 그 자세를 잡습니다. 카메라 앵글까지 정하면, 그 장면을 그리는 문장이 <b>자세 · 구도 · 화풍과 느낌 · 세부</b> 네 덩어리로 나뉘어 나옵니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="pv"><div class="wrap"><h2>돌려 보기</h2>
 <div class="pv-pick">{picks}</div>
 <div class="pv-seq"><b style="align-self:center;font-size:13px;color:var(--muted)">이어지는 동작</b>{seq}</div>
-<p class="hint" style="margin:10px 0 4px">같은 자세, 같은 카메라, 같은 크기입니다. 누르면 아래에 크게 나옵니다.</p>
+<p class="hint" style="margin:10px 0 4px">같은 자세, 같은 카메라, 같은 크기입니다. 누르면 아래에 크게 나옵니다. 옷 가운데의 솔기 선은 몸통이 어디를 향하고 얼마나 비틀렸는지 보여 줍니다.</p>
 <div id="pv-minis">{minis}</div>
 <div class="pvgrid"><div><div class="pv-stage" aria-label="자세를 잡은 캐릭터. 좌우로 끌면 돌아갑니다"><canvas id="pv-c"></canvas><svg id="pv-o" viewBox="0 0 300 400" aria-hidden="true"></svg></div>
 <p class="hint" style="text-align:center">좌우로 끌면 돌아갑니다. 사람은 위에서 고르세요.</p>
@@ -394,22 +399,22 @@ def build_poses():
 <figure><svg id="cam-b" viewBox="0 0 200 200" role="img" aria-label="옆에서 본 카메라 높이. 끌어서 옮깁니다"><path d="M10 168H190" stroke="#b9c3cf" stroke-width="2"/><path d="M60 26A74 74 0 0 1 130 124" fill="none" stroke="#dfe5ec" stroke-width="2"/><rect x="50" y="62" width="20" height="104" rx="10" fill="#8fa9cc"/><circle cx="60" cy="44" r="14" fill="#5f7fa8"/><line id="cam-sl" x1="60" y1="100" stroke="#e0337f" stroke-dasharray="4 3"/><circle id="cam-side" r="10" fill="#e0337f"/></svg><figcaption>옆에서 본 높이<br><small>끌면 위아래 각도</small></figcaption></figure></div>
 <p id="cam-txt" aria-live="polite"></p>
 <div class="pv-seq" id="cam-pre">{pre}</div>
-<div class="ctrl"><label>옆 회전 <input type="range" name="yaw" min="-180" max="180" value="0"></label><label>위아래 <input type="range" name="pitch" min="-35" max="80" value="0"></label><label>거리 <input type="range" name="dist" min="0.75" max="5" step="0.05" value="3.2"></label></div></div>
-<div class="ctrl"><label><input type="checkbox" name="body" checked> 사람</label><label><input type="checkbox" name="bone" checked> 뼈대</label><label><input type="checkbox" name="com"> 중심선</label><label><input type="checkbox" name="grid" checked> 바닥 격자</label><label><input type="checkbox" name="lines" checked> 인형의 가운데 선</label><label>머리 크기 <select name="ratio"><option value="7">캐릭터 약 7등신</option><option value="7.5">실제 사람 7.5등신</option></select></label></div>
+<div class="ctrl"><label>옆 회전 <input type="range" name="yaw" min="-180" max="180" value="0"></label><label>위아래 <input type="range" name="pitch" min="-35" max="80" value="0"></label><label>거리 <input type="range" name="dist" min="0.75" max="5" step="0.05" value="3.2"></label><label>화면 기울기 <input type="range" name="roll" min="-25" max="25" value="0"></label><label>담는 범위 <select name="shot"><option value="full">전신</option><option value="knee">무릎 위</option><option value="waist">허리 위</option><option value="bust">가슴 위</option><option value="face">얼굴</option></select></label><label>인물 자리 <select name="place"><option value="0">가운데</option><option value="-1">왼쪽</option><option value="1">오른쪽</option></select></label></div></div>
+<div class="ctrl"><label><input type="checkbox" name="body" checked> 사람</label><label><input type="checkbox" name="bone" checked> 뼈대</label><label><input type="checkbox" name="com"> 중심선</label><label><input type="checkbox" name="grid" checked> 바닥 격자</label><label><input type="checkbox" name="lines" checked> 가운데 솔기 선</label><label>머리 크기 <select name="ratio"><option value="7">캐릭터 약 7등신</option><option value="7.5">실제 사람 7.5등신</option></select></label></div>
 <div class="ctrl"><label>동작의 때 <input type="range" id="pv-t" min="0" max="100" value="0"></label><button type="button" class="btn" id="pv-play">▶ 재생</button></div>
 <div id="pv-info" aria-live="polite"></div>
-<div class="ctrl"><button type="button" class="btn" id="pv-s1">이 사람 저장(PNG)</button><button type="button" class="btn" id="pv-s4">다섯 모습 나란히 저장</button><button type="button" class="btn" id="pv-s2">뼈대 저장(PNG)</button><button type="button" class="btn" id="pv-s3">관절점 저장(JSON)</button><label><input type="checkbox" name="dark"> 뼈대 배경을 검게</label></div>
-<div class="promptbox"><b>함께 쓰는 자세 문장</b><pre id="pv-prompt"></pre><button type="button" class="btn" id="pv-copy">복사하기</button></div></div></div></div></section>
-<section id="ratio"><div class="wrap"><h2>인체 비율 — 인형의 길이는 어디서 왔나</h2>
+<div class="ctrl"><button type="button" class="btn" id="pv-s1">이 사람 저장(PNG)</button><button type="button" class="btn" id="pv-s4">네 모습 나란히 저장</button><button type="button" class="btn" id="pv-s2">뼈대 저장(PNG)</button><button type="button" class="btn" id="pv-s3">관절점 저장(JSON)</button><label><input type="checkbox" name="dark"> 뼈대 배경을 검게</label></div>
+<p><a class="btn" href="#labsec">이 장면을 문장으로 나누기 ↓</a></p></div></div></div></section>
+""" + LABSEC + f"""<section id="ratio"><div class="wrap"><h2>인체 비율 — 인형의 길이는 어디서 왔나</h2>
 <div class="pair"><div><p>미국 육군이 2012년에 여성 1,986명을 잰 자료(ANSUR II)의 평균을 키로 나눈 값입니다. 자세가 바뀌어도 이 길이는 그대로이고, 화면에서 짧아 보이는 것은 카메라 쪽으로 향했을 때뿐입니다.</p>
 <div class="tbl"><table><thead><tr><th>부위</th><th>키에 대한 비율</th><th>cm(키 162.9)</th><th>기억하기</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="hint">군인 여성의 평균이라 모든 사람이나 한국인 평균을 대표하지 않습니다. 머리 크기는 그리기의 7.5등신을 따랐고, 살의 두께는 보기 좋게 다듬은 어림값입니다.</p></div>
 <div><img src="assets/pose/attn.webp" alt="차렷 자세의 여성 비율 인형" width="600" height="800" loading="lazy" style="max-width:420px;width:100%;height:auto;display:block;margin:0 auto"></div></div></div></section>
 <section id="all"><div class="wrap"><h2>자세 모음 — {len(POSES)}개</h2><p class="muted">왼쪽부터 연구실 그림, 인형, 뼈대입니다. 그림을 보며 관절을 직접 잡았으므로 그림과 조금씩 다릅니다.</p><div class="posecards">{cards}</div></div></section>
-<section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>자세를 고르고 원하는 각도로 돌립니다.</li><li>캐릭터나 인형, 뼈대를 저장합니다. 앞뒤가 헷갈리는 자세(뒷모습, 화면 앞 주먹)는 인형 쪽이 덜 틀립니다.</li><li>그림 AI에 첫째 그림으로 구조도, 둘째 그림으로 캐릭터 기준 그림을 올리고 자세 문장을 붙입니다.</li><li>나온 그림의 어깨선, 골반선, 무릎을 구조도와 견줍니다.</li></ol></div>
+<section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>자세를 고르고 원하는 각도로 돌립니다.</li><li>X1~X3나 인형, 뼈대를 저장합니다. 앞뒤가 헷갈리는 자세(뒷모습, 화면 앞 주먹)는 인형 쪽이 덜 틀립니다.</li><li>그림 AI에 첫째 그림으로 구조도, 둘째 그림으로 캐릭터 기준 그림을 올리고 「프롬프트 분해」의 합친 문장을 붙입니다.</li><li>나온 그림의 어깨선, 골반선, 무릎을 구조도와 견줍니다.</li></ol></div>
 <h3>뼈대의 색</h3><p>빨강·주황은 인물의 왼팔, 노랑은 오른팔, 파랑은 왼다리, 보라는 오른다리, 초록은 몸통, 회색은 목입니다. 앞모습에서는 인물의 왼쪽이 화면 오른쪽에 옵니다.</p>
 <p>관절점 전체: <a href="assets/pose/poses.json" download>poses.json</a> ({len(POSES)}개 자세, 2차원·3차원)</p>
-<div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다. 네 사람은 컴퓨터가 바로 그리는 간단한 입체라서 옷 주름과 머릿결은 그림보다 단순합니다. 키와 뼈 길이는 비교하기 쉽게 모두 같게 두었습니다.</div>
+<div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다. X1~X3의 키와 뼈 길이는 비교하기 쉽게 모두 같게 두었습니다.</div>
 <div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1부 콘트라포스토 →</a></div></div></section>
 <script type="application/json" id="pv-data">{data}</script>
 """
@@ -434,27 +439,27 @@ def cam_svg(c):
 def cast_layer(c, w, n, lazy=True):
     k = f"{c['id']}_{w}"; ok = os.path.exists(os.path.join(ROOT, "assets", "cast", k + ".webp")); src = k if ok else k + "_3d"
     s0, dx, dy = FIT.get(k, (1, 0, 0)); st = f' style="transform:translate({dx / 10.24:.2f}%,{dy / 15.36:.2f}%) scale({s0})"' if k in FIT else ""
-    alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{n}(입체 캐릭터) — {POSES[c['pose']][0]}, {c['shot']}"
+    alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{n} — {POSES[c['pose']][0]}, {c['shot']}"
     return f'<div class="ov"><img class="ph" src="assets/cast/{src}.webp" alt="{E(alt)}" width="800" height="1200"{" loading=lazy" if lazy else ""}><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536"{" loading=lazy" if lazy else ""}{st}></div>'
 def build_cast():
     t = f"{SERIES} — 뼈대와 카메라로 겹쳐 보기"
-    s = head(t, "같은 뼈대, 같은 카메라로 하루·시아·모아·작화선생을 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
+    s = head(t, "같은 뼈대, 같은 카메라로 타이즈를 입은 X1·X2·X3를 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
     s += nav([("#scenes", "장면 12개"), ("#how", "읽는 법"), ("poses.html", "포즈 구조도")])
     toc = "".join(f'<a href="#{c["id"]}">{i}. {E(POSES[c["pose"]][0])}</a>' for i, c in enumerate(CAST, 1)); body = ""
     for i, c in enumerate(CAST, 1):
         a, b, d = cam_words(c); q = CINFO[c["id"]]["info"]
         body += f'''<article class="castsc" id="{c["id"]}"><h3>{i}. {E(POSES[c["pose"]][0])} <small class="muted">{E(c["shot"])}</small></h3>
 <div class="scinfo"><div>{cam_svg(c)}</div><div><p>{E(c["why"])}</p><ul><li><b>옆 회전</b> {a}</li><li><b>위아래</b> {b}</li><li><b>거리</b> {d}</li><li><b>중심선</b> {"공중" if q["air"] else "디딘 곳 안" if q["ins"] else "디딘 곳 밖"}</li></ul></div></div>
-<div class="five"><figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_body.webp" alt="{E(POSES[c["pose"]][0])} 인형, {E(c["shot"])}" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>인형</figcaption></figure>{"".join(f"<figure>{cast_layer(c, w, n)}<figcaption>{n}</figcaption></figure>" for w, n in WHO)}</div>
+<div class="five"><figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_body.webp" alt="{E(POSES[c["pose"]][0])} 인형, {E(c["shot"])}" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>인형</figcaption></figure>{"".join(f"<figure>{cast_layer(c, w, n)}<figcaption>{n}</figcaption></figure>" for w, n in XWHO)}</div>
 <details><summary>이 장면의 요청문과 참고 그림</summary><div class="promptbox"><pre>{E(PROMPTS[c["id"] + "_haru"]["prompt"])}</pre><button type="button" class="btn cpy">복사하기</button></div><p style="font-size:14px">첫째 참고 그림: <a href="assets/refs/{c["id"]}.png" download>인형과 바닥 격자</a> · 뼈대: <a href="assets/cast/{c["id"]}.svg" download>SVG</a> · 다른 사람은 Character 줄과 캐릭터 참고 그림만 바꿉니다.</p></details></article>'''
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>겹쳐 보기 — 같은 뼈대, 같은 카메라, 네 사람</h1>
-<p class="lead">자세(뼈대)와 카메라(옆 회전·위아래·거리)를 먼저 정하고, 그 안에 하루·시아·모아·작화선생을 넣었습니다. 그림 위에 뼈대를 겹쳐 보면 자세가 지켜졌는지 바로 보입니다.</p>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>겹쳐 보기 — 같은 뼈대, 같은 카메라, X1·X2·X3</h1>
+<p class="lead">자세(뼈대)와 카메라(옆 회전·위아래·거리)를 먼저 정하고, 그 안에 타이즈를 입은 X1·X2·X3를 세웠습니다. 그림 위에 뼈대를 겹쳐 보면 자세가 지켜졌는지 바로 보입니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="scenes"><div class="wrap"><h2>장면 12개</h2><div class="casttoc">{toc}</div>
 <div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 뼈대</label><label>뼈대 진하기 <input type="range" id="ov-op" min="15" max="100" value="85"></label></div>
 {body}</div></section>
-<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 머리카락과 옷이 어떻게 덧붙었는지 봅니다.</li></ol></div>
-<div class="limit"><b>주의할 점</b> — 네 사람은 컴퓨터가 뼈대 위에 바로 그린 간단한 입체 캐릭터입니다. 아래 요청문으로 그림 AI에게 다시 그리게 하면 옷 주름과 머릿결이 살아나지만, 자세가 조금씩 바뀔 수 있으니 뼈대와 견주어 보세요.</div>
+<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>X1~X3의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 솔기 선이 몸의 방향을 어떻게 따라가는지 봅니다.</li></ol></div>
+<div class="limit"><b>주의할 점</b> — X1~X3는 컴퓨터가 뼈대 위에 바로 그린 입체 인물입니다. 장면마다 붙은 요청문으로 하루·시아·모아·작화선생을 그리게 할 수 있고, 그때 자세가 조금씩 바뀔 수 있으니 뼈대와 견주어 보세요.</div>
 <div class="next"><a href="poses.html">← 포즈 구조도</a><a href="index.html">목차 →</a></div></div></section>
 <script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
 """
@@ -509,7 +514,7 @@ if __name__ == "__main__":
     for P in PARTS:
         build_part(P)
     build_practice()
-    open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_char3d.js', 'js_viewer.js')))
+    open(os.path.join(ROOT, 'assets', 'pose3d.js'), 'w').write(''.join(open(os.path.join(ROOT, 'build', f)).read() for f in ('js_pose3d.js', 'js_poses.js', 'js_tights3d.js', 'js_promptlab.js', 'js_viewer.js')))
     build_poses(); build_cast()
     man = {k: dict(page=v["page"], part=v["part"], alt=ALT.get(k, v["alt"]), ready=has_img(k)) for k, v in PROMPTS.items() if not k.startswith("ref_")}
     json.dump(dict(series=SERIES, date=DATE, version=VER, images=man), open(os.path.join(ROOT, "cover_manifest.json"), "w"), ensure_ascii=False, indent=1)
