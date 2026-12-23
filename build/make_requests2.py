@@ -28,8 +28,8 @@ def base(who):
     if not set(who) - {"x1", "x2", "x3"}:
         return base(["haru"]).replace(f"({R1.AGE['haru']}) with adult faces and", f"({a[0]}) with").replace(" (horizontally longer eyes, a defined nose)", "")
     return (f"All human characters are adults ({'; '.join(a)}) with adult faces and adult proportions of about 7 heads tall (horizontally longer eyes, a defined nose); never childlike.\n"
-            "Broadcast-safe, general TV level: a sports training photo shoot, the suits are thick, opaque and modest, natural body shapes; no nudity, no underwear, no see-through clothing, nothing sexual, no blood, no injury, no real weapons.\n"
-            "No school uniforms or school clothing.\nNot resembling any real person or famous character; no text, letters, numbers or logos in the image.")
+            "Rated for adult readers (15-18 TV drama and fantasy RPG level): a sports training photo shoot, natural adult body shapes, fitted suits, any pose or camera angle; embraces and kisses between adults are fine when the scene asks for them; no explicit sexual depiction, no sex acts or simulated sex acts, no exposed nipples or genitals, no gore.\n"
+            "Not resembling any real person or famous character; no text, letters, numbers or logos in the image.")
 def lines(who):
     w = ex(who); return "\n".join(f"Character{'' if len(w) == 1 else ' ' + str(i)}: {CH2[k]}" + (f", wearing {OUT2[k]}" if k in OUT2 else "") + "." for i, k in enumerate(w, 1))
 def rf(who, pix=False):
