@@ -126,6 +126,20 @@ SAMPLE = {"b1_1", "b4_1", "b5_1", "b7_1", "q3_2", "q5_1", "q7_2", "q8_2"}  # 먼
 MISS = {"q6_2": "한 사람을 그리랬더니 셋이 나왔습니다", "q4_3": "눈만 담을 그림에 얼굴이 다 담겼습니다", "q1_3": "수평선이 가슴이 아니라 허리 가까이를 지납니다", "q2_1": "삼각형의 꼭대기가 머리가 아니라 주먹입니다"}
 HOME = ["b1_3", "b7_3", "q3_1", "q5_4", "b6_3", "b10_2", "q7_2", "q9_1"]  # 첫 화면에 보일 그림
 TESTED = {k: TESTED[k] for k in KO}
+# 2026-12-25 고쳐 적기: {키: (바꾸기 전, 바꾼 뒤)}. 한 장에 한 줄만 바꾼다. python3 build/ko_prompts.py <출력 폴더> fix
+OLDBG = "배경: 장면에 적힌 것만 단순하고 밝게 그린다."
+FIX = {
+ "q6_2": ("\n배경:", "\n화면에는 한 사람만 있다.\n배경:"),
+ "q4_3": ("위는 굳은 눈,", "위는 굳은 눈(눈썹에서 코끝까지만 담고 입은 보이지 않는다),"),
+ "q1_3": ("지평선이 세 사람 모두의 가슴을 지난다", "지평선은 하나이고 세 사람의 가슴 높이를 지난다. 세 사람은 왼쪽부터 가까운 순서로 서고 발끝까지 보인다"),
+ "q2_1": ("다른 주먹은 위로 든다.", "다른 주먹은 위로 들되 귀 높이를 넘지 않는다."),
+ "q1_1": (OLDBG, "배경: 아무것도 없는 밝은 흰색."),
+ "q3_3": (OLDBG, "배경: 아무것도 없는 밝은 흰색."),
+ "q4_1": (OLDBG, "배경: 창틀 너머는 아무것도 없는 밝은 흰색."),
+ "q6_1": (OLDBG, "배경: 아무것도 없는 밝은 흰색."),
+}
+def ko_fix(k):
+    a, b = FIX[k]; t = ko_a(k); assert t.count(a) == 1, (k, t.count(a)); return t.replace(a, b)
 def box(k, ab):
     from build import E
     n = TESTED.get(k) if ab == "a" else None
@@ -138,12 +152,13 @@ assert set(KO) == set(STEP), set(KO) ^ set(STEP)
 if __name__ == "__main__":
     from PIL import Image
     O = sys.argv[1]; os.makedirs(O + "/refs", exist_ok=True); fs = {}; out = ""
-    KS = [k for k in KO if k not in SAMPLE] if "rest" in sys.argv else [k for k in KO if k in SAMPLE]
+    fix = "fix" in sys.argv
+    KS = list(FIX) if fix else [k for k in KO if k not in SAMPLE] if "rest" in sys.argv else [k for k in KO if k in SAMPLE]
     for k in KS:
         r = []
         for x in D[k]["refs"]:
             n = "refs/" + x[4:] + ".png" if x.startswith("out:") else x; fs[n[5:]] = f"assets/img/{x[4:]}.webp" if x.startswith("out:") else "assets/" + x; r.append(n)
-        out += json.dumps(dict(key="ko_" + k, size=D[k]["size"], refs=r, page="", part="한글 프롬프트", alt=D[k]["alt"], prompt=ko_a(k)), ensure_ascii=False) + "\n"
-    open(O + "/jobs.jsonl", "w").write(out); open(R1.ROOT + "/docs/gpt_jobs/" + ("jobs_ko_rest.jsonl" if "rest" in sys.argv else "jobs_ko_sample.jsonl"), "w").write(out)
+        out += json.dumps(dict(key=("kofix_" if fix else "ko_") + k, size=D[k]["size"], refs=r, page="", part="한글 프롬프트", alt=D[k]["alt"], prompt=ko_fix(k) if fix else ko_a(k)), ensure_ascii=False) + "\n"
+    open(O + "/jobs.jsonl", "w").write(out); open(R1.ROOT + "/docs/gpt_jobs/" + ("jobs_ko_fix.jsonl" if fix else "jobs_ko_rest.jsonl" if "rest" in sys.argv else "jobs_ko_sample.jsonl"), "w").write(out)
     for n, s in fs.items(): Image.open(os.path.join(R1.ROOT, s)).convert("RGB").save(f"{O}/refs/{n}")
     print("한글 프롬프트", len(KS), "장, 참고 그림", len(fs))
