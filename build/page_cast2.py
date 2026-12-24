@@ -74,8 +74,9 @@ def comp_page(SC, CHS, write, nav, foot):
         cards += f'<h3 id="a{i}">{i}장 {E(c["short"])}</h3><div class="compcards">'
         for o in SC:
             if o["ch"] != i: continue
-            q = f"q{o['ch']}_{o['st']}"; b = o["body"]("body")
-            cards += f'''<div class="compcard" id="p-{o["id"]}"><div class="cpair{" ld" if o["W"] > o["H"] else ""}">{pic(o, b, o["name"] + " 인형")}{pic(o, b, o["name"] + " 인형에 구도 선을 겹친 그림", "comp/" + o["id"] + ".svg")}</div><h4>{E(o["title"])}</h4><p>{E(o["see"])}</p><p class="muted">{E(o["name"])} · {E(o["shot"])} · 구도 선: {LINE[o["line"]]}</p><p><a href="#{o["id"]}">돌려 보기</a> · <a href="cast.html#{o["id"]}">식구들과 겹쳐 보기</a> · <a href="{o["file"]}#s{o["st"]}">배우기</a>{f' · <a href="img/{q}.html">2부 그림 분해</a>' if EXI(f"img/{q}.html") else ""}</p></div>'''
+            q = f"q{o['ch']}_{o['st']}"; b = o["body"]("body"); pn, pf, pj = o["ppl"][SC.index(o) % len(o["ppl"])]  # 네 사람이 돌아가며 나온다
+            face = pic(o, pf, pj["alt"]) if EXI(pf + ".webp") else f'<div class="ov cwait{" ld" if o["W"] > o["H"] else ""}"><span>{E(pn.split(" — ")[0])}<br>그림 준비 중</span></div>'
+            cards += f'''<div class="compcard" id="p-{o["id"]}"><div class="cpair{" ld" if o["W"] > o["H"] else ""}">{face}{pic(o, b, o["name"] + " 인형")}{pic(o, b, o["name"] + " 인형에 구도 선을 겹친 그림", "comp/" + o["id"] + ".svg")}</div><h4>{E(o["title"])}</h4><p>{E(o["see"])}</p><p class="muted">{E(o["name"])} · {E(o["shot"])} · 구도 선: {LINE[o["line"]]}</p><p><a href="#{o["id"]}">돌려 보기</a> · <a href="cast.html#{o["id"]}">식구들과 겹쳐 보기</a> · <a href="{o["file"]}#s{o["st"]}">배우기</a>{f' · <a href="img/{q}.html">2부 그림 분해</a>' if EXI(f"img/{q}.html") else ""}</p></div>'''
         cards += "</div>"
     sl = lambda n, t, a, b, st, v: f'<label>{t} <input type="range" name="{n}" min="{a}" max="{b}" step="{st}" value="{v}"></label>'; ck = lambda n, t: f'<label><input type="checkbox" name="{n}" checked> {t}</label>'
     s += f"""<header class="hero"><div class="wrap"><span class="kicker">2부 자료실</span><h1>구도 구조도 — 구도 30가지를 돌려 보고, 문장으로 옮긴다</h1>
@@ -94,7 +95,7 @@ def comp_page(SC, CHS, write, nav, foot):
 <section id="txt"><div class="wrap"><h2>문장으로 나누기 — 네 덩어리</h2><div class="box"><b>쉽게 말하면</b> — 위에서 저장한 그림을 첫째 참고 그림으로 올리고, 아래 문장을 붙입니다. 마음에 안 드는 곳이 있으면 그 덩어리 하나만 고칩니다.</div>
 <div class="ctrl"><label>인물 <select name="who">{"".join(f'<option value="{w}">{n}</option>' for w, n in WHO)}</select></label><label>화풍 <select name="sty">{"".join(f'<option value="{i}">{E(a)}</option>' for i, (a, _) in enumerate(STYLE))}</select></label></div><p class="hint">여럿이 나오는 장면은 배역이 정해져 있어 인물을 고를 수 없습니다.</p>
 <div id="cv-txt"></div><div class="promptbox"><pre id="cv-all"></pre><button type="button" class="btn" id="cv-cpy">합친 문장 복사</button></div></div></section>
-<section id="all"><div class="wrap"><h2>구도 모음 — 30단계</h2><p class="muted">왼쪽은 겹치지 않은 인형, 오른쪽은 뼈대와 구도 선, 카메라 자리를 겹친 인형입니다.</p>{cards}</div></section>
+<section id="all"><div class="wrap"><h2>구도 모음 — 30단계</h2><p class="muted">왼쪽부터 식구 그림, 인형, 그리고 뼈대와 구도 선, 카메라 자리를 겹친 인형입니다. 식구는 단계마다 돌아가며 나옵니다.</p>{cards}</div></section>
 <section id="use"><div class="wrap"><h2>쓰는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>그리려는 이야기에 맞는 단계를 고릅니다. 나아가는 장면이면 3장 3단계, 눈길을 모으고 싶으면 4장 1단계처럼 고릅니다.</li><li>카메라와 자리를 조금씩 바꿔 봅니다. 구도 선에서 멀어지면 무엇이 약해지는지 봅니다.</li><li>그림을 저장해 참고 그림으로 올리고, 네 덩어리 문장을 붙입니다.</li><li>나온 그림에 선 그림(SVG)을 겹쳐 어디가 벗어났는지 봅니다.</li></ol></div>
 <div class="limit"><b>주의할 점</b> — 화면의 %와 각도는 인형에서 계산한 값입니다. 인물은 모두 같은 여성 비율이고, 9장의 대역만 키와 어깨를 조금 키웠습니다. 흐림은 거리에 따라 정한 예시값입니다. 카메라를 많이 돌리면 처음 정한 구도 선이 맞지 않는 것이 정상입니다.</div>
 <div class="next"><a href="index.html">← 2부 목차</a><a href="cast.html">구도 겹쳐 보기 →</a></div></div></section>
