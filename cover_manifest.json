@@ -198,7 +198,7 @@
   "b5_2": {
    "page": "05_silhouette.html",
    "part": "5장 2단계",
-   "alt": "작화선생의 네 자세 — 넓게 버틴 삼각형, 두 팔을 들고 뛴 역삼각형, 몸을 둥글게 만 원, 두 팔을 든 Y자. 검은 실루엣이 아니라 색이 있는 그림으로 나왔다",
+   "alt": "작화선생의 네 자세를 검은 실루엣으로 — 넓게 버틴 삼각형, 두 팔을 들고 뛴 역삼각형, 몸을 둥글게 만 원, 두 팔을 든 Y자",
    "ready": true
   },
   "b5_3": {
@@ -216,7 +216,7 @@
   "match_05": {
    "page": "05_silhouette.html",
    "part": "5장 오늘의 대련",
-   "alt": "그림자 대결 — 매트 위에서 겨눔 자세로 마주 선 작화선생과 하루. 막과 실루엣은 그려지지 않았다. 실루엣은 5장 표지와 1단계 그림에서 볼 수 있다",
+   "alt": "그림자 대결 — 하얀 막 앞에 검은 실루엣으로 선 작화선생과 하루",
    "ready": true
   },
   "cover_06": {
@@ -895,613 +895,613 @@
    "page": "part2/index.html",
    "part": "2부 목차 표지",
    "alt": "화보집 촬영장에 모인 식구들과 카메라 앞의 X1·X2·X3",
-   "ready": false
+   "ready": true
   },
   "p2_cover_01": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 표지",
    "alt": "화보 촬영 첫날 · 타이즈를 입은 X1·X2·X3 앞에서 카메라를 못으로 고정하는 주판봇",
-   "ready": false
+   "ready": true
   },
   "q1_1": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 1단계 본문(A)",
    "alt": "바닥 가까이에서 올려다본 X1 — 다리가 크고 머리가 작아 우뚝해 보이는 전신",
-   "ready": false
+   "ready": true
   },
   "q1_1_c": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 1단계 용사물 장면",
    "alt": "성문 앞에 우뚝 선 하루를 바닥에서 올려다본 장면",
-   "ready": false
+   "ready": true
   },
   "q1_1_b": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 1단계 비교 B",
    "alt": "같은 자세를 눈높이에서 본 X1 전신",
-   "ready": false
+   "ready": true
   },
   "q1_2": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 2단계 본문(A)",
    "alt": "위에서 내려다본 X1 — 바닥에 두 발의 자리가 드러난 겨눔 자세",
-   "ready": false
+   "ready": true
   },
   "q1_2_c": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 2단계 용사물 장면",
    "alt": "마법진 한가운데 선 작화선생을 위에서 내려다본 장면",
-   "ready": false
+   "ready": true
   },
   "q1_3": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 3단계 본문(A)",
    "alt": "가슴 높이의 눈높이선에 맞춰 앞뒤로 선 X1·X2·X3",
-   "ready": false
+   "ready": true
   },
   "q1_3_c": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 3단계 용사물 장면",
    "alt": "기울어진 화면 속, 무너지는 다리 위를 달리는 시아",
-   "ready": false
+   "ready": true
   },
   "q1_3_b": {
    "page": "part2/01_camera.html",
    "part": "2부 1장 3단계 비교 B",
    "alt": "같은 장면을 10도 기울인 X1·X2·X3",
-   "ready": false
+   "ready": true
   },
   "p2_cover_02": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 표지",
    "alt": "작게 줄인 사진을 벽에 붙이고 멀리서 바라보는 하루와 초파리",
-   "ready": false
+   "ready": true
   },
   "q2_1": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 1단계 본문(A)",
    "alt": "발을 넓게 벌리고 서서 큰 삼각형을 이룬 하루",
-   "ready": false
+   "ready": true
   },
   "q2_1_c": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 1단계 용사물 장면",
    "alt": "방패를 세우고 넓게 버틴 하루의 삼각형",
-   "ready": false
+   "ready": true
   },
   "q2_1_b": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 1단계 비교 B",
    "alt": "두 발을 모으고 두 팔을 위로 벌린 하루",
-   "ready": false
+   "ready": true
   },
   "q2_2": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 2단계 본문(A)",
    "alt": "화면 가운데에 크게 선 하루와 조용한 배경",
-   "ready": false
+   "ready": true
   },
   "q2_2_c": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 2단계 용사물 장면",
    "alt": "빛줄기 아래 가운데에 크게 선 모아",
-   "ready": false
+   "ready": true
   },
   "q2_2_b": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 2단계 비교 B",
    "alt": "같은 자세의 하루 뒤에 색색의 상자가 가득한 그림",
-   "ready": false
+   "ready": true
   },
   "q2_3": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 3단계 본문(A)",
    "alt": "머리카락과 리본, 꽃잎이 큰 원을 그리며 도는 하루",
-   "ready": false
+   "ready": true
   },
   "q2_3_c": {
    "page": "part2/02_shape.html",
    "part": "2부 2장 3단계 용사물 장면",
    "alt": "원을 그리는 불꽃에 둘러싸인 작화선생",
-   "ready": false
+   "ready": true
   },
   "p2_cover_03": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 표지",
    "alt": "옥상에서 하늘과 바닥의 비율을 재는 주판봇과 난간에 기댄 시아",
-   "ready": false
+   "ready": true
   },
   "q3_1": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 1단계 본문(A)",
    "alt": "왼쪽 아래 발에서 오른쪽 위 머리까지 대각선으로 뛰어오른 시아",
-   "ready": false
+   "ready": true
   },
   "q3_1_c": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 1단계 용사물 장면",
    "alt": "대각선으로 뛰어내리며 검을 내리치는 시아",
-   "ready": false
+   "ready": true
   },
   "q3_1_b": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 1단계 비교 B",
    "alt": "같은 동작을 몸을 곧게 세워 한 시아",
-   "ready": false
+   "ready": true
   },
   "q3_2": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 2단계 본문(A)",
    "alt": "넓은 하늘 아래 왼쪽에 작게 선 시아",
-   "ready": false
+   "ready": true
   },
   "q3_2_c": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 2단계 용사물 장면",
-   "alt": "드넓은 밤하늘 아래 작게 선 하루",
-   "ready": false
+   "alt": "넓은 밤하늘 아래 오른쪽 언덕에 선 하루. 요청보다 조금 크게 나왔다",
+   "ready": true
   },
   "q3_2_b": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 2단계 비교 B",
    "alt": "하늘과 바닥이 똑같이 나뉜 화면의 시아",
-   "ready": false
+   "ready": true
   },
   "q3_3": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 3단계 본문(A)",
    "alt": "오른쪽으로 달리며 앞이 넓게 비어 있는 시아",
-   "ready": false
+   "ready": true
   },
   "q3_3_c": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 3단계 용사물 장면",
    "alt": "앞이 넓게 빈 들판을 말을 타고 달리는 모아",
-   "ready": false
+   "ready": true
   },
   "q3_3_b": {
    "page": "part2/03_divide.html",
    "part": "2부 3장 3단계 비교 B",
    "alt": "오른쪽 끝에 붙어 오른쪽으로 달리는 시아",
-   "ready": false
+   "ready": true
   },
   "p2_cover_04": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 표지",
    "alt": "창틀 안에서 손을 흔드는 모아와 화분을 먼저 보는 식구들",
-   "ready": false
+   "ready": true
   },
   "q4_1": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 1단계 본문(A)",
    "alt": "어둡고 흐린 창틀 안에서 밝게 손을 흔드는 모아",
-   "ready": false
+   "ready": true
   },
   "q4_1_c": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 1단계 용사물 장면",
    "alt": "부서진 성문 틈으로 보이는 시아",
-   "ready": false
+   "ready": true
   },
   "q4_1_b": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 1단계 비교 B",
-   "alt": "틀과 안쪽의 밝기가 비슷한 창문의 모아",
-   "ready": false
+   "alt": "틀과 안쪽이 모두 밝고 또렷한 창문의 모아",
+   "ready": true
   },
   "q4_2": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 2단계 본문(A)",
    "alt": "왼쪽 위의 모아 얼굴에서 오른쪽 아래의 장갑으로 눈길이 흐르는 그림",
-   "ready": false
+   "ready": true
   },
   "q4_2_c": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 2단계 용사물 장면",
    "alt": "왼쪽 위 하루의 얼굴에서 오른쪽 아래 열쇠로 눈길이 흐르는 장면",
-   "ready": false
+   "ready": true
   },
   "q4_3": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 3단계 본문(A)",
    "alt": "눈, 주먹, 온몸으로 나뉜 세 그림의 모아",
-   "ready": false
+   "ready": true
   },
   "q4_3_c": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 3단계 용사물 장면",
    "alt": "눈, 검을 쥔 손, 온몸으로 나뉜 시아의 세 그림",
-   "ready": false
+   "ready": true
   },
   "q4_3_b": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 3단계 비교 B",
    "alt": "세 그림이 모두 허리 위인 모아",
-   "ready": false
+   "ready": true
   },
   "q4_4": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 4단계 본문(A)",
    "alt": "두 팔과 몸이 Y 모양을 이룬 모아",
-   "ready": false
+   "ready": true
   },
   "q4_4_c": {
    "page": "part2/04_lead.html",
    "part": "2부 4장 4단계 용사물 장면",
    "alt": "지팡이를 들어 올려 Y 모양을 이룬 작화선생",
-   "ready": false
+   "ready": true
   },
   "p2_cover_05": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 표지",
    "alt": "큰 잎사귀 너머로 연필을 돌리는 작화선생과 자로 거리를 재는 주판봇",
-   "ready": false
+   "ready": true
   },
   "q5_1": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 1단계 본문(A)",
    "alt": "흐린 잎사귀 너머에 선 작화선생",
-   "ready": false
+   "ready": true
   },
   "q5_1_c": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 1단계 용사물 장면",
    "alt": "흐린 모닥불 너머로 지도를 보는 모아",
-   "ready": false
+   "ready": true
   },
   "q5_1_b": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 1단계 비교 B",
    "alt": "앞의 잎이 사라진 작화선생",
-   "ready": false
+   "ready": true
   },
   "q5_2": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 2단계 본문(A)",
    "alt": "가운데 작화선생만 또렷하고 앞뒤로 갈수록 흐려지는 장면",
-   "ready": false
+   "ready": true
   },
   "q5_2_c": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 2단계 용사물 장면",
    "alt": "가운데 하루만 또렷하고 앞뒤 동료가 흐린 행군",
-   "ready": false
+   "ready": true
   },
   "q5_2_b": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 2단계 비교 B",
    "alt": "네 사람이 똑같이 또렷한 장면",
-   "ready": false
+   "ready": true
   },
   "q5_3": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 3단계 본문(A)",
    "alt": "허벅지 가운데에서 잘린 작화선생",
-   "ready": false
+   "ready": true
   },
   "q5_3_c": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 3단계 용사물 장면",
    "alt": "허벅지 가운데에서 잘린 시아의 등장 장면",
-   "ready": false
+   "ready": true
   },
   "q5_4": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 4단계 본문(A)",
    "alt": "입술 위에서 잘린 화면, 연필을 쥔 손이 가장 크고 또렷한 작화선생",
-   "ready": false
+   "ready": true
   },
   "q5_4_c": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 4단계 용사물 장면",
    "alt": "수영장에서 얼굴 위쪽이 화면 밖으로 나간 작화선생의 수영복 광고 장면",
-   "ready": false
+   "ready": true
   },
   "q5_4_b": {
    "page": "part2/05_depth.html",
    "part": "2부 5장 4단계 비교 B",
    "alt": "같은 자세로 얼굴까지 다 보이는 작화선생",
-   "ready": false
+   "ready": true
   },
   "p2_cover_06": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 표지",
    "alt": "얼굴·허리 위·전신 세 크기의 빈 사진틀을 든 X1·X2·X3",
-   "ready": false
+   "ready": true
   },
   "q6_1": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 1단계 본문(A)",
    "alt": "허리 위로 담아 표정과 두 주먹이 함께 보이는 X1",
-   "ready": false
+   "ready": true
   },
   "q6_1_c": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 1단계 용사물 장면",
    "alt": "허리 위로 담은 하루의 맹세",
-   "ready": false
+   "ready": true
   },
   "q6_1_b": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 1단계 비교 B",
    "alt": "같은 순간의 X1 얼굴",
-   "ready": false
+   "ready": true
   },
   "q6_2": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 2단계 본문(A)",
    "alt": "어깨를 올리고 주먹을 쥔 가슴 위 크기의 X3",
-   "ready": false
+   "ready": true
   },
   "q6_2_c": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 2단계 용사물 장면",
    "alt": "전신에서 어깨와 손으로 슬픔을 말하는 모아",
-   "ready": false
+   "ready": true
   },
   "q6_2_b": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 2단계 비교 B",
    "alt": "어깨와 손은 편안하고 얼굴만 찡그린 X3",
-   "ready": false
+   "ready": true
   },
   "q6_3": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 3단계 본문(A)",
    "alt": "발밑에 그림자가 맞닿은 X2의 전신",
-   "ready": false
+   "ready": true
   },
   "q6_3_c": {
    "page": "part2/06_framing.html",
    "part": "2부 6장 3단계 용사물 장면",
    "alt": "그림자를 떨어뜨리고 높이 뛰어오른 시아",
-   "ready": false
+   "ready": true
   },
   "p2_cover_07": {
    "page": "part2/07_group.html",
    "part": "2부 7장 표지",
    "alt": "한 줄로 뻣뻣하게 선 단체 사진을 보고 놀라는 식구들",
-   "ready": false
+   "ready": true
   },
   "q7_1": {
    "page": "part2/07_group.html",
    "part": "2부 7장 1단계 본문(A)",
    "alt": "같은 크기로 가까이 마주 본 하루와 시아",
-   "ready": false
+   "ready": true
   },
   "q7_1_c": {
    "page": "part2/07_group.html",
    "part": "2부 7장 1단계 용사물 장면",
    "alt": "등을 맞대고 선 하루와 시아",
-   "ready": false
+   "ready": true
   },
   "q7_1_b": {
    "page": "part2/07_group.html",
    "part": "2부 7장 1단계 비교 B",
    "alt": "하루는 앞에 크게, 시아는 뒤에 작게",
-   "ready": false
+   "ready": true
   },
   "q7_2": {
    "page": "part2/07_group.html",
    "part": "2부 7장 2단계 본문(A)",
    "alt": "앞에 앉은 모아와 뒤에 선 하루·시아가 이루는 삼각형",
-   "ready": false
+   "ready": true
   },
   "q7_2_c": {
    "page": "part2/07_group.html",
    "part": "2부 7장 2단계 용사물 장면",
    "alt": "모닥불 앞 세 얼굴이 삼각형을 이룬 하루·모아·시아",
-   "ready": false
+   "ready": true
   },
   "q7_2_b": {
    "page": "part2/07_group.html",
    "part": "2부 7장 2단계 비교 B",
    "alt": "얼굴 높이가 똑같은 세 사람",
-   "ready": false
+   "ready": true
   },
   "q7_3": {
    "page": "part2/07_group.html",
    "part": "2부 7장 3단계 본문(A)",
    "alt": "앞에 크게 선 작화선생과 뒤에서 저마다 다른 자세를 한 식구들",
-   "ready": false
+   "ready": true
   },
   "q7_3_c": {
    "page": "part2/07_group.html",
    "part": "2부 7장 3단계 용사물 장면",
    "alt": "앞에 크게 선 하루와 뒤에 선 동료들",
-   "ready": false
+   "ready": true
   },
   "p2_cover_08": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 표지",
    "alt": "네 가지 색 쪽지를 벽에 나눠 붙이는 식구들과 긴 두루마리를 든 주판봇",
-   "ready": false
+   "ready": true
   },
   "q8_1": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 1단계 본문(A)",
    "alt": "네 덩어리를 모두 적어 만든 하루의 장면",
-   "ready": false
+   "ready": true
   },
   "q8_1_c": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 1단계 용사물 장면",
    "alt": "네 덩어리를 나눠 적은 작화선생의 마법 장면",
-   "ready": false
+   "ready": true
   },
   "q8_1_b": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 1단계 비교 B",
    "alt": "'멋진 격투 장면'만 적은 하루",
-   "ready": false
+   "ready": true
   },
   "q8_2": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 2단계 본문(A)",
    "alt": "두 단계 그림자와 푸른색으로 쓸쓸하게 그린 시아",
-   "ready": false
+   "ready": true
   },
   "q8_2_c": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 2단계 용사물 장면",
    "alt": "두꺼운 붓과 따뜻한 색으로 그린 모아의 귀환",
-   "ready": false
+   "ready": true
   },
   "q8_2_b": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 2단계 비교 B",
    "alt": "같은 선과 그림자에 따뜻한 색을 쓴 시아",
-   "ready": false
+   "ready": true
   },
   "q8_3": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 3단계 본문(A)",
    "alt": "오른쪽으로 달리며 머리카락과 땀, 먼지가 왼쪽으로 흐르는 모아",
-   "ready": false
+   "ready": true
   },
   "q8_3_c": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 3단계 용사물 장면",
-   "alt": "동료를 구하러 왼쪽으로 되돌아 달리는 하루와 오른쪽으로 흐르는 망토·머리카락·빗방울",
-   "ready": false
+   "alt": "쓰러진 동료를 구하러 왼쪽으로 되돌아 달리는 하루와 오른쪽으로 흐르는 망토·머리카락. 동료에게도 하루와 같은 옷이 입혀졌다",
+   "ready": true
   },
   "q8_3_b": {
    "page": "part2/08_breakdown.html",
    "part": "2부 8장 3단계 비교 B",
    "alt": "머리카락이 달리는 쪽으로 날리는 모아",
-   "ready": false
+   "ready": true
   },
   "p2_cover_sp": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 표지",
-   "alt": "촬영장에 모인 네 용사와 대역 배우 넷, 대본을 든 박사",
-   "ready": false
+   "alt": "촬영장에 모인 네 용사와 대역 배우 넷, 대본을 든 박사. 촬영 전이라 시아와 모아의 짝이 본편과 바뀌어 서 있다",
+   "ready": true
   },
   "q9_1": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 1단계 본문(A)",
    "alt": "손끝이 닿기 직전인 하루와 탕의 손",
-   "ready": false
+   "ready": true
   },
   "q9_1_c": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 1단계 용사물 장면",
    "alt": "비 오는 처마 밑에서 옷소매만 살짝 붙잡은 시아와 미키",
-   "ready": false
+   "ready": true
   },
   "q9_1_b": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 1단계 비교 B",
    "alt": "꼭 맞잡은 하루와 탕의 손",
-   "ready": false
+   "ready": true
   },
   "q9_2": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 2단계 본문(A)",
    "alt": "미키의 어깨 너머로 눈을 감은 시아의 얼굴이 보이는 포옹",
-   "ready": false
+   "ready": true
   },
   "q9_2_c": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 2단계 용사물 장면",
    "alt": "전투가 끝난 뒤 달려가 안기는 하루와 탕",
-   "ready": false
+   "ready": true
   },
   "q9_2_b": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 2단계 비교 B",
    "alt": "어깨에 손만 얹고 떨어져 선 시아와 미키",
-   "ready": false
+   "ready": true
   },
   "q9_3": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 본문(A)",
    "alt": "입술이 닿기 직전, 눈을 감은 모아와 상현의 옆모습",
-   "ready": false
+   "ready": true
   },
   "q9_3_c": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 용사물 장면",
    "alt": "노을을 등지고 검은 모양으로 보이는 작화선생과 준서의 키스",
-   "ready": false
+   "ready": true
   },
   "q9_3_b": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 비교 B",
    "alt": "눈을 감고 입을 맞춘 모아와 상현",
-   "ready": false
+   "ready": true
   },
   "q9_4": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 4단계 본문(A)",
-   "alt": "계단 아래에서 고개를 든 작화선생과 몸을 숙인 준서",
-   "ready": false
+   "alt": "계단 아래에서 고개를 든 작화선생과 고개를 숙여 어깨에 손을 얹은 준서",
+   "ready": true
   },
   "q9_4_c": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 4단계 용사물 장면",
    "alt": "말 위의 상현을 올려다보는 모아",
-   "ready": false
+   "ready": true
   },
   "q9_4_b": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 4단계 비교 B",
    "alt": "가까이 서 있지만 서로 다른 곳을 보는 작화선생과 준서",
-   "ready": false
+   "ready": true
   },
   "q9_3_d": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 뒤에서 담기",
    "alt": "탕의 어깨 너머로 눈을 감은 하루의 얼굴이 반쯤 보이는 입맞춤",
-   "ready": false
+   "ready": true
   },
   "q9_3_e": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 뒤에서 담기",
    "alt": "시아의 뒤에서 비스듬히 본, 고개 숙인 미키와의 입맞춤",
-   "ready": false
+   "ready": true
   },
   "q9_3_f": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 3단계 뒤에서 담기",
    "alt": "망토를 두른 모아의 바로 뒤에서 본, 하나로 겹친 두 사람",
-   "ready": false
+   "ready": true
   },
   "q9_after1": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 촬영이 끝난 뒤",
-   "alt": "등을 돌리고 새빨개진 얼굴을 두 손으로 가린 하루와 뒤통수를 긁는 탕",
-   "ready": false
+   "alt": "새빨개진 얼굴을 두 손으로 가린 하루와 뒤통수를 긁는 탕, 둘 사이에서 놀리는 초파리",
+   "ready": true
   },
   "q9_after2": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 촬영이 끝난 뒤",
-   "alt": "아무렇지 않은 척하지만 귀까지 빨개진 시아와 대본을 거꾸로 든 미키",
-   "ready": false
+   "alt": "아무렇지 않은 척하지만 귀까지 빨개진 시아와 대본을 들고 쩔쩔매는 미키, 놀리는 초파리",
+   "ready": true
   },
   "q9_after3": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 촬영이 끝난 뒤",
-   "alt": "망토를 머리까지 뒤집어쓴 모아와 벽을 보고 선 상현",
-   "ready": false
+   "alt": "망토를 끌어당겨 얼굴을 반쯤 숨긴 모아와 벽을 보고 선 상현, 손뼉 치는 주판봇",
+   "ready": true
   },
   "q9_after4": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 촬영이 끝난 뒤",
-   "alt": "연필을 떨어뜨린 작화선생과 동시에 주우려다 손이 겹친 준서",
-   "ready": false
+   "alt": "연필을 동시에 주우려다 손이 겹친 준서와 작화선생, 뒤에서 하트를 날리는 X1·X2·X3",
+   "ready": true
   },
   "q9_after5": {
    "page": "part2/09_close_up.html",
    "part": "2부 9장 촬영이 끝난 뒤",
-   "alt": "얼굴이 빨개진 여덟 배우와 놀리는 초파리, 손뼉 치는 주판봇",
-   "ready": false
+   "alt": "웃거나 눈길을 피하는 여덟 배우와 하늘에서 놀리는 초파리, 손뼉 치는 주판봇",
+   "ready": true
   },
   "p2_cover_09": {
    "page": "part2/practice.html",
    "part": "2부 연습장 표지",
    "alt": "완성된 화보집을 펼쳐 든 식구들과 빈 쪽을 가리키는 주판봇",
-   "ready": false
+   "ready": true
   }
  }
 }
