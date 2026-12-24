@@ -64,20 +64,34 @@ def ko_a(k):
     s = STEP[k]; who = R2.ex(s["A"][1]) if k[0] == "q" else s["A"][1]; wide = D[k]["ar"] == "16/9"; role = k.startswith("q9")
     wear = lambda w: "" if w[0] == "x" else ". 옷은 " + (FIGHT[w] + ". 맨발에 손가락이 나온 작은 보호 장갑" if k[0] == "b" else ROLE[w] if role else SUIT)
     L = "\n".join(f"인물{'' if len(who) == 1 else ' ' + str(i)}: {WHO[w]}{wear(w)}." for i, w in enumerate(who, 1))
-    bg = "" if role else "배경: 장면에 배경이 적혀 있으면 단순하고 밝게 그리고, 없으면 흰색으로 비운다.\n"
+    # 표본으로 써 본 여덟 개는 그때 쓴 문장을 그대로 둔다. 나머지는 배경을 또렷하게 적는다(표본에서 배운 것).
+    en = D[k]["prompt"]
+    bg = ("배경: 장면에 배경이 적혀 있으면 단순하고 밝게 그리고, 없으면 흰색으로 비운다.\n" if k in TESTED else "배경: 장면에 맞게 단순하게 그리고 인물이 가장 또렷하다.\n" if role else "배경: 아무것도 없는 밝은 흰색. 발밑에 파란 매트만 조금 보인다.\n" if "hint of a blue mat" in en
+          else "배경: 아무것도 없는 밝은 흰색.\n" if "Plain bright white" in en else "배경: 장면에 적힌 것만 단순하고 밝게 그린다.\n")
     return (f"일러스트, {'가로로 긴 16:9' if wide else '세로로 긴 2:3'}.\n화풍: 완성도 높은 애니메이션 그림. 깨끗하고 자신 있는 선, 두 단계 셀 그림자, 자연스러운 어른의 몸 비율.\n붙인 참고 그림과 얼굴, 머리, 색, 장식, 옷을 똑같이 그린다.\n{L}\n장면: {KO[k][0]}.\n{bg}"
             f"등장인물은 모두 어른이다. 어른의 얼굴과 약 7등신 비율로 그리고 어려 보이지 않게 한다.\n" + ("방송에 나갈 수 있는 드라마 수준으로 그린다. 옷은 모두 갖춰 입는다.\n" if role else "방송에 나갈 수 있는 수준의 건전한 스포츠 장면으로 그린다. 피와 부상은 없다.\n") + "실제 인물이나 유명 캐릭터를 닮지 않게 한다. 그림 안에 글자, 숫자, 로고를 넣지 않는다.")
 def ko_b(k):
     b = KO[k][1]
     if b == "NEW": return "일러스트, 세로로 긴 2:3.\n멋진 격투 장면, 애니메이션 여성, 역동적으로, 아름답게, 걸작, 최고 품질."
     return f"붙인 첫째 그림과 같은 그림. 한 가지만 바꾼다: {b}. 인물, 옷, 화면에 담은 범위는 그대로 둔다."
-TESTED = {}   # 표본 그림을 받으면 {키: 견준 결과}
+# 2026-12-25 표본 8장을 영어판과 견준 결과 {키: (이어진 원리, 달라진 곳)}
+TESTED = {
+ "b1_1": ("골반과 어깨가 반대로 기운 겨눔 자세가 거의 똑같습니다.", "영어판은 흰 바탕에 매트만 있고, 우리말판은 창이 있는 연습장이 생겼습니다."),
+ "b4_1": ("맨 앞의 주먹이 크게 다가오고 얼굴이 가려지지 않습니다.", "영어판은 발끝까지 담았고, 우리말판은 허벅지에서 잘렸습니다. 매트도 없고 입도 다물었습니다."),
+ "b5_1": ("한 팔을 든 자세와 똑같은 모양의 검은 실루엣이 나란히 나왔습니다.", "우리말판은 화면이 더 넓어 인물이 조금 작고 매트가 없습니다."),
+ "b7_1": ("왼쪽으로 달리고 머리카락과 띠는 오른쪽으로 흐릅니다.", "우리말판은 화면이 더 넓어 인물이 조금 작고 매트가 없습니다."),
+ "q3_2": ("왼쪽에 선 시아 위로 하늘이 넓게 트였습니다.", "우리말판에는 옥상 출입문과 먼 도시가 더 생겼습니다."),
+ "q5_1": ("앞의 흐린 잎이 몸을 조금 가리고 얼굴은 가리지 않습니다.", "우리말판은 뒤의 작업실이 더 자세해 눈에 조금 더 띕니다."),
+ "q7_2": ("앞에 앉은 모아와 뒤의 두 사람이 삼각형을 이룹니다.", "우리말판은 셋이 더 가까이 모였고 시아가 손을 흔듭니다. 두 판 모두 하루와 시아의 얼굴 높이는 비슷합니다."),
+ "q8_2": ("두 단계 그림자와 푸른 색이 나왔습니다.", "영어판은 흰 바탕이고, 우리말판은 운동장 배경까지 푸르게 채웠습니다.")}
 def box(k, ab):
     from build import E
     n = TESTED.get(k) if ab == "a" else None
-    note = n or "이 우리말판으로는 아직 그림을 만들어 보지 않았습니다. 위의 결과는 영어 문장으로 만든 그림입니다."
+    pre = "../" if k[0] == "q" else ""
+    note = f"이 문장으로 만들어 보았습니다. 같은 점: {n[0]} 다른 점: {n[1]}" if n else "이 우리말판으로는 아직 그림을 만들어 보지 않았습니다. 이 페이지의 그림은 영어 문장으로 만들었습니다."
+    pic = f'<figure class="kofig"><img src="{pre}assets/img/ko_{k}.webp" alt="우리말 문장으로 만든 그림 — {E(D[k]["alt"])}" loading="lazy" decoding="async"><figcaption>우리말 문장으로 만든 결과</figcaption></figure>' if n else ""
     if ab == "b" and KO[k][1] == "NEW": note = "참고 그림을 붙이지 않고 새 대화에서 넣습니다. " + note
-    return f'<details class="kop"><summary>우리말판 보기</summary><pre>{E(ko_a(k) if ab == "a" else ko_b(k))}</pre><button type="button" class="btn copy">복사하기</button><p class="hint">{E(note)}</p></details>'
+    return f'<details class="kop"><summary>우리말판 보기</summary><pre>{E(ko_a(k) if ab == "a" else ko_b(k))}</pre><button type="button" class="btn copy">복사하기</button><p class="hint">{E(note)} <a href="{pre}ko_en.html">영어판과 우리말판 견주기 →</a></p>{pic}</details>'
 assert set(KO) == set(STEP), set(KO) ^ set(STEP)
 if __name__ == "__main__":
     from PIL import Image

@@ -380,3 +380,4 @@ nav.top .i18n-pick select{max-width:34vw}
 /* 인쇄 */
 @page{margin:14mm 12mm}
 @media print{html,body{width:auto!important;min-width:0!important;overflow:visible!important}.wrap{max-width:none!important;width:auto!important;padding:0!important}.tbl{overflow:visible!important}.tbl table{width:100%!important;min-width:0!important;table-layout:auto}h2,h3{break-after:avoid}.rt td.blank,.rt th:nth-child(n+3){min-width:0!important;width:9mm}.lead{max-width:none!important}}
+.kofig{margin:12px 0 0;max-width:420px}.kofig img{width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
