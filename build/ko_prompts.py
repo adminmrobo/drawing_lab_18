@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """실습 프롬프트의 우리말판. 페이지의 '우리말판' 상자와 표본 꾸러미가 함께 쓴다.
-KO[키] = (A 장면, B에서 바꿀 것). python3 build/ko_prompts.py <출력 폴더> → 우리말 표본 8장 꾸러미"""
+KO[키] = (A 장면, B에서 바꿀 것). python3 build/ko_prompts.py <출력 폴더> [rest] → 표본 8장(또는 나머지 37장) 꾸러미"""
 import os, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 import make_requests as R1, make_requests2 as R2
@@ -96,11 +96,12 @@ assert set(KO) == set(STEP), set(KO) ^ set(STEP)
 if __name__ == "__main__":
     from PIL import Image
     O = sys.argv[1]; os.makedirs(O + "/refs", exist_ok=True); fs = {}; out = ""
-    for k in ["b1_1", "b4_1", "b5_1", "b7_1", "q3_2", "q5_1", "q7_2", "q8_2"]:
+    KS = [k for k in KO if k not in TESTED] if "rest" in sys.argv else ["b1_1", "b4_1", "b5_1", "b7_1", "q3_2", "q5_1", "q7_2", "q8_2"]
+    for k in KS:
         r = []
         for x in D[k]["refs"]:
             n = "refs/" + x[4:] + ".png" if x.startswith("out:") else x; fs[n[5:]] = f"assets/img/{x[4:]}.webp" if x.startswith("out:") else "assets/" + x; r.append(n)
-        out += json.dumps(dict(key="ko_" + k, size=D[k]["size"], refs=r, page="", part="우리말 프롬프트 표본", alt=D[k]["alt"], prompt=ko_a(k)), ensure_ascii=False) + "\n"
-    open(O + "/jobs.jsonl", "w").write(out); open(R1.ROOT + "/docs/gpt_jobs/jobs_ko_sample.jsonl", "w").write(out)
+        out += json.dumps(dict(key="ko_" + k, size=D[k]["size"], refs=r, page="", part="한글 프롬프트", alt=D[k]["alt"], prompt=ko_a(k)), ensure_ascii=False) + "\n"
+    open(O + "/jobs.jsonl", "w").write(out); open(R1.ROOT + "/docs/gpt_jobs/" + ("jobs_ko_rest.jsonl" if "rest" in sys.argv else "jobs_ko_sample.jsonl"), "w").write(out)
     for n, s in fs.items(): Image.open(os.path.join(R1.ROOT, s)).convert("RGB").save(f"{O}/refs/{n}")
-    print("우리말 표본 8장, 참고 그림", len(fs))
+    print("한글 프롬프트", len(KS), "장, 참고 그림", len(fs))
