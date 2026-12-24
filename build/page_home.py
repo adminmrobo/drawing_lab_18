@@ -23,7 +23,7 @@ CSS = """<style>
 .poster{position:relative;display:block;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#101828;color:#fff;text-decoration:none;box-shadow:0 2px 4px rgba(16,24,40,.18),0 16px 34px rgba(16,24,40,.2);transition:transform .25s,box-shadow .25s}
 a.poster:hover,a.poster:focus-visible{transform:translateY(-5px);box-shadow:0 4px 8px rgba(16,24,40,.2),0 24px 44px rgba(16,24,40,.28)}
 .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ptx{position:absolute;left:0;right:0;bottom:0;padding:32% 18px 20px;text-align:center;background:linear-gradient(to bottom,rgba(10,16,30,0),rgba(10,16,30,.8) 45%,rgba(10,16,30,.95));display:flex;flex-direction:column;gap:5px;word-break:keep-all}
+.ptx{position:absolute;left:0;right:0;bottom:0;padding:16% 18px 20px;text-align:center;background:linear-gradient(to bottom,rgba(10,16,30,0),rgba(10,16,30,.7) 34%,rgba(10,16,30,.88));display:flex;flex-direction:column;gap:5px;word-break:keep-all;text-shadow:0 1px 2px #0a101e,0 0 6px #0a101e,0 0 10px rgba(10,16,30,.8)}
 .ptx small{font-size:13px;color:#ffd9a0;font-weight:700}.ptx b{font-size:30px;line-height:1.2;font-weight:700}.ptx i{font-style:normal;font-size:15.5px;line-height:1.5;color:#eef2f8}.ptx em{font-style:normal;font-size:12.5px;color:#c3ccda;margin-top:4px}
 .sheet{position:relative;border:1px solid var(--rule);border-radius:6px;background:#fff;box-shadow:0 2px 4px rgba(16,24,40,.12),0 16px 34px rgba(16,24,40,.16);text-align:center;padding:26px 0 22px;word-break:keep-all}
 .sheet .tl{font-size:15px;color:var(--orange);font-weight:700;margin:0 16px}.sheet .big{font-size:clamp(40px,11vw,60px);font-weight:700;line-height:1.1;margin:6px 10px 16px;color:var(--navy)}
@@ -35,7 +35,7 @@ a.poster:hover,a.poster:focus-visible{transform:translateY(-5px);box-shadow:0 4p
 .trail h3{margin:26px 0 12px}.trail h3:first-of-type{margin-top:8px}
 .credits{text-align:center;word-break:keep-all}.credits dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;max-width:720px;margin:0 auto}.credits dt{text-align:right;color:var(--muted)}.credits dd{text-align:left;margin:0;font-weight:700}.credits p{max-width:720px;margin:18px auto 0;font-size:15px}
 .kgbox>summary{cursor:pointer;font-weight:700;padding:14px 0}
-@media (max-width:860px){.ph .g{grid-template-columns:minmax(0,1fr);gap:26px}.sheet{max-width:440px;width:100%;margin:0 auto}.poster.main{width:100%;max-width:440px;margin:0 auto}.two,.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .poster:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.ptx{padding:34% 9px 13px}.two .ptx b,.six .ptx b{font-size:19px}.two .ptx i,.six .ptx i{font-size:13px;line-height:1.45}.ptx em,.ptx small{font-size:12px}.credits dl{gap:9px 14px}}
+@media (max-width:860px){.ph .g{grid-template-columns:minmax(0,1fr);gap:26px}.sheet{max-width:440px;width:100%;margin:0 auto}.poster.main{width:100%;max-width:440px;margin:0 auto}.two,.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.two .poster:nth-child(3){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.ptx{padding:18% 9px 12px}.two .ptx b,.six .ptx b{font-size:19px}.two .ptx i,.six .ptx i{font-size:13px;line-height:1.45}.ptx em,.ptx small{font-size:12px}.credits dl{gap:9px 14px}}
 @media (prefers-reduced-motion:reduce){.poster{transition:none}a.poster:hover{transform:none}}
 </style>
 <script>(function(){function go(){var h=location.hash;if(/^#(source|parts|tools|books|bracket|map|cast)$/.test(h))location.replace('part1.html'+h);}go();addEventListener('hashchange',go);})();</script>
@@ -53,7 +53,7 @@ def tcard(href, th, alt, title, d):
 A1 = "그림이 바뀔 때마다 뼈대가 겹치고 자세, 카메라, 구도 등 열 항목에 차례로 불이 들어오는 움직이는 그림"
 def build(write, KGN):
     t = "네 개의 문 — 구조 먼저 그리기 연구실 18"
-    s = head(t, "연구소 식구와 몬스터가 출연하는 그리기 해설 두 편. 1부에서 포즈와 격투로 몸을, 2부에서 카메라와 구도로 화면을 배우고 그림 AI에 건네는 문장으로 옮깁니다.", "og_index.jpg", "").replace("</head>", CSS + "</head>", 1)
+    s = head(t, "연구소 식구와 몬스터가 출연하는 그리기 해설 두 편. 1부에서 포즈와 격투로 몸을, 2부에서 카메라와 구도로 화면을 배우고 그림 AI에 건네는 문장으로 옮깁니다.", "og_home.jpg", "").replace("</head>", CSS + "</head>", 1)
     s += '<nav class="top"><div class="row"><a class="logo" href="index.html">네 개의 문 <i>· 그리기 연구실 18</i></a><div class="links">' + "".join(f'<a href="{h}">{x}</a>' for h, x in [("part1.html", "1부 목차"), ("part2/index.html", "2부 목차"), ("#films", "두 편과 특집"), ("#players", "1부 출연"), ("#players2", "2부 출연"), ("#trailer", "예고편"), ("#credits", "엔딩 크레딧")]) + "</div></div></nav>\n"
     s += f"""<header class="ph"><div class="wrap"><div class="g">{main_poster()}
 <div><span class="kicker">구조 먼저 그리기 연구실 18 · {TITLE}</span><h1>두 편으로 배우는<br>포즈와 구도</h1>

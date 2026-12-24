@@ -28,4 +28,10 @@ for key, cover, t1, t2, cast in ITEMS:
             f = Image.open(os.path.join(ROOT, "assets", "chars", f"{c}_e01.webp")).convert("RGBA").resize((220, 220), Image.NEAREST)
             im.paste(f, (1200 - 60 - 230 * (len(cast) - i), 330), f)
     im.save(os.path.join(ROOT, "assets", "og", key + ".jpg"), quality=82)
+P = [os.path.join(ROOT, "assets", "img", f"poster_{k}.webp") for k in ("part1", "main_film", "part2")]  # 첫 화면: 포스터 세 장을 나란히
+if all(map(os.path.exists, P)):
+    W = Image.new("RGB", (1200, 630), "#ffffff")
+    for i, p in enumerate(P):
+        im = Image.open(p).convert("RGB").resize((420, 630), Image.LANCZOS).crop((13, 0, 407, 630)); W.paste(im, (i * 403, 0))
+    W.save(os.path.join(ROOT, "assets", "og", "og_home.jpg"), quality=86)
 print("og done")
