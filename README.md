@@ -7,7 +7,7 @@
 
 ## 첫 화면
 `index.html`은 영화 포스터 형식의 소개 페이지이고, 1부 목차는 `part1.html`입니다(예전 `#source`, `#parts` 같은 주소는 자동으로 이어집니다).
-- 빌드 `build/page_home.py`(`build2.py`가 마지막에 부름) · 포스터 9장 요청문 `build/requests_poster.py` → `docs/gpt_jobs/jobs_poster.jsonl`
+- 빌드 `build/page_home.py`(`build2.py`가 마지막에 부름) · 포스터 16장(1부·2부) 요청문 `build/requests_poster.py` → `docs/gpt_jobs/jobs_poster.jsonl`
 - `assets/img/poster_*.webp`가 있으면 새 포스터를, 없으면 이미 있는 그림을 잘라 씁니다. 제목과 크레딧은 그림이 아니라 페이지에 적습니다.
 
 ## 1부 포즈·격투

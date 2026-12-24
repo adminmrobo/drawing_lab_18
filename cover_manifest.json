@@ -1503,10 +1503,10 @@
    "alt": "완성된 화보집을 펼쳐 든 식구들과 빈 쪽을 가리키는 주판봇",
    "ready": true
   },
-  "poster_main": {
+  "poster_main_film": {
    "page": "index.html",
    "part": "첫 화면 포스터",
-   "alt": "네 개의 문과 두 몬스터 앞에 삼각형으로 선 하루·시아·모아·작화선생·박사",
+   "alt": "네 개의 문과 두 몬스터 앞에 삼각형으로 선 하루·시아·모아·작화선생·박사, 그 장면을 찍는 조명과 카메라",
    "ready": false
   },
   "poster_part1": {
@@ -1519,6 +1519,48 @@
    "page": "index.html",
    "part": "첫 화면 포스터",
    "alt": "주판봇의 카메라 앞에서 자세를 잡은 하루와 모아, 빈 액자를 든 초파리",
+   "ready": false
+  },
+  "poster_special": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "노을 진 언덕에 선 용사 하루와 그림자 검사 시아, 치유사 모아, 마법사 작화선생",
+   "ready": false
+  },
+  "poster_haru_tang": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "전투가 끝난 폐허에서 달려가 안기는 하루와 받아 안은 탕",
+   "ready": false
+  },
+  "poster_sia_miki": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "눈 내리는 가로등 아래, 입맞춤 직전의 시아와 미키",
+   "ready": false
+  },
+  "poster_moa_sanghyun": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "말 위에서 손을 내민 상현과 올려다보며 손을 잡는 모아",
+   "ready": false
+  },
+  "poster_teacher_junseo": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "커다란 노을을 등지고 하나의 검은 모양이 된 작화선생과 준서의 키스",
+   "ready": false
+  },
+  "poster_x123": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "바닥 가까이에서 올려다본, 큰 삼각형을 이룬 X1·X2·X3",
+   "ready": false
+  },
+  "poster_crew": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "지시를 내리는 감독 박사와 카메라를 잡은 주판봇, 빈 필름을 든 초파리",
    "ready": false
   },
   "poster_haru": {
