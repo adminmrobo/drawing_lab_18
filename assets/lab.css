@@ -284,12 +284,12 @@ nav.top .i18n-pick select{max-width:34vw}
 /* 포즈 구조도 */
 .posebox{margin:16px 0;border:1px solid var(--rule);border-radius:12px;padding:14px 16px;background:#fff}
 .posebox h4{margin:0 0 10px}
-.poserow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:center}
+.pr4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pr4 figure{margin:0}.pr4 figcaption{text-align:center;font-size:13.5px}.pr4+.pr4{margin-top:10px}.xnote{margin:14px 0 -4px}
 .poserow+.poserow{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule)}
 .poserow img{width:100%;height:auto;display:block}
 .poserow ul{margin:6px 0;padding-left:18px;font-size:15px}
 .poserow p{font-size:14px;margin:4px 0}
-@media (max-width:640px){.poserow{grid-template-columns:1fr 1fr}.poserow>div:last-child{grid-column:1/-1}}
+@media (max-width:640px){.pr4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media (max-width:860px){.pvgrid{grid-template-columns:minmax(0,1fr)}}
 .pv-stage{position:relative;aspect-ratio:3/4;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;touch-action:pan-y;cursor:grab;max-width:520px;width:100%;margin:0 auto}
@@ -381,3 +381,5 @@ nav.top .i18n-pick select{max-width:34vw}
 @page{margin:14mm 12mm}
 @media print{html,body{width:auto!important;min-width:0!important;overflow:visible!important}.wrap{max-width:none!important;width:auto!important;padding:0!important}.tbl{overflow:visible!important}.tbl table{width:100%!important;min-width:0!important;table-layout:auto}h2,h3{break-after:avoid}.rt td.blank,.rt th:nth-child(n+3){min-width:0!important;width:9mm}.lead{max-width:none!important}}
 .kofig{margin:12px 0 0;max-width:420px}.kofig img{width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
+.p34 .ov{aspect-ratio:3/4}
+.poserow h5{margin:0 0 8px;font-size:17px;color:var(--navy)}

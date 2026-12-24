@@ -128,7 +128,8 @@ def quiz(q, opts, ans, ok, no):
 
 def panel(no, i, p):
     dp = f'data-panel="gen" data-spec="{E(json.dumps(p["spec"], ensure_ascii=False))}"' if p.get("spec") else f'data-panel="{p["key"]}"'
-    return (f'<div class="panel"><div class="ph"><b>실험 {no}-{i}</b><small>{E(p["note"])}</small></div>'
+    note = '<p class="hint xnote">실험에는 타이즈를 입은 대역 모델 X1·X2·X3가 섭니다. 옷에 가려지지 않아 몸이 어떻게 이어지는지 잘 보입니다.</p>' if str(i) == "1" else ""
+    return (note + f'<div class="panel"><div class="ph"><b>실험 {no}-{i}</b><small>{E(p["note"])}</small></div>'
             f'<div id="pp-{p["key"]}" {dp}></div><div class="ctrl">{p["ctrl"]}</div><div class="readout" aria-live="polite"></div></div>')
 
 def mathbox(m):
@@ -149,10 +150,16 @@ def pose_num(k):
     i = PINFO[k]["info"]; d = lambda a: "옆모습이라 재지 않음" if a is None else "수평" if a == 0 else f"{'오른쪽' if a > 0 else '왼쪽'}이 {abs(a)}° 높음"
     c = "공중" if i["air"] else "디딘 곳 안" if i["ins"] else "디딘 곳 밖"
     return f"화면에서 어깨선 {d(i['sh'])} · 골반선 {d(i['hp'])} · 중심선 {c}"
+def pose_family(k):
+    from cast import CAST, WHO
+    c = next((c for c in CAST if c["pose"] == k), None)
+    if not c: return ""
+    f = lambda w, n: f'<figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_{w}.webp" alt="{n} — {E(POSES[k][0])}, {E(c["shot"])}, 뼈대를 겹친 그림" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>{n}</figcaption></figure>'
+    return f'<div class="pr4">{"".join(f(w, n) for w, n in WHO)}</div><p class="muted">식구들의 카메라: {E(c["shot"])} · <a href="cast.html#{c["id"]}">뼈대를 껐다 켜며 보기 →</a></p>'
 def pose_box(step_key):
     ks = BY_STEP.get(step_key)
     if not ks: return ""
-    rows = "".join(f'''<div class="poserow"><img src="assets/pose/{k}.webp" alt="{E(POSES[k][0])} — 여성 비율의 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/{k}_skel.png" alt="{E(POSES[k][0])} — 관절점 17개를 이은 뼈대" width="600" height="800" loading="lazy"><div><b>{E(POSES[k][0])}</b><ul>{"".join(f"<li>{E(x)}</li>" for x in POSES[k][4])}</ul><p class="muted">{E(pose_num(k))}</p><p><a href="poses.html#{k}">돌려 보고 내려받기 →</a></p></div></div>''' for k in ks)
+    rows = "".join(f'''<div class="poserow"><h5>{E(POSES[k][0])}</h5><div class="pr4 p34">{"".join(f'<figure><div class="ov"><img class="ph" src="assets/pose/{k}_{w}.webp" alt="타이즈를 입은 {n} — {E(POSES[k][0])}" width="600" height="800" loading="lazy"></div><figcaption>{n}</figcaption></figure>' for w, n in (("x1", "X1"), ("x2", "X2"), ("x3", "X3")))}<figure><div class="ov"><img class="ph" src="assets/pose/{k}_x1.webp" alt="{E(POSES[k][0])} — X1의 몸에 관절점 17개를 이은 뼈대를 겹친 그림" width="600" height="800" loading="lazy"><img class="sk" src="assets/pose/{k}.svg" alt="" width="600" height="800" loading="lazy"></div><figcaption>X1 + 뼈대</figcaption></figure></div>{pose_family(k)}<div><ul>{"".join(f"<li>{E(x)}</li>" for x in POSES[k][4])}</ul><p class="muted">{E(pose_num(k))}</p><p><a href="poses.html#{k}">돌려 보고 내려받기 →</a></p></div></div>''' for k in ks)
     return f'<div class="posebox"><h4>포즈 구조도</h4>{rows}</div>'
 
 def step(P, i, s):
@@ -525,7 +532,7 @@ def build_practice():
     open(os.path.join(ROOT, "practice", "index.html"), "w").write(s)
 
 if __name__ == "__main__":
-    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_boss.js", "js_tail.js", "js_fit.js"]
+    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_xbody.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_boss.js", "js_tail.js", "js_fit.js"]
     os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
     open(os.path.join(ROOT, "assets", "panels.js"), "w").write("\n".join(open(os.path.join(ROOT, "build", f)).read() for f in JS))
     build_index()

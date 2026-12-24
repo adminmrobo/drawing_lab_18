@@ -154,6 +154,63 @@ function areaOf(p){var H=p.H,S=[];function ad(a,b,w){S.push([a,b,w/2]);}ad(md(p.
   var st=H/8,n=0,m=0;for(var x=x0;x<=x1;x+=st)for(var y=y0;y<=y1;y+=st){n++;for(var i=0;i<S.length;i++){var a=S[i][0],b=S[i][1],vx=b[0]-a[0],vy=b[1]-a[1],L=vx*vx+vy*vy,t=L?clamp(((x-a[0])*vx+(y-a[1])*vy)/L,0,1):0,dx=x-a[0]-t*vx,dy=y-a[1]-t*vy;if(dx*dx+dy*dy<=S[i][2]*S[i][2]){m++;break;}}}
   return {empty:1-m/n,box:[x0,y0,x1,y1]};}
 
+/* ===================== 타이즈를 입은 X1·X2·X3 (실험 인형) =====================
+   관절 자리(fpts)와 무게 계산은 그대로 두고, 겉모습만 이음매 없는 한 덩어리 몸으로 그린다.
+   하루 자리는 X1, 시아 자리는 X2, 모아 자리는 X3가 대신 선다. */
+var XW={haru:1,sia:2,moa:3,teacher:2,doctor:3,x1:1,x2:2,x3:3};
+var XC={body:'#46527f',dark:'#1a2040',seam:'#aab6e2',lite:'#5d6b9e'};
+function catm(pts){var n=pts.length,d='M'+P2(pts[0][0],pts[0][1]);for(var i=0;i<n;i++){var a=pts[(i-1+n)%n],b=pts[i],c=pts[(i+1)%n],e=pts[(i+2)%n];d+=' C'+P2(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6)+' '+P2(c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6)+' '+P2(c[0],c[1]);}return d+'Z';}
+/* 여러 굵기를 매끈하게 잇는 팔다리의 바깥선 */
+function sleeve(P,R){var L=[],Q=[],n=P.length;for(var i=0;i<n;i++){var a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],t=Math.atan2(b[1]-a[1],b[0]-a[0]),x=-Math.sin(t),y=Math.cos(t);L.push([P[i][0]+x*R[i],P[i][1]+y*R[i]]);Q.unshift([P[i][0]-x*R[i],P[i][1]-y*R[i]]);}return catm(L.concat(Q));}
+function fighter(s,o){var p=fpts(o),H=p.H,sil=o.sil,x=XW[o.who]||1,g=el('g',{opacity:o.op==null?1:o.op},s);
+  var B=sil?(o.silc||BC.sil):XC.body,D=sil?B:XC.dark,bk=o.back||[],hide=o.hide||[],fd=o.fd||{},cv=(o.curve||0)*H,lw=Math.max(1.4,H*.045);
+  function shape(d,w){el('path',{d:d,fill:B,stroke:D,'stroke-width':w==null?lw:w,'stroke-linejoin':'round'},g);}
+  function dot(c,r){el('circle',{cx:c[0],cy:c[1],r:r,fill:B},g);}
+  function seam(pts,w){if(sil)return;pth(g,'M'+P2(pts[0][0],pts[0][1])+(pts.length>2?' Q'+P2(pts[1][0],pts[1][1])+' '+P2(pts[2][0],pts[2][1]):' L'+P2(pts[1][0],pts[1][1])),{stroke:XC.seam,w:w||Math.max(.8,H*.022),op:.75});}
+  function arm(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],aw=H*.27;taper(g,L[0],L[1],aw*z[0],aw*z[1],B,sil);taper(g,L[1],L[2],aw*z[1],aw*z[2],B,sil);dot(L[1],aw*z[1]/2-.6);fist(g,L[2],H*.2*z[3],sil?B:XC.lite,D,o.open&&o.open[k]);return;}
+    var hc=md(L[2],L[3],.6);fist(g,hc,H*.155,B,D,o.open&&o.open[k]);
+    shape(sleeve([L[0],md(L[0],L[1],.35),md(L[0],L[1],.75),L[1],md(L[1],L[2],.3),md(L[1],L[2],.75),L[2]],[H*.135,H*.135,H*.112,H*.1,H*.108,H*.085,H*.07]));dot(L[2],H*.066);seam([md(L[0],L[1],.15),L[1],md(L[1],L[2],.9)]);}
+  function leg(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],w=H*.36;taper(g,L[0],L[1],w*z[0],w*z[1],B,sil);taper(g,L[1],L[2],w*z[1],w*z[2],B,sil);dot(L[1],w*z[1]/2-.6);el('ellipse',{cx:L[2][0],cy:L[2][1],rx:H*.2*z[3],ry:H*.3*z[3],fill:sil?B:XC.lite,stroke:D,'stroke-width':lw},g);return;}
+    footShape(g,L[2],H,fd[k]||(k==='ll'?-1:1),B,D);
+    shape(sleeve([L[0],md(L[0],L[1],.25),md(L[0],L[1],.65),L[1],md(L[1],L[2],.28),md(L[1],L[2],.65),L[2]],[H*.24,H*.255,H*.195,H*.145,H*.16,H*.115,H*.082]));dot(L[2],H*.076);seam([md(L[0],L[1],.2),L[1],md(L[1],L[2],.92)]);}
+  /* 리본으로 묶은 옆머리(X1)와 바람 실험용 긴 머리카락 */
+  var windy=o.hf!=null||o.hl!=null,hcol=sil?B:'#2b2f45';
+  if(windy){var hl=(o.hl||1.9)*H,hf=o.hf||0,r=[p.hd[0],p.hd[1]-H*.25],e=pol(r,hl,hf),m=pol(r,hl*.5,hf*.7),q=pol([0,0],H*.3,hf*.7+90);
+    el('path',{d:'M'+P2(r[0]-H*.3,r[1])+' Q'+P2(m[0]-q[0],m[1]-q[1])+' '+P2(e[0]-q[0]*.3,e[1]-q[1]*.3)+' L'+P2(e[0]+q[0]*.3,e[1]+q[1]*.3)+' Q'+P2(m[0]+q[0],m[1]+q[1])+' '+P2(r[0]+H*.3,r[1])+'Z',fill:hcol,stroke:D,'stroke-width':lw,'stroke-linejoin':'round'},g);}
+  bk.forEach(function(k){if(hide.indexOf(k)>=0)return;if(k[1]==='l')leg(k);else arm(k);});
+  ['ll','rl'].forEach(function(k){if(bk.indexOf(k)<0&&hide.indexOf(k)<0)leg(k);});
+  /* 목에서 골반까지 한 번에 이은 몸통 */
+  var n0=md(p.ch,p.nk,.45),ax=[p.pel[0]-p.ch[0],p.pel[1]-p.ch[1]],T=Math.hypot(ax[0],ax[1])||1,dn=[ax[0]/T,ax[1]/T],sx=[(p.sR[0]-p.sL[0]),(p.sR[1]-p.sL[1])],S=Math.hypot(sx[0],sx[1])||1;sx=[sx[0]/S,sx[1]/S];var hx=[p.hR[0]-p.hL[0],p.hR[1]-p.hL[1]],Hh=Math.hypot(hx[0],hx[1])||1;hx=[hx[0]/Hh,hx[1]/Hh];
+  function at(c,u,a,b){return [c[0]+u[0]*a*H+dn[0]*b*H,c[1]+u[1]*a*H+dn[1]*b*H];}
+  var mid=md(p.ch,p.pel,.62),ux=[(sx[0]+hx[0])/2,(sx[1]+hx[1])/2],w0=[mid[0]+cv,mid[1]],rib=md(p.ch,p.pel,.28);rib=[rib[0]+cv*.45,rib[1]];
+  var tor=[at(n0,sx,-.115,0),at(p.sL,sx,.1,-.13),at(p.sL,sx,-.06,-.02),at(p.sL,sx,.03,.26),at(rib,sx,-.52,0),at(w0,ux,-.37,0),at(p.hL,hx,-.18,-.12),at(p.hL,hx,-.23,.2),at(p.pel,hx,-.2,.42),at(p.pel,hx,0,.36),at(p.pel,hx,.2,.42),at(p.hR,hx,.23,.2),at(p.hR,hx,.18,-.12),at(w0,ux,.37,0),at(rib,sx,.52,0),at(p.sR,sx,-.03,.26),at(p.sR,sx,.06,-.02),at(p.sR,sx,-.1,-.13),at(n0,sx,.115,0)];
+  shape(catm(tor));
+  /* 다리와 이어지는 곳의 선을 살로 덮어 한 덩어리로 */
+  ['ll','rl'].forEach(function(k){if(bk.indexOf(k)<0&&hide.indexOf(k)<0&&!(o.wide&&o.wide[k])){var L=p[k];el('path',{d:sleeve([md(p.pel,L[0],.75),L[0],md(L[0],L[1],.14),md(L[0],L[1],.26)],[H*.1,H*.2,H*.215,H*.215]),fill:B},g);}});
+  if(!sil){var cw=[w0[0],w0[1]],nb=at(p.ch,sx,0,.02);seam([nb,[cw[0]+(cw[0]-(nb[0]+p.pel[0])/2),cw[1]],at(p.pel,hx,0,.2)]);seam([at(p.hL,hx,-.1,.02),at(p.pel,hx,0,.3),at(p.hR,hx,.1,.02)]);}
+  ['la','ra'].forEach(function(k){if(bk.indexOf(k)>=0||hide.indexOf(k)>=0)return;arm(k);if(!(o.wide&&o.wide[k])){var L=p[k],i=k==='la'?1:-1;el('path',{d:sleeve([at(L[0],sx,i*.12,.05),L[0],md(L[0],L[1],.18)],[H*.1,H*.115,H*.118]),fill:B},g);}});
+  shape(sleeve([md(p.ch,p.nk,.1),md(p.ch,p.nk,.9),md(p.nk,p.hd,.5)],[H*.13,H*.105,H*.11]),lw*.8);dot(md(p.ch,p.nk,.05),H*.12);
+  /* 머리 */
+  var hg=el('g',{transform:'rotate('+p.ht+' '+p.hd[0]+' '+p.hd[1]+')'},g),c=p.hd,w=H*.78,h=H,lk=(o.look||0)*w*.12,hc2=sil?B:'#39436c';
+  if(x===3)[-1,1].forEach(function(k){poly(hg,[[c[0]+k*w*.12,c[1]-h*.42],[c[0]+k*w*.46,c[1]-h*.72],[c[0]+k*w*.5,c[1]-h*.18]],hc2,D,lw);});
+  el('path',{d:'M'+P2(c[0]-w*.5,c[1]-h*.08)+' C'+P2(c[0]-w*.52,c[1]-h*.68)+' '+P2(c[0]+w*.52,c[1]-h*.68)+' '+P2(c[0]+w*.5,c[1]-h*.08)+' C'+P2(c[0]+w*.49,c[1]+h*.24)+' '+P2(c[0]+w*.2,c[1]+h*.5)+' '+P2(c[0],c[1]+h*.5)+' C'+P2(c[0]-w*.2,c[1]+h*.5)+' '+P2(c[0]-w*.49,c[1]+h*.24)+' '+P2(c[0]-w*.5,c[1]-h*.08)+'Z',fill:hc2,stroke:D,'stroke-width':lw},hg);
+  if(x===1){var bx=c[0]-w*.44,by=c[1]-h*.34;if(!windy)el('path',{d:'M'+P2(bx,by)+' q'+P2(-w*.34,h*.2)+' '+P2(-w*.16,h*.62)+' q'+P2(w*.22,-h*.2)+' '+P2(w*.24,-h*.52)+'Z',fill:hcol,stroke:D,'stroke-width':lw*.8},hg);
+    var pk=sil?B:'#f08bb4';poly(hg,[[bx,by],[bx-w*.24,by-h*.17],[bx-w*.26,by+h*.08]],pk,D,lw*.7);poly(hg,[[bx,by],[bx+w*.12,by-h*.24],[bx+w*.26,by-h*.08]],pk,D,lw*.7);}
+  if(x===2)el('path',{d:'M'+P2(c[0]-w*.56,c[1]-h*.2)+' C'+P2(c[0]-w*.72,c[1]-h*.62)+' '+P2(c[0]+w*.2,c[1]-h*.78)+' '+P2(c[0]+w*.52,c[1]-h*.28)+' Q'+P2(c[0],c[1]-h*.42)+' '+P2(c[0]-w*.56,c[1]-h*.2)+'Z',fill:sil?B:'#26306b',stroke:D,'stroke-width':lw,'stroke-linejoin':'round'},hg);
+  if(!sil){xface(hg,c,w,h,o.face||'calm',lk);
+    if(x===2)[-1,1].forEach(function(k){el('circle',{cx:c[0]+k*w*.21+lk,cy:c[1]+h*.05,r:w*.17,fill:'none',stroke:'#2fd0bd','stroke-width':Math.max(1.2,H*.04)},hg);});
+    if(x===3){var a1=at(p.ch,sx,-.1,.1),a2=at(p.ch,sx,.1,.1);[a1,a2].forEach(function(a){el('circle',{cx:a[0],cy:a[1],r:H*.075,fill:'#f4c542',stroke:D,'stroke-width':lw*.7},g);});}}
+  return p;}
+/* 흰 눈 둘과 작은 입만으로 감정을 보인다 */
+function xface(g,c,w,h,k,dx){var f=FACE[k]||FACE.calm,W='#ffffff',lw=Math.max(1.3,h*.05);[-1,1].forEach(function(q){var x=c[0]+q*w*.21+dx,y=c[1]+h*.05;
+    if(k==='joy'||k==='fun')pth(g,'M'+P2(x-w*.09,y+h*.03)+' Q'+P2(x,y-h*.1)+' '+P2(x+w*.09,y+h*.03),{stroke:W,w:lw*1.3});
+    else el('ellipse',{cx:x,cy:y,rx:w*(k==='surprise'?.095:.075),ry:h*(k==='surprise'?.12:.095),fill:W,transform:'rotate('+(q*f[0]*14)+' '+x+' '+y+')'},g);
+    if(k!=='calm'&&k!=='joy'&&k!=='surprise')ln(g,x-w*.11,y-h*.16-q*f[0]*h*.04,x+w*.11,y-h*.16+q*f[0]*h*.04,{stroke:W,w:lw});});
+  if(k==='calm')return;var my=c[1]+h*.29,mw=w*.13;if(f[2])el('ellipse',{cx:c[0]+dx,cy:my,rx:mw,ry:h*.07*Math.max(.7,f[2]),fill:W},g);else pth(g,'M'+P2(c[0]+dx-mw,my-f[1]*h*.03)+' Q'+P2(c[0]+dx,my+f[1]*h*.06)+' '+P2(c[0]+dx+mw,my-f[1]*h*.03),{stroke:W,w:lw});}
+/* 어두운 몸 위에서도 보이도록 흰 테를 두른 안내선 */
+function lineThru(s,a,b,ext,col,w){var g=Math.atan2(b[1]-a[1],b[0]-a[0]),c=Math.cos(g)*ext,n=Math.sin(g)*ext;ln(s,a[0]-c,a[1]-n,b[0]+c,b[1]+n,{stroke:'#fff',w:(w||4)+3.4,op:.95});ln(s,a[0]-c,a[1]-n,b[0]+c,b[1]+n,{stroke:col,w:w||4,op:1});}
+function comMark(s,p,gy,ok){var c=p.com,q=ok?C.green:C.red;ln(s,c[0],c[1],c[0],gy,{stroke:'#fff',w:5.6});ln(s,c[0],c[1],c[0],gy,{stroke:q,w:2.8,dash:'6 4'});el('circle',{cx:c[0],cy:c[1],r:6.5,fill:'#fff',stroke:q,'stroke-width':3},s);}
+
 /* ===================== 실험 1~6장 ===================== */
 var PW=560,PH=340,GY=316;
 P.p1_1=function(h){panelOf(h,PW,PH,function(s,v){var L=v.w==='L';floor(s,GY);
@@ -212,22 +269,22 @@ P.p3_2=function(h){panelOf(h,PW,PH,function(s,v){floor(s,GY);var hp=v.hip,pt=v.p
   return '옆차기 각 = 다리 '+f2(hp,0)+'° + 골반 '+f2(pt,0)+'° = '+f2(A,0)+'°. 발 높이는 <b>'+f2(ht,0)+'cm</b>('+z+')입니다. '+(ok?'몸통이 반대로 누운 만큼 발이 올라갑니다.':'다리만 45° 넘게 벌리면 골반이 빠진 인형처럼 보입니다. 골반을 함께 기울이세요.');});};
 P.p3_3=function(h){panelOf(h,PW,PH,function(s,v){var m=v.m,cx=150,y0=40;var pal=v.palm==='front';
   function tz(a,b,y,yy,c){poly(s,[[cx-a,y],[cx+a,y],[cx+b,yy],[cx-b,yy]],c);}
-  if(m<0.05){tz(20,20,20,62,BC.box);tz(62,56,72,150,BC.box);tz(30,34,154,176,BC.boxd);tz(40,52,180,226,BC.box);[-1,1].forEach(function(k){poly(s,[[cx+k*66,74],[cx+k*92,74],[cx+k*90,140],[cx+k*68,140]],BC.box);poly(s,[[cx+k*70,146],[cx+k*90,146],[cx+k*86,212],[cx+k*72,212]],BC.box);poly(s,[[cx+k*4,230],[cx+k*48,230],[cx+k*42,310],[cx+k*12,310]],BC.box);});}
-  else{var w=62+m*8,arm=20+m*14,fo=(pal?20:16)+m*(pal?13:8);[-1,1].forEach(function(k){taper(s,[cx+k*(w+6),88],[cx+k*(w+16),146],arm+10,arm,BC.skin);taper(s,[cx+k*(w+16),150],[cx+k*(w+22),214],fo+4,15,BC.skin);taper(s,[cx+k*28,232],[cx+k*32,312],42+m*8,30+m*4,'#fff');});
-    poly(s,[[cx-13,58],[cx+13,58],[cx+16+m*6,66],[cx+w-4,76],[cx+w-2,110],[cx+38,160],[cx+48,200],[cx+50,232],[cx-50,232],[cx-48,200],[cx-38,160],[cx-w+2,110],[cx-w+4,76],[cx-16-m*6,66]],BC.skin);
+  if(m<0.05){/* 상자들이 한 몸 안에 있음을 보이는 바탕 */var gb='#d5dcf0';el('path',{d:catm([[cx-13,52],[cx-22,68],[cx-66,74],[cx-94,96],[cx-93,150],[cx-90,214],[cx-70,214],[cx-66,150],[cx-58,130],[cx-44,166],[cx-52,220],[cx-44,312],[cx-12,312],[cx,236],[cx+12,312],[cx+44,312],[cx+52,220],[cx+44,166],[cx+58,130],[cx+66,150],[cx+70,214],[cx+90,214],[cx+93,150],[cx+94,96],[cx+66,74],[cx+22,68],[cx+13,52]]),fill:gb,stroke:'#9aa8d4','stroke-width':1.6},s);tz(20,20,20,62,BC.box);tz(62,56,72,150,BC.box);tz(30,34,154,176,BC.boxd);tz(40,52,180,226,BC.box);[-1,1].forEach(function(k){poly(s,[[cx+k*66,74],[cx+k*92,74],[cx+k*90,140],[cx+k*68,140]],BC.box);poly(s,[[cx+k*70,146],[cx+k*90,146],[cx+k*86,212],[cx+k*72,212]],BC.box);poly(s,[[cx+k*4,230],[cx+k*48,230],[cx+k*42,310],[cx+k*12,310]],BC.box);});}
+  else{var w=62+m*8,arm=20+m*14,fo=(pal?20:16)+m*(pal?13:8);[-1,1].forEach(function(k){taper(s,[cx+k*(w+6),88],[cx+k*(w+16),146],arm+10,arm,'#8b97c6');taper(s,[cx+k*(w+16),150],[cx+k*(w+22),214],fo+4,15,'#8b97c6');taper(s,[cx+k*28,232],[cx+k*32,312],42+m*8,30+m*4,'#8b97c6');});
+    poly(s,[[cx-13,58],[cx+13,58],[cx+16+m*6,66],[cx+w-4,76],[cx+w-2,110],[cx+38,160],[cx+48,200],[cx+50,232],[cx-50,232],[cx-48,200],[cx-38,160],[cx-w+2,110],[cx-w+4,76],[cx-16-m*6,66]],'#8b97c6');
     pth(s,'M'+P2(cx-w+6,80)+' Q'+P2(cx-w+8,122)+' '+P2(cx-4,120)+' L'+P2(cx-4,84),{stroke:C.purple,w:1.4+m*1.6});pth(s,'M'+P2(cx+w-6,80)+' Q'+P2(cx+w-8,122)+' '+P2(cx+4,120)+' L'+P2(cx+4,84),{stroke:C.purple,w:1.4+m*1.6});
-    ln(s,cx,122,cx,222,{stroke:C.blue,w:1+m*1.6});[140,160,182].forEach(function(y){pth(s,'M'+P2(cx-20,y)+' Q'+P2(cx,y+5)+' '+P2(cx+20,y),{stroke:C.blue,w:0.6+m*1.8});});pth(s,'M'+P2(cx-46,198)+' L'+P2(cx-16,232)+' M'+P2(cx+46,198)+' L'+P2(cx+16,232),{stroke:C.orange,w:1+m*1.4});poly(s,[[cx-52,206],[cx+52,206],[cx+54,234],[cx-54,234]],'#24262c');}
-  el('ellipse',{cx:cx,cy:36,rx:21,ry:26,fill:m<0.05?BC.box:BC.skin,stroke:BC.line,'stroke-width':1.8},s);
+    ln(s,cx,122,cx,222,{stroke:C.blue,w:1+m*1.6});[140,160,182].forEach(function(y){pth(s,'M'+P2(cx-20,y)+' Q'+P2(cx,y+5)+' '+P2(cx+20,y),{stroke:C.blue,w:0.6+m*1.8});});pth(s,'M'+P2(cx-46,198)+' L'+P2(cx-16,232)+' M'+P2(cx+46,198)+' L'+P2(cx+16,232),{stroke:C.orange,w:1+m*1.4});poly(s,[[cx-52,206],[cx+52,206],[cx+54,234],[cx-54,234]],XC.body);}
+  el('ellipse',{cx:cx,cy:36,rx:21,ry:26,fill:m<0.05?BC.box:'#8b97c6',stroke:BC.line,'stroke-width':1.8},s);
   var r=[['승모근','목에서 어깨로 비스듬히'],['대흉근(보라)','가슴 상자를 십자로 나눈 위쪽'],['복직근(파랑)','가슴 아래에서 골반까지'],['삼각근','위팔 길이의 위쪽 40~50%'],['아래팔',pal?'손바닥이 앞: 바깥으로 볼록':'손바닥이 몸쪽: 좁아 보임']];r.forEach(function(q,i){ktxt(s,310,70+i*44,q[0],{size:14,fill:C.ink,weight:'bold'});ktxt(s,310,88+i*44,q[1],{size:12.5});});
   return m<0.05?'상자만 있는 단계입니다. 여기서 자세와 각도를 먼저 확정합니다.':'근육 선명도 '+f2(m*100,0)+'%. '+(m<0.45?'만화풍 도복 차림에는 이 정도면 충분합니다.':m<0.8?'격투 장면의 힘이 보입니다.':'선이 많아 단순한 화풍과는 어울리지 않을 수 있습니다.')+' 관절 자리는 상자 때와 같습니다.';});};
 
-function ovp(s,o){/* 정면 정권: 주먹이 보는 사람 쪽 */fighter(s,{x:o.x,H:o.H||36,gy:o.gy||GY+70,who:o.who||'moa',lean:4,sh:-6,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-16,-8],rl:[20,6],face:'shout',hf:-20,op:1});}
-function armOut(s,a,e,f,w,who,sil){var c=WHO[who||'moa'];taper(s,a,e,w[0],w[1],c.top,sil);taper(s,e,f,w[1],w[2],c.top,sil);fist(s,f,w[3],BC.skin,BC.line);}
-P.p4_1=function(h){panelOf(h,PW,PH,function(s,v){var r=v.reach,D=100;var ke=D/(D-r/2),kf=D/(D-r);ovp(s,{x:140});var a=[168,150];var B=v.block;
-  if(B)armOut(s,a,[200+r*0.35,160+r*0.1],[222+r*0.6,176+r*0.35],[17,15*ke,16*Math.min(ke*1.1,kf),12*kf]);else armOut(s,a,[195+r*0.35,165],[222+r*0.6,182],[17,17,17,13]);
+function ovp(s,o){/* 정면 정권: 주먹이 보는 사람 쪽 */return fighter(s,{x:o.x,H:o.H||36,gy:o.gy||GY+70,who:o.who||'moa',lean:4,sh:-6,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-16,-8],rl:[20,6],face:'shout',hf:-20,op:1});}
+function armOut(s,a,e,f,w,who,sil){var c=WHO[who||'moa'];taper(s,a,e,w[0],w[1],XC.body,sil);taper(s,e,f,w[1],w[2],XC.body,sil);el('circle',{cx:a[0],cy:a[1],r:w[0]/2-1,fill:XC.body},s);el('circle',{cx:e[0],cy:e[1],r:w[1]/2-1,fill:XC.body},s);fist(s,f,w[3],XC.lite,XC.dark);}
+P.p4_1=function(h){panelOf(h,PW,PH,function(s,v){var r=v.reach,D=100;var ke=D/(D-r/2),kf=D/(D-r);var a=ovp(s,{x:140}).sR;var B=v.block;
+  if(B)armOut(s,a,[200+r*0.35,a[1]+10+r*0.1],[228+r*0.6,a[1]+24+r*0.35],[17,15*ke,16*Math.min(ke*1.1,kf),12*kf]);else armOut(s,a,[198+r*0.35,a[1]+12],[228+r*0.6,a[1]+24],[17,17,17,13]);
   bar(s,390,70,100,'팔꿈치의 배율',B?ke:1,1,4,null,f2(B?ke:1,2)+'배');bar(s,390,120,100,'주먹의 배율',B?kf:1,1,4,[1.8,3.2],f2(B?kf:1,2)+'배');okRow(s,390,170,'세 덩어리로 나눔',B);okRow(s,390,196,'주먹이 다가옴(1.8배 이상)',B&&kf>=1.8);
   return B?'카메라까지 100cm, 주먹을 '+f2(r,0)+'cm 내밀면 주먹은 100 ÷ '+f2(D-r,0)+' = <b>'+f2(kf,2)+'배</b>, 팔꿈치는 100 ÷ '+f2(D-r/2,0)+' = '+f2(ke,2)+'배입니다. 위팔·아래팔·주먹의 배율이 따로 커집니다.':'팔을 막대 하나로 보면 굵기가 같아서 옆으로 뻗은 팔처럼 보입니다. "덩어리로 나누기"를 켜 보세요.';});};
-P.p4_2=function(h){panelOf(h,PW,PH,function(s,v){ovp(s,{x:150});var k=v.k,f=[262,186],R=15*k;armOut(s,[176,150],[214,166],f,[18,18+k*3,17+k*6,R]);
+P.p4_2=function(h){panelOf(h,PW,PH,function(s,v){var a0=ovp(s,{x:150}).sR;var k=v.k,f=[268,a0[1]+30],R=15*k;armOut(s,a0,[222,a0[1]+14],f,[18,18+k*3,17+k*6,R]);
   if(v.line&&k>1){[-0.45,0,0.45].forEach(function(q){ln(s,f[0]+q*R,f[1]-R*0.62,f[0]+q*R,f[1]-R*0.05,{w:1.4*k,stroke:BC.line});});el('circle',{cx:f[0],cy:f[1],r:R,fill:'none',stroke:BC.line,'stroke-width':1.8*k},s);}
   var g=clamp(R*0.2,2,20);el('rect',{x:f[0]-R-g,y:f[1]-R-g,width:2*(R+g),height:2*(R+g),fill:'none',stroke:C.orange,'stroke-width':1.8,'stroke-dasharray':'6 4'},s);
   bar(s,390,80,100,'주먹 확대',k,1,4,[1.8,2.8],f2(k,1)+'배');bar(s,390,130,100,'선 굵기',v.line?k:1,1,4,null,f2(v.line?1.8*k:1.8,1)+'px');var t=k<1.4?'소심하다':k<1.8?'조금 아쉽다':k<=2.8?'박력 있다':'주먹만 보인다';ktxt(s,390,180,t,{size:17,fill:k>=1.8&&k<=2.8?C.green:C.orange,weight:'bold'});okRow(s,390,214,'선 굵기가 다른 곳과 같음',!v.line||k<1.3);
@@ -326,12 +383,12 @@ P.p10_1=function(h){var T={pre:['직전','힘을 모은다: 인물의 매력',{l
   if(v.t==='pre')rays(g,200,170,70+(1-e)*60,330,Math.round(10+e*20),'#f3a24b',2.2,0.35+e*0.4);
   if(v.t==='mid')rays(g,250,190,60+(1-e)*60,360,Math.round(12+e*22),'#e8731a',2.6,0.35+e*0.45);
   if(v.t==='post'){pth(g,'M390 40 L40 300',{stroke:'#7d8ea8',w:4+e*18,op:0.45});}
-  if(v.t==='mid'){fighter(g,{x:180,H:42,gy:GY+50,who:'haru',lean:6,sh:-8,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-20,-8],rl:[24,6],face:'shout',hf:-50,hl:2.3});armOut(g,[212,146],[236,170],[262,196],[20,30,40,44],'haru');}
+  if(v.t==='mid'){var pm=fighter(g,{x:180,H:42,gy:GY+50,who:'haru',lean:6,sh:-8,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-20,-8],rl:[24,6],face:'shout',hf:-50,hl:2.3});armOut(g,pm.sR,[236,170],[262,196],[20,30,40,44],'haru');}
   else{var o={x:200,H:40,gy:GY,who:'haru',hf:v.t==='pre'?30:-8,face:v.t==='pre'?'shout':'calm'};for(var k in q[2])o[k]=q[2][k];var p=fighter(g,o);if(v.t==='pre'){var hh=p.ra[3];el('circle',{cx:hh[0],cy:hh[1],r:16+e*14,fill:'#ffd36b',opacity:0.6},g);}}
   frame(s,20,12,370,316,{fill:'none',w:2.4});ktxt(s,408,70,q[0],{size:21,fill:C.navy,weight:'bold'});wtxt(s,408,100,q[1],10,20,{size:13});var cover=v.t==='mid'?0.3+e*0.5:v.t==='pre'?0.15+e*0.5:0.05+e*0.25;bar(s,408,190,90,'효과의 양',cover,0,1,{pre:[0.2,0.5],mid:[0.5,0.8],post:[0.05,0.18]}[v.t],f2(cover*100,0)+'%');
   return '<b>'+q[0]+'</b> — '+{pre:'얼굴과 자세가 효과에 묻히지 않아 인물을 돋보이게 하기 좋습니다.',mid:'주먹이 앞으로 나오고 효과도 가장 큽니다. 그리기 어려운 만큼 인상이 강합니다.',post:'효과를 거의 지우고 조용히 둡니다. 끝난 뒤의 침묵이 힘을 말해 줍니다.'}[v.t]+' 그리다가 순간을 바꾸면 어중간해지니 처음에 하나를 고릅니다.';});};
 P.p10_2=function(h){panelOf(h,PW,PH,function(s,v){el('rect',{x:20,y:12,width:370,height:316,fill:'#ffffff'},s);var g=clipTo(s,20,12,370,316);var F={fist:[262,200],face:[178,98],corner:[60,60]}[v.at];rays(g,F[0],F[1],34+(1-v.d)*70,420,Math.round(12+v.n),'#5c7fc4',v.th,0.55);
-  fighter(g,{x:175,H:42,gy:GY+50,who:'haru',lean:6,sh:-8,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-20,-8],rl:[24,6],face:'shout',hf:-50,hl:2.3});armOut(g,[207,146],[232,172],[262,200],[20,28,36,38],'haru');frame(s,20,12,370,316,{fill:'none',w:2.4});el('circle',{cx:F[0],cy:F[1],r:9,fill:'none',stroke:C.red,'stroke-width':3},s);
+  var pm=fighter(g,{x:175,H:42,gy:GY+50,who:'haru',lean:6,sh:-8,hp:6,la:[-40,-150],ra:[10,4],back:['ra'],hide:['ra'],ll:[-20,-8],rl:[24,6],face:'shout',hf:-50,hl:2.3});armOut(g,pm.sR,[232,172],[262,200],[20,28,36,38],'haru');frame(s,20,12,370,316,{fill:'none',w:2.4});el('circle',{cx:F[0],cy:F[1],r:9,fill:'none',stroke:C.red,'stroke-width':3},s);
   var ink=clamp((12+v.n)*v.th*2/360*1.0,0,1);bar(s,408,80,90,'선이 덮은 각',ink,0,1,[0.2,0.5],f2(ink*100,0)+'%');ktxt(s,408,126,'시선이 가는 곳',{size:12.5});ktxt(s,408,150,{fist:'주먹',face:'얼굴',corner:'빈 구석'}[v.at],{size:19,fill:v.at==='corner'?C.red:C.green,weight:'bold'});okRow(s,404,190,'선의 양이 알맞다',ink>=0.2&&ink<=0.5);
   return '선 '+(12+v.n)+'개 × 벌어진 각 '+f2(v.th*2,1)+'° = '+f2((12+v.n)*v.th*2,0)+'°, 한 바퀴 360°의 <b>'+f2(ink*100,0)+'%</b>입니다. '+(v.at==='corner'?'선이 빈 구석으로 모여 시선도 그리로 갑니다. 모이는 점을 주먹이나 얼굴로 옮기세요.':'선이 모이는 <b>'+{fist:'주먹',face:'얼굴'}[v.at]+'</b>에 시선이 꽂힙니다.')+(ink>0.5?' 선이 너무 많아 인물이 묻힙니다.':'');});};
 P.p10_3=function(h){panelOf(h,PW,PH,function(s,v){var b=v.b,m=v.m;var gr=Math.round(255*(1-b));var bgc='rgb('+Math.round(gr*0.97)+','+gr+','+Math.min(255,gr+18)+')';el('rect',{x:20,y:12,width:370,height:316,fill:bgc},s);var g=clipTo(s,20,12,370,316);
@@ -421,7 +478,7 @@ function workshop(){var S=document.getElementById('workshop');if(!S)return;var t
     board(S.querySelector('.board'),[['채운 조각',n+' / 7',n===7],['어긋난 곳',W.length+'개',W.length===0],['시끄러운 필살기',hit.loud?'완성':'아직',!!hit.loud],['조용한 필살기',hit.quiet?'완성':'아직',!!hit.quiet]]);
     var s=sv(S,'.g2',360,320,'문장대로 그린 견본');var dark=o.fx==='dark';if(dark){el('rect',{x:0,y:0,width:360,height:320,fill:'#252a3a'},s);[90,122,150].forEach(function(r,i){el('ellipse',{cx:180,cy:170,rx:r,ry:r,fill:'none',stroke:'#dfe8ff','stroke-width':2,opacity:0.6,'stroke-dasharray':(120+i*50)+' 70'},s);});}
     var fc=o.pers==='fist'?[262,200]:[250,150];if(o.fx==='focus')rays(s,fc[0],fc[1],50,400,24,'#f3a24b',2.2,0.6);var a=XE.quiet.tilt===o.tilt?[-3,3]:o.tilt==='contra'?[-8,8]:[0,0];var P0={x:170,H:o.pers==='fist'?40:36,gy:o.pers==='fist'?350:300,who:'haru',sh:a[0],hp:a[1],lean:o.weight==='step'?10:0,la:[-34,-150],ra:[12,6],ll:o.weight==='step'?[-30,-12]:[-4,-3],rl:o.weight==='step'?[28,6]:[4,3],hf:o.flow==='back'?-55:o.flow==='same'?60:0,face:o.flow==='back'?'shout':o.flow==='same'?'joy':'calm'};
-    if(o.time==='mid'&&o.pers!=='fist')P0.ra=[70,86];if(o.time==='pre')P0.ra=[-40,60];if(o.pers==='fist'&&o.time==='mid'){P0.back=['ra'];P0.hide=['ra'];}var p=fighter(s,P0);if(P0.hide)armOut(s,p.sR,[lerp(p.sR[0],262,0.4),lerp(p.sR[1],200,0.45)],[258,196],[18,26,34,36],'haru');if(o.pers==='huge')fist(s,[200,170],120,BC.skin,BC.line);if(o.fx==='cover')for(var i=0;i<9;i++)pth(s,'M'+(20+i*40)+' 0 l-20 '+(80+i*9)+' l24 0 l-30 '+(130-i*6),{stroke:'#f2c230',w:8});
+    if(o.time==='mid'&&o.pers!=='fist')P0.ra=[70,86];if(o.time==='pre')P0.ra=[-40,60];if(o.pers==='fist'&&o.time==='mid'){P0.back=['ra'];P0.hide=['ra'];}var p=fighter(s,P0);if(P0.hide)armOut(s,p.sR,[lerp(p.sR[0],262,0.4),lerp(p.sR[1],200,0.45)],[258,196],[18,26,34,36],'haru');if(o.pers==='huge')fist(s,[200,170],120,XC.lite,XC.dark);if(o.fx==='cover')for(var i=0;i<9;i++)pth(s,'M'+(20+i*40)+' 0 l-20 '+(80+i*9)+' l24 0 l-30 '+(130-i*6),{stroke:'#f2c230',w:8});
     if(touched)missions(S.querySelector('.missions'),[!!hit.loud,!!hit.quiet,full&&!!hit.loud&&!!hit.quiet],true);
     say(S.querySelector('.talk'),[['doctor','e10','박사',W.length?W[0]:n<7?'아직 비어 있는 조각: '+XK.filter(function(k){return !o[k];}).map(function(k){return XN[k];}).join(', '):'빠진 조각도, 어긋난 조각도 없다. 이대로 그림 도구에 넣어 보자.'],['jupanbot','e16','주판봇','효과를 화면 가득 넣으면 이기는 거 아닌가요?'],['haru','e10','조수 하루',g==='loud'?'이번 주문은 크게 외치는 필살기예요.':'이번 주문은 아무 말도 하지 않는 필살기예요.']]);}
   wire(S,upd);upd();}
