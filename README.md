@@ -20,6 +20,7 @@
 - 그림 상세 화면 `part2/img/*.html` 91쪽과 모아 보기 `part2/gallery.html`: 한 장을 열 가지로 나눠 읽고 A·B를 다섯 항목으로 견줍니다. 측정 `analyze_part2.py` → `analysis_part2.json`, 보고 적은 값 `cards_part2.py`, 쪽 만들기 `details.py`
 - 1부도 같습니다. 상세 화면 `img/*.html` 86쪽과 모아 보기 `gallery.html`(실패 그림과 고친 그림도 견줌): 측정 `analyze_part2.py <모델> assets/img 1` → `analysis_part1.json`, 보고 적은 값 `cards_part1.py`, 쪽 만들기 `details1.py`(build2.py가 함께 부름), 점검 `check_details.py`
 - 1부 겹쳐 보기 `cast.html`(도복, 12장면). 2부는 1부와 짝이 되는 두 자료실을 둡니다. 구도 구조도 `part2/poses.html`(카메라·자리를 바꿔 보는 30단계)과 구도 겹쳐 보기 `part2/cast.html`(식구 그림, 겹치지 않은 것과 겹친 것). 30단계는 2부 전체 흐름 1~9장을 따릅니다: 장면 `comp30.py`, 자세 `js_poses2.js`, 그리기와 구도 선 `js_comp.js`, 화면 조작 `js_compview.js` → `make_comp.py`(자료, `part2/comp/`) → `requests_comp.py`(요청문 58장) → `page_cast2.py`(두 페이지, `build2.py`가 부름) → `check_comp.py`. 9단계는 먼저 받은 그림(`cast2.py`, `part2/cast/`), 21단계는 `part2/comp/`의 58장(`s1_3_all.webp` 꼴)을 씁니다
+- 2부 목차의 움직이는 썸네일: `python3 build/make_thumbs.py [gallery|poses|cast]` → `assets/thumb/`(움직임 `.webp`, 멈춘 그림 `_still.webp`)
 - 그림 요청 `make_requests2.py` → `docs/gpt_jobs/jobs_part2.jsonl` · 검산과 미션 판정 `check_part2.py`
 - 스킨십·포옹·키스 장면의 상대역은 [AI 손님 방명록](https://github.com/adminmrobo/ahn_boat_reviewer_lab)의 남성 손님 넷이 대역으로 맡습니다: 탕(하루) · 니시우치 미키(시아) · 박상현(모아) · 조준서(작화선생)
 - 실험 속 인물은 `make_sprites.py`·`make_camframes.py`로 미리 그려 `part2/sp`, `part2/cam`에 둡니다.
