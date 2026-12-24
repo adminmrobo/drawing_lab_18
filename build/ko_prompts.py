@@ -138,6 +138,17 @@ FIX = {
  "q4_1": (OLDBG, "배경: 창틀 너머는 아무것도 없는 밝은 흰색."),
  "q6_1": (OLDBG, "배경: 아무것도 없는 밝은 흰색."),
 }
+# 고쳐 적은 결과 {키: (제목, 새로 적은 말, 결과, 바로잡혔는지)}
+FIXED = {
+ "q6_2": ("한 사람만 나오게", "화면에는 한 사람만 있다", "셋이던 X3이 한 사람이 되었습니다. 이름은 그대로 두고 사람 수만 더 적었습니다. 가슴 위로 담으라는 말도 더 잘 지켜졌습니다.", True),
+ "q4_3": ("눈만 담기게", "눈썹에서 코끝까지만 담고 입은 보이지 않는다", "맨 위 그림이 코끝에서 잘려 눈이 훨씬 커졌습니다. 눈, 주먹, 온몸의 크기 차이도 또렷해졌습니다. 앞머리는 여전히 함께 담겼습니다.", True),
+ "q2_1": ("머리가 꼭대기에 오게", "주먹은 위로 들되 귀 높이를 넘지 않는다", "주먹이 얼굴 옆으로 내려와 머리가 꼭대기인 삼각형이 되었습니다.", True),
+ "q1_3": ("가까운 순서와 지평선", "지평선은 하나이고 가슴 높이를 지난다. 왼쪽부터 가까운 순서로 서고 발끝까지 보인다", "세 사람이 가까운 순서로 섰고 발끝도 보입니다. 두 줄이던 지평선도 하나가 되었습니다. 그러나 지평선은 가슴이 아니라 여전히 허리께를 지납니다.", False),
+ "q1_1": ("배경 비우기 · 올려다보기", "배경: 아무것도 없는 밝은 흰색", "하늘과 운동장이 사라졌습니다. 낮은 카메라와 큰 다리는 그대로입니다. 발밑 그림자도 함께 사라져 조금 떠 보입니다.", True),
+ "q3_3": ("배경 비우기 · 달리기", "배경: 아무것도 없는 밝은 흰색", "나무와 길이 사라져 앞의 빈 곳이 더 시원하게 열렸습니다.", True),
+ "q4_1": ("배경 비우기 · 창틀 너머", "배경: 창틀 너머는 아무것도 없는 밝은 흰색", "마당이 사라지고 어둡고 흐린 창틀만 남았습니다. 가로 창살이 하나 늘어 무릎 앞을 지납니다.", True),
+ "q6_1": ("배경 비우기 · 방어 자세", "배경: 아무것도 없는 밝은 흰색", "하늘색 빗금이 사라졌습니다. 자세와 담은 범위는 거의 같습니다.", True),
+}
 def ko_fix(k):
     a, b = FIX[k]; t = ko_a(k); assert t.count(a) == 1, (k, t.count(a)); return t.replace(a, b)
 def box(k, ab):
@@ -146,8 +157,10 @@ def box(k, ab):
     pre = "../" if k[0] == "q" else ""
     note = f"이 문장으로 만들어 보았습니다. 같은 점: {n[0]} 다른 점: {n[1]}" if n else "이 한글판으로는 아직 그림을 만들어 보지 않았습니다. 이 페이지의 그림은 영어 문장으로 만들었습니다."
     pic = f'<figure class="kofig"><img src="{pre}assets/img/ko_{k}.webp" alt="한글 문장으로 만든 그림 — {E(D[k]["alt"])}" loading="lazy" decoding="async"><figcaption>한글 문장으로 만든 결과</figcaption></figure>' if n else ""
+    fx = k in FIXED and ab == "a"
+    if fx: note = f"처음 문장에서 한 곳을 고쳐 다시 만들었습니다. 새로 적은 말: '{FIXED[k][1]}'. 결과: {FIXED[k][2]}"; pic = pic.replace(f"/ko_{k}.webp", f"/kofix_{k}.webp").replace("한글 문장으로 만든 결과", "고쳐 적은 한글 문장으로 만든 결과")
     if ab == "b" and KO[k][1] == "NEW": note = "참고 그림을 붙이지 않고 새 대화에서 넣습니다. " + note
-    return f'<details class="kop"><summary>한글 프롬프트 보기</summary><pre>{E(ko_a(k) if ab == "a" else ko_b(k))}</pre><button type="button" class="btn copy">복사하기</button><p class="hint">{E(note)} <a href="{pre}ko_en.html">한글 프롬프트 결과 모아 보기 →</a></p>{pic}</details>'
+    return f'<details class="kop"><summary>한글 프롬프트 보기</summary><pre>{E(ko_fix(k) if fx else ko_a(k) if ab == "a" else ko_b(k))}</pre><button type="button" class="btn copy">복사하기</button><p class="hint">{E(note)} <a href="{pre}ko_en.html">한글 프롬프트 결과 모아 보기 →</a></p>{pic}</details>'
 assert set(KO) == set(STEP), set(KO) ^ set(STEP)
 if __name__ == "__main__":
     from PIL import Image
