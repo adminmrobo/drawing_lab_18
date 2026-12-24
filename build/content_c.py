@@ -29,7 +29,7 @@ P9 = PART(9, "action", "액션 — 다 뻗은 순간보다 뻗는 도중", "액�
   ["앞쪽 공간이 55%를 넘으면 달려 나갈 자리가 생깁니다(예시).", "얼굴 앞의 기둥 하나가 그림 전체를 멈추게 합니다.", "배경의 세로선을 비스듬히 바꾸면 같은 자세도 더 빨라 보입니다."],
   ("시아 — 화면 오른쪽에서 넓게 비운 왼쪽으로 달려 나가고 배경의 빛줄기가 비스듬한 장면", ["sia"], "Sia placed at the right third of a wide frame, dashing toward the large empty space on the left, diagonal window light streaks on the wall following her direction, nothing in front of her face", W),
   ("AI가 달리는 인물 앞에 나무를 그려 넣었습니다. 어떻게 막을까요?", "'clear open space in front of her, no objects between her and the left edge'처럼 빈 곳을 적습니다. 이미 나온 그림은 나무만 칠해 지우면 됩니다."),
-  "일부러 막는 연출도 있습니다. 쫓기는 장면이나 벽에 몰린 장면에서는 앞을 막아 답답함을 만듭니다.",
+  "이 장의 그림은 왼쪽으로 달립니다. 원리는 방향과 상관없이 같습니다. 2부 3장에서는 한국 만화처럼 왼쪽에서 오른쪽으로 읽을 때 나아가는 장면을 오른쪽으로 두는 까닭을 배웁니다. 일부러 막는 연출도 있습니다. 쫓기는 장면이나 벽에 몰린 장면에서는 앞을 막아 답답함을 만듭니다.",
   ("오른쪽으로 달리는 인물은 화면의 어디에 두면 좋을까요?", ["왼쪽에 두고 오른쪽을 비운다", "오른쪽 끝에 붙인다", "기둥 바로 뒤에 둔다"], 0, "가는 쪽을 넓게 비웁니다.", "시아가 왼쪽으로 달릴 때는 오른쪽에 섰습니다."),
   B=("B — 앞길 막기", "시아 — 달려가는 얼굴 바로 앞에 굵은 기둥이 선 장면", "a thick vertical pillar stands directly in front of her face, blocking the way, vertical lines in the background", ["A의 앞쪽 공간이 절반보다 넓은가", "B에서 부딪힐 것 같은 느낌이 드나", "시아의 자세는 두 그림이 비슷한가"])),
  ST(9, 3, "맞은 쪽은 일부러 무너뜨린다", "균형이 무너져야 상대의 힘이 보입니다", "일부러 불안정하게", "볼링핀",

@@ -23,7 +23,7 @@ SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
 E = html.escape
 PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
 KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
-FOOT_LINKS = [("index.html", "첫 화면"), ("part1.html", "1부 목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
+FOOT_LINKS = [("index.html", "첫 화면"), ("part1.html", "1부 목차"), ("summary.html", "요약표와 수업 안내")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
 
 def footer(pre=""):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
@@ -263,6 +263,15 @@ from boss import BOSS
 KNAME = {"haru": "하루", "sia": "시아", "moa": "모아", "teacher": "작화선생", "doctor": "박사"}
 def resbox(t):
     return f'<p style="background:#fff7ec;border-left:4px solid var(--orange);padding:8px 12px;border-radius:6px">{E(t)}</p>' if t else ""
+GUIDE = """<details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th><th>내 그림에 쓸 때</th></tr></thead><tbody>
+<tr><td>Illustration, …</td><td>그림의 모양. wide는 가로, vertical은 세로</td><td>원하는 비율로 바꿉니다</td></tr>
+<tr><td>Art style: …</td><td>화풍. 선, 색 칠하는 방법, 몸의 비율</td><td>좋아하는 화풍의 특징을 적습니다</td></tr>
+<tr><td>Match the attached …</td><td>붙인 참고 그림과 얼굴·머리·옷을 똑같이</td><td>그대로 둡니다</td></tr>
+<tr><td>Character: …</td><td>누구인가. 머리 모양, 눈 색, 옷</td><td>내 캐릭터의 고정값으로 바꿉니다</td></tr>
+<tr><td><b>Scene: …</b></td><td><b>이 장에서 배운 자세나 구도가 들어 있는 줄</b></td><td><b>A와 B를 견줄 때 여기를 먼저 봅니다</b></td></tr>
+<tr><td>… background</td><td>배경</td><td>장면에 맞게 바꿉니다</td></tr>
+<tr><td>All … are adults …</td><td>어른의 얼굴과 몸 비율, 그림의 수위</td><td>나이만 내 캐릭터에 맞춥니다</td></tr>
+<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 프롬프트를 우리말로 적어도 되지만, 이 페이지의 그림은 영어로 만들었습니다.</p></details>"""
 def make_section(P):
     ts = [s for s in P["steps"] if s["B"]]
     if not ts:
@@ -271,7 +280,7 @@ def make_section(P):
     out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p>이 장에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
 <ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
-<p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>"""
+<p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>""" + GUIDE
     for i, s in enumerate(ts, 1):
         bt, balt, ben, chk = s["B"]; A = PROMPTS[s["key"]]; ar = A["ar"]; bk = s["key"] + "_b"
         att = " · ".join(KNAME[w] + " 기준 그림" for w in s["A"][1] if w in KNAME)
@@ -508,14 +517,14 @@ def build_practice():
 <section id="wrap"><div class="wrap"><h2>마무리 — 내 캐릭터의 첫 경기</h2>
 <div class="box"><p>네 작업대가 묻는 것은 같습니다. <b>이 사람은 지금 무엇을 하고 있고, 다음 순간에는 어떻게 될까?</b> 그 답이 그림에서 읽히면 좋은 포즈입니다.</p>
 <p><b>실제 그림으로 이어 가기</b> — ① 문장 공방에서 만든 주문서를 복사해 그림 생성 AI에 넣습니다. ② 하루 대신 내 캐릭터의 고정값과 기준 그림을 넣습니다. ③ 나온 그림을 검게 칠해 실루엣을 봅니다. ④ 12장의 다섯 줄로 점검하고, 처음 걸린 줄 하나만 고칩니다.</p>
-<p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 실제 무술 동작을 가르치는 것이 아니니 따라 하지 마세요.</p></div>
+<p class="hint">주의할 점: 판정 기준은 원리를 보이기 위한 예시입니다. 돌진 주문은 왼쪽으로 달리지만, 오른쪽이어도 원리는 같습니다(좌우만 뒤집습니다). 실제 무술 동작을 가르치는 것이 아니니 따라 하지 마세요.</p></div>
 <div class="next"><a href="{pre}12_failure_lab.html">← 12장 실패 실험실</a><a href="{pre}part2/index.html">2부 구도와 프롬프트로 →</a></div></div></section>
 """
     s += kg_block("practice_index", ["practice/index.html"]) + footer(pre)
     open(os.path.join(ROOT, "practice", "index.html"), "w").write(s)
 
 if __name__ == "__main__":
-    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_boss.js", "js_tail.js"]
+    JS = ["js_base.js", "js_practice_util.js", "js_tools.js", "js_fig.js", "js_panels1.js", "js_panels2.js", "js_practice.js", "js_boss.js", "js_tail.js", "js_fit.js"]
     os.makedirs(os.path.join(ROOT, "practice"), exist_ok=True)
     open(os.path.join(ROOT, "assets", "panels.js"), "w").write("\n".join(open(os.path.join(ROOT, "build", f)).read() for f in JS))
     build_index()

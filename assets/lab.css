@@ -366,3 +366,10 @@ nav.top .i18n-pick select{max-width:34vw}
 #cv .ctrl{display:flex;flex-wrap:wrap;gap:8px 14px}#cv .cambox .ctrl{display:grid!important;grid-template-columns:1fr 1fr}#cv .cambox label{display:block;font-size:14.5px}#cv .cambox input{display:block;width:100%}#cv .cambox h4{margin:8px 0 4px}
 .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.thumbcard{display:block;border:2px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;color:var(--text);text-decoration:none;transition:border-color .2s,box-shadow .2s}.thumbcard:hover,.thumbcard:focus-visible{border-color:var(--teal);box-shadow:0 6px 20px rgba(20,50,80,.14)}.thumbcard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--rule)}.thumbcard span{display:block;padding:12px 16px 16px;font-size:15px;line-height:1.7}.thumbcard b{display:block;font-size:19px;color:var(--teal);margin-bottom:2px}
 @media (max-width:860px){.thumbs{grid-template-columns:minmax(0,1fr)}}
+
+/* 조절 막대의 지금 값 · 본문 바로 가기 · 휴대폰 단추 */
+.panel output.rv{min-width:2.6em;font-weight:700;font-size:14px;color:var(--navy);font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:0;z-index:99;background:#fff;color:var(--navy);padding:10px 16px;border:2px solid var(--navy);border-radius:0 0 8px 0}.skip:focus{left:0}
+#main:focus{outline:none}.howto{margin:14px 0}.howto td:first-child{white-space:normal}
+@media (max-width:600px){.panel input[type=range]{flex:1 1 120px;width:auto;min-width:0}.panel button,.btn,.panel select{min-height:38px}.panel .ctrl label:has(input[type=range]){width:100%}}
+@media print{.skip{display:none!important}}

@@ -13,8 +13,10 @@
 <link rel="stylesheet" href="assets/lab.css">
 </head>
 <body data-root="">
+<a class="skip" href="#main">본문 바로 가기</a>
 <div id="prog"></div>
 <nav class="top"><div class="row"><a class="logo" href="index.html">구조 먼저 그리기 <i>· 포즈·격투 편</i></a><div class="links"><a href="#s1">1단계</a><a href="#s2">2단계</a><a href="#s3">3단계</a><a href="#make">직접 만들기</a><a href="#judge">대련</a><a href="#sum">정리</a><a href="02_s_curve.html">다음 →</a></div></div></nav>
+<div id="main" tabindex="-1"></div>
 <div class="cover"><div class="frame" data-img="cover_01"><img class="art" src="assets/img/cover_01.webp" alt="격투장의 첫 문 · 겨눔 자세의 하루와 굳어 버린 모아, 문 뒤에서 엿보는 몬스터 주판봇" width="1600" height="900" fetchpriority="high" decoding="async"></div></div>
 <header class="hero"><div class="wrap"><span class="kicker">1관 버티는 몸 · 1장 · 모델 하루</span><h1>콘트라포스토 — 골반과 어깨를 반대로</h1><p class="lead">연구소 지하에 격투장이 열렸습니다. 문은 네 개, 문마다 몬스터가 지킵니다. 식구끼리 대련하며 포즈의 원리를 익히고, 그 원리로 몬스터를 이겨야 다음 문이 열립니다. 첫 대련은 하루와 모아. 그런데 긴장한 모아가 차렷 자세로 굳었습니다. 몬스터 주판봇의 저주일까요?</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-23 · v1.0</p></div></header>
@@ -79,7 +81,15 @@
 <section class="room" id="make"><div class="wrap"><div class="roomno">1장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p>이 장에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
 <ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
-<p class="hint" style="margin-top:8px">참고 그림 내려받기: <a href="assets/refs/haru_anime_base.png" download>haru_anime_base</a> · <a href="assets/refs/sia_anime_base.png" download>sia_anime_base</a> · <a href="assets/refs/moa_anime_base.png" download>moa_anime_base</a> · <a href="assets/refs/teacher_sheet.png" download>teacher_sheet</a> · <a href="assets/refs/doctor_full.png" download>doctor_full</a> · <a href="assets/refs/fruitfly_sprites_6.png" download>fruitfly_sprites_6</a> · <a href="assets/refs/jupanbot_ref_genspark_v0.png" download>jupanbot_ref_genspark_v0</a> · <a href="assets/refs/pixel_style_ref_prev_cover.png" download>pixel_style_ref_prev_cover</a> · <a href="assets/img/ref_haru_fight.webp" download>하루 대회 의상</a> · <a href="assets/img/ref_sia_fight.webp" download>시아 대회 의상</a> · <a href="assets/img/ref_moa_fight.webp" download>모아 대회 의상</a> · <a href="assets/img/ref_teacher_fight.webp" download>작화선생 대회 의상</a> · <a href="assets/img/ref_doctor_fight.webp" download>박사 대회 의상</a></p></div><div class="failcard" id="make1"><h3>실습 1 · 무게를 실은 쪽 골반이 올라간다</h3><p>연결된 원리: <a href="#s1">1단계로 가기</a></p>
+<p class="hint" style="margin-top:8px">참고 그림 내려받기: <a href="assets/refs/haru_anime_base.png" download>haru_anime_base</a> · <a href="assets/refs/sia_anime_base.png" download>sia_anime_base</a> · <a href="assets/refs/moa_anime_base.png" download>moa_anime_base</a> · <a href="assets/refs/teacher_sheet.png" download>teacher_sheet</a> · <a href="assets/refs/doctor_full.png" download>doctor_full</a> · <a href="assets/refs/fruitfly_sprites_6.png" download>fruitfly_sprites_6</a> · <a href="assets/refs/jupanbot_ref_genspark_v0.png" download>jupanbot_ref_genspark_v0</a> · <a href="assets/refs/pixel_style_ref_prev_cover.png" download>pixel_style_ref_prev_cover</a> · <a href="assets/img/ref_haru_fight.webp" download>하루 대회 의상</a> · <a href="assets/img/ref_sia_fight.webp" download>시아 대회 의상</a> · <a href="assets/img/ref_moa_fight.webp" download>모아 대회 의상</a> · <a href="assets/img/ref_teacher_fight.webp" download>작화선생 대회 의상</a> · <a href="assets/img/ref_doctor_fight.webp" download>박사 대회 의상</a></p></div><details class="code howto"><summary>영어 프롬프트가 낯설다면 — 줄마다 무엇을 적었나</summary><div class="tbl"><table><thead><tr><th>줄의 첫머리</th><th>우리말로 하면</th><th>내 그림에 쓸 때</th></tr></thead><tbody>
+<tr><td>Illustration, …</td><td>그림의 모양. wide는 가로, vertical은 세로</td><td>원하는 비율로 바꿉니다</td></tr>
+<tr><td>Art style: …</td><td>화풍. 선, 색 칠하는 방법, 몸의 비율</td><td>좋아하는 화풍의 특징을 적습니다</td></tr>
+<tr><td>Match the attached …</td><td>붙인 참고 그림과 얼굴·머리·옷을 똑같이</td><td>그대로 둡니다</td></tr>
+<tr><td>Character: …</td><td>누구인가. 머리 모양, 눈 색, 옷</td><td>내 캐릭터의 고정값으로 바꿉니다</td></tr>
+<tr><td><b>Scene: …</b></td><td><b>이 장에서 배운 자세나 구도가 들어 있는 줄</b></td><td><b>A와 B를 견줄 때 여기를 먼저 봅니다</b></td></tr>
+<tr><td>… background</td><td>배경</td><td>장면에 맞게 바꿉니다</td></tr>
+<tr><td>All … are adults …</td><td>어른의 얼굴과 몸 비율, 그림의 수위</td><td>나이만 내 캐릭터에 맞춥니다</td></tr>
+<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 프롬프트를 우리말로 적어도 되지만, 이 페이지의 그림은 영어로 만들었습니다.</p></details><div class="failcard" id="make1"><h3>실습 1 · 무게를 실은 쪽 골반이 올라간다</h3><p>연결된 원리: <a href="#s1">1단계로 가기</a></p>
 <div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: 하루 기준 그림</p><pre>Illustration, vertical 2:3.
 Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading, natural adult proportions.
 Match the attached reference images exactly (face, hair, colors, accessories, tournament outfit).
@@ -130,7 +140,7 @@ Not resembling any real person or famous character; no text, letters, numbers or
 <p>등장인물은 모두 성인입니다(하루·시아·모아는 20대, 작화선생은 30대 후반, 박사는 성인 남성). 이 편의 격투는 보호 장갑과 매트를 갖춘 친선 스포츠로, 다치거나 피가 나는 장면은 그리지 않습니다. 실제 무술을 가르치는 글이 아니니 따라 하지 마세요. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
 <p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-23 · v1.0</p>
-<p><a href="index.html">첫 화면</a> · <a href="part1.html">1부 목차</a> · <a href="01_contrapposto.html">1장</a> · <a href="02_s_curve.html">2장</a> · <a href="03_joints.html">3장</a> · <a href="04_overpers.html">4장</a> · <a href="05_silhouette.html">5장</a> · <a href="06_balance.html">6장</a> · <a href="07_hair_cloth.html">7장</a> · <a href="08_emotion.html">8장</a> · <a href="09_action.html">9장</a> · <a href="10_special.html">10장</a> · <a href="11_magic.html">11장</a> · <a href="12_failure_lab.html">12장</a> · <a href="practice/index.html">13장 실전 연습장</a> · <a href="part2/index.html">2부 구도와 프롬프트</a> · <a href="gallery.html">그림 모아 보기</a> · <a href="https://github.com/adminmrobo/drawing_lab_18">저장소</a></p>
+<p><a href="index.html">첫 화면</a> · <a href="part1.html">1부 목차</a> · <a href="summary.html">요약표와 수업 안내</a> · <a href="01_contrapposto.html">1장</a> · <a href="02_s_curve.html">2장</a> · <a href="03_joints.html">3장</a> · <a href="04_overpers.html">4장</a> · <a href="05_silhouette.html">5장</a> · <a href="06_balance.html">6장</a> · <a href="07_hair_cloth.html">7장</a> · <a href="08_emotion.html">8장</a> · <a href="09_action.html">9장</a> · <a href="10_special.html">10장</a> · <a href="11_magic.html">11장</a> · <a href="12_failure_lab.html">12장</a> · <a href="practice/index.html">13장 실전 연습장</a> · <a href="part2/index.html">2부 구도와 프롬프트</a> · <a href="gallery.html">그림 모아 보기</a> · <a href="https://github.com/adminmrobo/drawing_lab_18">저장소</a></p>
 </div></footer>
 <script src="assets/panels.js"></script>
 </body></html>

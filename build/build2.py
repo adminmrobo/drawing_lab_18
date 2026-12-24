@@ -22,7 +22,7 @@ def T(l): return talk(l, pre)
 def nav(links): return f'<nav class="top"><div class="row"><a class="logo" href="index.html">2부 <i>· 구도와 프롬프트</i></a><div class="links">' + "".join(f'<a href="{h}">{E(t)}</a>' for h, t in links) + '</div></div></nav>\n'
 def foot():
     refs = "".join(f"<tr><td>[{i+1}]</td><td>{E(r['author'])} ({r['year']}). {E(r['title'])}</td><td>{E(r['note'])}</td></tr>" for i, r in enumerate(REFS2))
-    links = " · ".join([f'<a href="{pre}index.html">첫 화면</a>', f'<a href="{pre}part1.html">1부 포즈·격투</a>', '<a href="index.html">2부 목차</a>'] + [f'<a href="{FN(P)}">{P["no"]}장</a>' for P in CHS] + ['<a href="practice.html">10장 연습장</a>', '<a href="gallery.html">그림 모아 보기</a>', '<a href="poses.html">구도 구조도</a>', '<a href="cast.html">구도 겹쳐 보기</a>', f'<a href="{pre}poses.html">1부 포즈 구조도</a>', f'<a href="{REPO}">저장소</a>'])
+    links = " · ".join([f'<a href="{pre}index.html">첫 화면</a>', f'<a href="{pre}part1.html">1부 포즈·격투</a>', '<a href="index.html">2부 목차</a>', f'<a href="{pre}summary.html">요약표와 수업 안내</a>'] + [f'<a href="{FN(P)}">{P["no"]}장</a>' for P in CHS] + ['<a href="practice.html">10장 연습장</a>', '<a href="gallery.html">그림 모아 보기</a>', '<a href="poses.html">구도 구조도</a>', '<a href="cast.html">구도 겹쳐 보기</a>', f'<a href="{pre}poses.html">1부 포즈 구조도</a>', f'<a href="{REPO}">저장소</a>'])
     return f"""<footer><div class="wrap"><h3>출처·참고</h3><div class="tbl"><table><thead><tr><th>#</th><th>자료</th><th>어디에 썼나</th></tr></thead><tbody>{refs}</tbody></table></div>
 <h3>예시값·설명용 숫자</h3><p>{E(NOTE2)}</p>
 <p>등장인물은 모두 성인입니다(하루·시아·모아와 X1·X2·X3는 20대, 작화선생은 30대 후반, 박사는 성인 남성, 대역 배우 네 명은 22~39세). 9장의 포옹과 키스는 드라마 촬영 장면입니다. X1·X2·X3의 타이즈와 네 모델의 운동복은 몸의 방향을 잘 보려고 입는 연구용 차림입니다. 그림의 수위는 이 프로젝트의 공통 수위 기준을 따르고, 다른 작품의 캐릭터를 닮은 그림은 만들지 않습니다.</p>
@@ -71,7 +71,7 @@ def make(P):
     ts = [s for s in P["steps"] if s["B"]]
     dl = " · ".join(f'<a href="{pre}assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in ["x123_suit.png"] + REFS_DL)
     o = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">2부 {P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
-<div class="box"><p><b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 한 가지만 바꾼 비교용입니다.</p><ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol><p class="hint" style="margin-top:8px">참고 그림 내려받기: {dl}</p></div>"""
+<div class="box"><p><b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 한 가지만 바꾼 비교용입니다.</p><ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol><p class="hint" style="margin-top:8px">참고 그림 내려받기: {dl}</p></div>""" + B.GUIDE
     for i, s in enumerate(ts, 1):
         bt, balt, ben, chk = s["B"]; k = s["key"]; A = PR[k]
         att = " · ".join(KO[w] + " 기준 그림" for w in ex(s["A"][1]) if w in KO)
@@ -156,6 +156,8 @@ if __name__ == "__main__":
     import details1; details1.run(write)
     import page_cast2; page_cast2.build(write, nav, foot, CHS)
     import page_home; page_home.build(write, KGN)
+    import page_summary; page_summary.build(write)
+    import finish; finish.run()
     mp = os.path.join(ROOT, "cover_manifest.json"); m = json.load(open(mp))
     m["images"].update({k: dict(page=v["page"], part=v["part"], alt=B.ALT.get(k, v["alt"]), ready=B.has_img(k)) for k, v in PR.items() if not k.startswith("ref_")})
     m["images"].update({k: dict(page="index.html", part=v["part"], alt=B.ALT.get(k, v["alt"]), ready=B.has_img(k)) for k, v in page_home.JOBS.items()})

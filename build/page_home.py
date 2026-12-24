@@ -60,25 +60,25 @@ def build(write, KGN):
 <p class="lead">연구실 지하 격투장에 문이 네 개 있습니다. 몬스터 주판봇과 초파리가 그 문을 지킵니다. 식구들은 대련하며 자세의 원리를 익히고, 그 원리로 문을 하나씩 엽니다. 대회가 끝나자 이번에는 화보집 주문이 들어옵니다.</p>
 <div class="go"><a href="part1.html">1부 보기 · 포즈와 격투</a><a href="part2/index.html">2부 보기 · 구도와 프롬프트</a></div>
 <h2 style="font-size:20px;margin:22px 0 6px">처음 오신 분께 — 세 줄 요약</h2><ul><li><b>무엇을</b>: 1부에서 몸을, 2부에서 화면을 배우고 그림 AI에 건네는 문장으로 옮깁니다.</li><li><b>왜 알아야 하나</b>: 어디가 어색한지 알아야 그곳만 골라 고칠 수 있습니다.</li><li><b>어디에 쓰나</b>: 캐릭터 그림, 만화의 큰 장면, 포스터, AI 그림 고르기에 씁니다.</li></ul>
-<p class="muted" style="margin-top:12px">그림 실력이나 코드를 몰라도 됩니다. 한 편에 두 시간 반쯤 걸리고, 어느 편을 먼저 봐도 됩니다.</p>
+<p class="muted" style="margin-top:12px">그림 실력이나 코드를 몰라도 됩니다. 한 편에 두 시간 반쯤 걸리고, 어느 편을 먼저 봐도 됩니다. 배운 것만 모아 보거나 수업에 쓰려면 <a href="summary.html">요약표와 수업 안내</a>로 가세요.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a></p></div></div></div></header>
 <section id="films"><div class="wrap"><h2>두 편과 특집 한 편</h2><div class="two">
 {poster("poster_part1", "part1.html", "1부 · 본편", "포즈·격투 편", "다치게 하지 않는다. 포즈로 겨룬다.", "열두 장과 연습장 · 두 시간 반")}
 {poster("poster_part2", "part2/index.html", "2부 · 촬영 현장", "구도·프롬프트 편", "대회는 끝났다. 이제 카메라가 돈다.", "아홉 장과 연습장 · 두 시간 반")}
 {poster("poster_special", "part2/09_close_up.html", "2부 · 특집 촬영", "거리가 0이 되는 순간", "손끝, 포옹, 키스. 화면은 얼마나 다가갈까.", "2부 9장")}</div></div></section>
 <section id="players"><div class="wrap"><h2>1부 출연 — 매트 위의 다섯 사람과 몬스터</h2><p class="muted">포스터를 누르면 그 인물이 원리를 보여 주는 장으로 갑니다.</p><div class="six">
-{poster("poster_haru", "01_contrapposto.html", "실험조수", "하루", "차렷 자세부터 버린다", "1장 콘트라포스토")}
-{poster("poster_sia", "02_s_curve.html", "인턴", "시아", "말 대신 곡선으로 답한다", "2장 S자")}
-{poster("poster_moa", "04_overpers.html", "인턴", "모아", "주먹은 가까울수록 크다", "4장 과장 원근")}
-{poster("poster_teacher", "05_silhouette.html", "그림 스승", "작화선생", "그림자만 보아도 알게 한다", "5장 실루엣")}
-{poster("poster_doctor", "03_joints.html", "연구실 책임자", "박사", "관절은 거짓말을 못 한다", "3장 관절과 근육")}
-{poster("poster_monsters", "12_failure_lab.html#boss", "몬스터", "주판봇과 초파리", "문을 열고 싶다면 이겨 보라", "12장 마지막 전투")}</div></div></section>
+{poster("poster_haru", "01_contrapposto.html", "실험조수", "하루", "차렷 자세부터 버린다", "1부 1장 콘트라포스토")}
+{poster("poster_sia", "02_s_curve.html", "인턴", "시아", "말 대신 곡선으로 답한다", "1부 2장 S자")}
+{poster("poster_moa", "04_overpers.html", "인턴", "모아", "주먹은 가까울수록 크다", "1부 4장 과장 원근")}
+{poster("poster_teacher", "05_silhouette.html", "그림 스승", "작화선생", "그림자만 보아도 알게 한다", "1부 5장 실루엣")}
+{poster("poster_doctor", "03_joints.html", "연구실 책임자", "박사", "관절은 거짓말을 못 한다", "1부 3장 관절과 근육")}
+{poster("poster_monsters", "12_failure_lab.html#boss", "몬스터", "주판봇과 초파리", "문을 열고 싶다면 이겨 보라", "1부 12장 마지막 전투")}</div></div></section>
 <section id="players2"><div class="wrap"><h2>2부 출연 — 카메라 앞과 뒤</h2><p class="muted">특집 촬영의 네 쌍과 대역 모델, 촬영팀입니다. 하루, 시아, 모아, 작화선생의 상대역은 대역 배우가 맡습니다.</p><div class="six">
-{poster("poster_haru_tang", "part2/09_close_up.html#s2", "용사와 용병", "하루 · 탕", "두 모양이 하나가 된다", "9장 2단계 포옹")}
-{poster("poster_sia_miki", "part2/09_close_up.html#s3", "그림자 검사와 방랑 시인", "시아 · 미키", "눈이 그치기 전에", "9장 3단계 키스의 세 순간")}
-{poster("poster_moa_sanghyun", "part2/09_close_up.html#s4", "치유사와 기사", "모아 · 상현", "가까울수록 고개를 든다", "9장 4단계 눈높이")}
-{poster("poster_teacher_junseo", "part2/09_close_up.html#s3", "마법사와 사냥꾼", "작화선생 · 준서", "해가 지면 윤곽만 남는다", "9장 3단계 키스의 세 순간")}
-{poster("poster_x123", "part2/01_camera.html", "대역 모델", "X1 · X2 · X3", "카메라가 움직이면 이야기가 바뀐다", "1장 카메라")}
+{poster("poster_haru_tang", "part2/09_close_up.html#s2", "용사와 용병", "하루 · 탕", "두 모양이 하나가 된다", "2부 9장 2단계 포옹")}
+{poster("poster_sia_miki", "part2/09_close_up.html#s3", "그림자 검사와 방랑 시인", "시아 · 미키", "눈이 그치기 전에", "2부 9장 3단계 키스의 세 순간")}
+{poster("poster_moa_sanghyun", "part2/09_close_up.html#s4", "치유사와 기사", "모아 · 상현", "가까울수록 고개를 든다", "2부 9장 4단계 눈높이")}
+{poster("poster_teacher_junseo", "part2/09_close_up.html#s3", "마법사와 사냥꾼", "작화선생 · 준서", "해가 지면 윤곽만 남는다", "2부 9장 3단계 키스의 세 순간")}
+{poster("poster_x123", "part2/01_camera.html", "대역 모델", "X1 · X2 · X3", "카메라가 움직이면 이야기가 바뀐다", "2부 1장 카메라")}
 {poster("poster_crew", "part2/index.html#cast", "촬영팀", "박사 · 주판봇 · 초파리", "감독, 촬영, 편집", "2부 등장인물")}</div></div></section>
 <section id="trailer" class="trail"><div class="wrap"><h2>예고편 — 자료실 여섯 곳</h2><h3>1부 · 몸</h3><div class="thumbs">
 {tcard("poses.html", "p1_poses", "발차기와 뛰어오르기 같은 자세를 인형과 뼈대가 이어서 보여 주는 움직이는 그림", "포즈 구조도", "자세 28개를 돌려 보고 문장으로 옮깁니다.")}{tcard("cast.html", "p1_cast", "식구들의 그림 위로 세로선이 지나가며 뼈대가 겹쳐지는 움직이는 그림", "겹쳐 보기", "식구들의 그림에 뼈대를 겹쳐 봅니다.")}{tcard("gallery.html", "p1_gallery", A1, "그림 모아 보기", "그림 86장을 열 가지로 나눠 읽습니다.")}</div>
@@ -100,7 +100,7 @@ def build(write, KGN):
     s = s.replace('펼치기</summary></div>\n', '펼치기</summary>' + B.kg_block("index", sorted({x[4] for x in B.KG})) + '</details></div>\n')
     s += f"""<footer><div class="wrap"><p>캐릭터 이름·설정·그림은 저작권자 안상선의 허락 없이 사용할 수 없습니다. 캐릭터 그림: <a href="{CHARREPO}">fruitfly-lab-expressions</a>.</p>
 <p>글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · 2026-12-24 · v1.0</p>
-<p><a href="part1.html">1부 목차</a> · <a href="part2/index.html">2부 목차</a> · <a href="practice/index.html">1부 연습장</a> · <a href="part2/practice.html">2부 연습장</a> · <a href="{REPO}">저장소</a></p></div></footer>
+<p><a href="summary.html">요약표와 수업 안내</a> · <a href="part1.html">1부 목차</a> · <a href="part2/index.html">2부 목차</a> · <a href="practice/index.html">1부 연습장</a> · <a href="part2/practice.html">2부 연습장</a> · <a href="{REPO}">저장소</a></p></div></footer>
 <script src="assets/panels.js"></script></body></html>
 """
     write("index.html", s); print("built home, posters", sum(has_img(k) for k in JOBS), "/", len(JOBS))

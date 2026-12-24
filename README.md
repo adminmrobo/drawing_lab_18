@@ -10,6 +10,10 @@
 - 빌드 `build/page_home.py`(`build2.py`가 마지막에 부름) · 포스터 16장(1부·2부) 요청문 `build/requests_poster.py` → `docs/gpt_jobs/jobs_poster.jsonl`
 - `assets/img/poster_*.webp`가 있으면 새 포스터를, 없으면 이미 있는 그림을 잘라 씁니다. 제목과 크레딧은 그림이 아니라 페이지에 적습니다.
 
+- 요약표와 수업 안내 `summary.html`(`build/page_summary.py`): 각 장의 정리 표 모음, 15주 수업과 두 시간 특강 예시
+- 휴대폰 실험 화면 `build/js_fit.js`: 그림 옆 글자 단을 아래로 내리고 조절 막대에 지금 값을 적습니다
+- 페르소나 검사 기록 `docs/persona_review.md`
+
 ## 1부 포즈·격투
 | 관 | 장 |
 |---|---|
