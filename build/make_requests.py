@@ -64,7 +64,7 @@ for k, t in (("botm", "몬스터 주판봇"), ("flym", "몬스터 초파리"), (
     add(f"ref_{k}", "(참고용)", "몬스터 설정 시트", f"{t} — 설정 시트", f"Monster design sheet, wide 16:9.\nArt style: high-quality anime illustration, clean confident lineart, two-tone cel shading.\nCharacter: {CH[k]}.\nKeep the recognizable design of the attached reference; only the size, armor and mood are new.\nLayout: the same monster shown twice on a plain white background: front view and three-quarter action pose.\nFriendly game monster for a teaching page: no blood, no gore, no real weapons.\nNot resembling any famous character; no text, letters, numbers or logos in the image.", (["out:ref_botm", "out:ref_flym"] if k == "boss" else ["refs/" + r for r in MON[k]]), "16/9")
 def cover(key, page, part, alt, who, en):
     add(key, page, part, alt, f"Website top cover illustration, wide 16:9.\n{PIX}\n{who_lines(who)}\nScene: {en.rstrip('.')}.\nComposition: every face and hand inside the central safe area (12% margin left and right, 10% top, 18% bottom).\n{base(who)}", rf(who, True), "16/9")
-cover("cover_index", "index.html", "목차 표지", "네 개의 문과 몬스터 · 하루·시아·모아·작화선생·박사와 맞은편의 몬스터 주판봇·초파리", ["haru", "sia", "moa", "teacher", "doctor", "botm", "flym"],
+cover("cover_index", "part1.html", "목차 표지", "네 개의 문과 몬스터 · 하루·시아·모아·작화선생·박사와 맞은편의 몬스터 주판봇·초파리", ["haru", "sia", "moa", "teacher", "doctor", "botm", "flym"],
       "A bright underground laboratory arena with four big round gates: on the left Haru, Sia, Moa, the Drawing Teacher and the Professor stand as a hero party on the blue mat, each in a different dynamic fighting pose; on the right the two playful boss monsters AbaBot and the Fruit Fly loom over them")
 for P in PARTS:
     f, n = P["file"], P["no"]

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 페이지 빌드.
-python3 build/build.py 로 index.html, 01~12 페이지, practice/index.html 을 다시 만든다.
+python3 build/build.py 로 part1.html(1부 목차), 01~12 페이지, practice/index.html 을 다시 만든다.
 그림 파일(assets/img/{키}.webp)이 있으면 넣고, 없으면 '그림 준비 중' 자리만 둔다."""
 import json, os, html, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -23,7 +23,7 @@ SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
 E = html.escape
 PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
 KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
-FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
+FOOT_LINKS = [("index.html", "첫 화면"), ("part1.html", "1부 목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
 
 def footer(pre=""):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
@@ -322,15 +322,15 @@ def build_part(P):
 
 
 for _i, _P in enumerate(PARTS):
-    _P["prev"] = ("index.html", "← 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}장 {PARTS[_i - 1]['short']}")
+    _P["prev"] = ("part1.html", "← 1부 목차") if _i == 0 else (PARTS[_i - 1]["file"], f"← {PARTS[_i - 1]['no']}장 {PARTS[_i - 1]['short']}")
     _P["next"] = ("practice/index.html", "13장 실전 연습장 →") if _i == len(PARTS) - 1 else (PARTS[_i + 1]["file"], f"{PARTS[_i + 1]['no']}장 {PARTS[_i + 1]['short']} →")
 
 BRACKET = [("개막 대련", "하루 27 : 19 모아", "하루 4강", 1), ("1회전 1경기", "시아 26 : 23 모아", "시아 4강", 2), ("1회전 2경기", "작화선생 27 : 24 박사", "작화선생 4강", 3), ("패자부활전", "모아 27 : 23 박사", "모아 4강", 4), ("그림자 대결(번외)", "작화선생 28 : 25 하루", "기록만", 5), ("준결승 1경기", "하루 28 : 27 작화선생", "하루 결승", 6), ("준결승 2경기", "시아 28 : 26 모아", "시아 결승", 7), ("3·4위전", "모아 28 : 27 작화선생", "모아 3위", 8), ("결승 1라운드", "하루 25 : 26 시아", "시아 1점 앞섬", 9), ("결승 2라운드", "하루 28 : 26 시아", "합계 53 : 52, 하루 우승", 10), ("마지막 훈련", "시아·모아 28 : 28 작화선생·박사", "무승부", 11)]
 def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
     d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
-    s = head(t, d, "og_index.jpg", "index.html")
-    s += nav([("#tools", "자료실"), ("#parts", "1부"), ("part2/index.html", "2부 구도"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("gallery.html", "그림 모아 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s = head(t, d, "og_index.jpg", "part1.html")
+    s += nav([("index.html", "첫 화면"), ("#tools", "자료실"), ("#parts", "1부"), ("part2/index.html", "2부 구도"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("gallery.html", "그림 모아 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
@@ -361,8 +361,8 @@ def build_index():
 <p>책과 다르게 적은 곳도 있습니다. 책은 몸에서 머리가 가장 무겁다고 설명하지만, 이 페이지에서는 몸통이 절반쯤이고 머리는 8% 안팎이라는 생체역학 자료(Winter 2009)를 따랐습니다. 무게중심 실험도 이 비율로 계산합니다.</p>
 <p>실험 인형은 페이지 안에서 직접 계산해 그립니다. 그림은 페이지에 실린 프롬프트로 GPT에서 만들었습니다(2026-12-23). 요청과 다르게 나온 그림은 설명에 그대로 적었습니다.</p></div></section>
 """
-    s += kg_block("index", list(PG.values())) + footer()
-    open(os.path.join(ROOT, "index.html"), "w").write(s)
+    s += kg_block("part1", list(PG.values())) + footer()
+    open(os.path.join(ROOT, "part1.html"), "w").write(s)
 
 from cast import WHO, XWHO
 LABSEC = '<section id="labsec"><div class="wrap"><h2>프롬프트 분해 — 네 덩어리로 나누고 다시 합치기</h2>\n<div class="box"><b>쉽게 말하면</b> — "멋진 격투 장면"이라고 한 번에 말하면 무엇이 잘못됐는지 알 수 없습니다. 자세, 구도, 화풍과 느낌, 세부로 나눠 적으면 마음에 안 드는 한 곳만 고칠 수 있습니다. 위에서 자세와 카메라를 바꾸면 아래 문장도 함께 바뀌고, 아래에서 표정·머리카락·땀·빛을 고르면 위의 인물에게 나타납니다.</div>\n<div id="lab"></div>\n<div class="limit"><b>주의할 점</b> — 위 인물은 자세와 앵글, 표정, 머리카락 방향, 땀, 빛의 방향만 보여 줍니다. 화풍, 배경, 어깨, 옷 주름은 문장으로만 나가므로 만든 그림에서 확인하세요. 그림 AI는 각도 숫자를 정확히 지키지 못합니다. 자세와 카메라는 참고 그림으로, 화풍과 세부는 문장으로 맡기는 편이 낫습니다.</div>\n<h3 id="parts">정밀함을 만드는 요소 14가지</h3><p>왼쪽은 그림에서 어디를 볼지, 오른쪽은 흐릿한 말을 눈에 보이는 말로 바꾼 예입니다.</p>\n<div class="tbl"><table class="parts"><thead><tr><th>덩어리</th><th>요소</th><th>눈으로 볼 곳</th><th>정하는 값</th><th>흐릿한 말</th><th>보이는 말로</th></tr></thead><tbody><tr><td>① 자세</td><td><b>두 기울기</b></td><td>어깨선과 골반선</td><td>기울기(°)와 방향</td><td><span class="weak">dynamic pose</span></td><td><code>hips tilted, shoulders tilted the opposite way</code></td></tr><tr><td>① 자세</td><td><b>굽힘</b></td><td>팔꿈치와 무릎</td><td>굽힌 각도</td><td><span class="weak">bent arms</span></td><td><code>right elbow sharply bent, left elbow almost straight</code></td></tr><tr><td>① 자세</td><td><b>무게</b></td><td>몸의 중심선과 발</td><td>발 안 / 발 밖 / 공중</td><td><span class="weak">balanced</span></td><td><code>her weight falls outside her feet</code></td></tr><tr><td>② 구도</td><td><b>카메라 자리</b></td><td>바닥 격자와 턱 밑</td><td>옆 회전·위아래(°)·거리</td><td><span class="weak">cool angle</span></td><td><code>low angle looking up from near the floor, wide-angle lens</code></td></tr><tr><td>② 구도</td><td><b>담는 범위와 자리</b></td><td>머리 위 여백, 잘린 곳</td><td>전신~얼굴, 왼쪽·가운데·오른쪽</td><td><span class="weak">good composition</span></td><td><code>framed from the knees up, placed on the left third</code></td></tr><tr><td>② 구도</td><td><b>구도 틀</b></td><td>큰 모양과 빈 곳</td><td>삼각형·원·대각선·삼등분·여백·겹침·액자</td><td><span class="weak">dynamic layout</span></td><td><code>diagonal composition, the body crosses the frame from corner to corner</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>선과 그림자</b></td><td>선 굵기, 그림자의 경계</td><td>선 종류, 그림자 단계</td><td><span class="weak">anime style</span></td><td><code>clean lineart, flat two-tone cel shading, crisp shadow edges</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>느낌</b></td><td>색의 양과 대비</td><td>채도·대비·빈 곳</td><td><span class="weak">emotional</span></td><td><code>muted colors, strong contrast, one small bright accent</code></td></tr><tr><td>③ 화풍·느낌</td><td><b>빛</b></td><td>밝은 가장자리와 그림자 쪽</td><td>빛의 방향·색·세기</td><td><span class="weak">beautiful lighting</span></td><td><code>low warm light from behind, a bright rim along the hair</code></td></tr><tr><td>④ 세부</td><td><b>표정</b></td><td>눈썹·눈꺼풀·입·턱</td><td>부위마다 움직임, 세기</td><td><span class="weak">angry face</span></td><td><code>brows drawn together, upper eyelids lowered, lips pressed firmly</code></td></tr><tr><td>④ 세부</td><td><b>머리카락</b></td><td>뿌리와 끝의 방향 차이</td><td>방향·세기·덩어리 수</td><td><span class="weak">flowing hair</span></td><td><code>streaming to the left, tips lag behind the roots, three large locks</code></td></tr><tr><td>④ 세부</td><td><b>땀</b></td><td>관자놀이, 턱, 머리끝</td><td>개수·자리·튀는 방향</td><td><span class="weak">sweating</span></td><td><code>one clear drop sliding down the temple with a tiny highlight</code></td></tr><tr><td>④ 세부</td><td><b>옷 주름</b></td><td>굽힌 안쪽, 당겨진 두 점 사이</td><td>자리·종류·크기 순서</td><td><span class="weak">realistic clothes</span></td><td><code>compressed folds at the inner elbow, pulled folds from belt to armpit</code></td></tr><tr><td>④ 세부</td><td><b>잔움직임</b></td><td>발밑, 가장 빠른 손발</td><td>먼지·선·번짐의 자리</td><td><span class="weak">motion effect</span></td><td><code>motion blur only on the fastest fist, the face perfectly sharp</code></td></tr></tbody></table></div></div></section>\n'
@@ -418,7 +418,7 @@ def build_poses():
 <h3>뼈대의 색</h3><p>빨강·주황은 인물의 왼팔, 노랑은 오른팔, 파랑은 왼다리, 보라는 오른다리, 초록은 몸통, 회색은 목입니다. 앞모습에서는 인물의 왼쪽이 화면 오른쪽에 옵니다.</p>
 <p>관절점 전체: <a href="assets/pose/poses.json" download>poses.json</a> ({len(POSES)}개 자세, 2차원·3차원)</p>
 <div class="limit"><b>주의할 점</b> — 받은 그림에서 관절을 자동으로 뽑아 보니 헐렁한 도복 바지 때문에 무릎을 자주 잘못 짚었습니다. 그래서 이 구조도는 사람이 잡은 자세입니다. 손가락과 어깨뼈의 움직임은 단순하게 줄였습니다. X1~X3의 키와 뼈 길이는 비교하기 쉽게 모두 같게 두었습니다.</div>
-<div class="next"><a href="index.html">← 목차</a><a href="01_contrapposto.html">1장 콘트라포스토 →</a></div></div></section>
+<div class="next"><a href="part1.html">← 1부 목차</a><a href="01_contrapposto.html">1장 콘트라포스토 →</a></div></div></section>
 <script type="application/json" id="pv-data">{data}</script>
 """
     s += footer().replace("</body>", '<script src="assets/pose3d.js"></script></body>')
@@ -468,7 +468,7 @@ def build_cast():
 {body}</div></section>
 <section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람과 X1~X3의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 솔기 선이 몸의 방향을 어떻게 따라가는지 봅니다.</li></ol></div>
 <div class="limit"><b>주의할 점</b> — X1~X3는 컴퓨터가 뼈대 위에 바로 그린 입체 인물이고, 네 사람은 인형을 참고 그림으로 주고 AI로 그렸습니다. 네 사람에게 겹친 뼈대는 인형의 뼈대라서 손끝이나 무릎이 조금씩 벗어난 곳이 있습니다. 10번 장면처럼 많이 가려진 자세는 특히 그렇습니다.</div>
-<div class="next"><a href="poses.html">← 포즈 구조도</a><a href="index.html">목차 →</a></div></div></section>
+<div class="next"><a href="poses.html">← 포즈 구조도</a><a href="part1.html">1부 목차 →</a></div></div></section>
 <script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
 """
     open(os.path.join(ROOT, "cast.html"), "w").write(s + footer())

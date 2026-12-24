@@ -4,7 +4,7 @@
  "version": "v1.0",
  "images": {
   "cover_index": {
-   "page": "index.html",
+   "page": "part1.html",
    "part": "목차 표지",
    "alt": "네 개의 문과 몬스터 · 하루·시아·모아·작화선생·박사와 맞은편의 몬스터 주판봇·초파리",
    "ready": true
@@ -1502,6 +1502,60 @@
    "part": "2부 연습장 표지",
    "alt": "완성된 화보집을 펼쳐 든 식구들과 빈 쪽을 가리키는 주판봇",
    "ready": true
+  },
+  "poster_main": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "네 개의 문과 두 몬스터 앞에 삼각형으로 선 하루·시아·모아·작화선생·박사",
+   "ready": false
+  },
+  "poster_part1": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "열리는 문 앞으로 뛰어드는 하루와 시아, 문을 가득 채운 몬스터 주판봇",
+   "ready": false
+  },
+  "poster_part2": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "주판봇의 카메라 앞에서 자세를 잡은 하루와 모아, 빈 액자를 든 초파리",
+   "ready": false
+  },
+  "poster_haru": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "연보라 문빛 앞에서 방어 자세를 잡은 하루",
+   "ready": false
+  },
+  "poster_sia": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "긴 머리와 허리띠로 큰 곡선을 그리며 도는 시아",
+   "ready": false
+  },
+  "poster_moa": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "화면 앞으로 주먹을 크게 내지르는 모아",
+   "ready": false
+  },
+  "poster_teacher": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "붓 자국 같은 빛을 두르고 낮게 선 작화선생",
+   "ready": false
+  },
+  "poster_doctor": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "주먹을 가슴 앞에 올리고 차분히 선 박사",
+   "ready": false
+  },
+  "poster_monsters": {
+   "page": "index.html",
+   "part": "첫 화면 포스터",
+   "alt": "붉은 문빛 앞에 등을 맞댄 몬스터 주판봇과 초파리",
+   "ready": false
   }
  }
 }
