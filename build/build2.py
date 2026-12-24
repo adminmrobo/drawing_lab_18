@@ -152,6 +152,7 @@ if __name__ == "__main__":
     shutil.copy(os.path.join(ROOT, "build", "js_part2.js"), os.path.join(ROOT, "assets", "part2.js"))
     index(); [chapter(P) for P in CHS]; practice()
     import details; details.run(write, nav, foot)
+    import details1; details1.run(write)
     mp = os.path.join(ROOT, "cover_manifest.json"); m = json.load(open(mp))
     m["images"].update({k: dict(page=v["page"], part=v["part"], alt=B.ALT.get(k, v["alt"]), ready=B.has_img(k)) for k, v in PR.items() if not k.startswith("ref_")})
     json.dump(m, open(mp, "w"), ensure_ascii=False, indent=1); print("built part2", len(CHS) + 2, "pages")

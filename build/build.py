@@ -2,7 +2,7 @@
 """구조 먼저 그리기 연구실 18 · 포즈·격투 편 — 페이지 빌드.
 python3 build/build.py 로 index.html, 01~12 페이지, practice/index.html 을 다시 만든다.
 그림 파일(assets/img/{키}.webp)이 있으면 넣고, 없으면 '그림 준비 중' 자리만 둔다."""
-import json, os, html, sys
+import json, os, html, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from make_requests import PARTS, PROMPTS
 from img_notes import ALT, RESULT
@@ -23,7 +23,7 @@ SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
 E = html.escape
 PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
 KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
-FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트")]
+FOOT_LINKS = [("index.html", "목차")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
 
 def footer(pre=""):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
@@ -61,6 +61,8 @@ def art(key, alt, ar="16/9", cap=None, pre="", cls=""):
             cap = ALT[key]
         alt = ALT[key]
     cap_html = f"<figcaption>{E(cap)}</figcaption>" if cap else ""
+    if re.match(r"(b\d+_\d|match_\d|boss_\d|f\d_)", key) and has_img(key):  # 1부 그림 상세 화면(details1.py)
+        cap_html = f'<figcaption>{E(cap) if cap else ""} <a class="dlink" href="{pre}img/{key}.html">구조 분해 보기 →</a></figcaption>'
     if has_img(key):
         return f'<figure class="art {cls}" data-img="{key}"><img src="{pre}assets/img/{key}.webp" alt="{E(alt)}" width="{img_wh(key)[0]}" height="{img_wh(key)[1]}" loading="lazy" decoding="async">{cap_html}</figure>'
     return (f'<figure class="art {cls}" data-img="{key}"><div class="ph-art" style="--ar:{ar}" role="img" aria-label="{E(alt)}">'
@@ -328,7 +330,7 @@ def build_index():
     t = f"{SERIES} — 콘트라포스토에서 필살기와 마법까지"
     d = "연구소 식구끼리 대련하고 관마다 몬스터와 싸우며 콘트라포스토, S자, 관절, 과장 원근, 실루엣, 무게중심, 머리와 옷, 감정, 액션, 필살기, 마법 포즈를 움직이는 인형으로 실험합니다."
     s = head(t, d, "og_index.jpg", "index.html")
-    s += nav([("#parts", "1부"), ("part2/index.html", "2부 구도"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
+    s += nav([("#parts", "1부"), ("part2/index.html", "2부 구도"), ("poses.html", "포즈 구조도"), ("cast.html", "겹쳐 보기"), ("gallery.html", "그림 모아 보기"), ("#bracket", "대진표"), ("#map", "전체 흐름"), ("#cast", "등장인물"), ("#source", "원리와 출처")])
     s += cover("cover_index", PROMPTS["cover_index"]["alt"], [("haru", "e24"), ("sia", "e13"), ("moa", "e19"), ("teacher", "e15"), ("doctor", "e16"), ("fruitfly", "e08"), ("jupanbot", "e01")])
     cards = ""
     for P in PARTS:
@@ -345,7 +347,7 @@ def build_index():
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 장에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="books"><div class="wrap"><h2>두 부로 나눠 읽기</h2><div class="cards"><a class="card" href="#parts">{face("haru", "e24")}<span class="n">1부 · 열두 장과 연습장</span><h3>포즈·격투</h3><p>몸을 배웁니다. 기울기, 관절, 무게, 감정, 액션을 대련과 몬스터 전투로 익힙니다. 지금 이 페이지입니다.</p></a><a class="card" href="part2/index.html">{face("x1", "e01")}<span class="n">2부 · 아홉 장과 연습장</span><h3>구도와 프롬프트</h3><p>화면을 배웁니다. 카메라, 자리, 겹침, 담는 범위를 실험하고 자세·구도·화풍·세부 네 덩어리의 문장으로 옮깁니다.</p></a></div></div></section>
 <section id="parts"><div class="wrap"><h2>1부 편 목록 — 네 관, 열두 장, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
-<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 앵글을 정하면 그 장면의 문장이 자세·구도·화풍과 느낌·세부로 나뉘어 나옵니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">뼈대와 겹쳐 보기 →</a></p></div></div></div></div></section>
+<section><div class="wrap"><div class="posebox"><h4>자료실 — 포즈 구조도</h4><div class="poserow"><img src="assets/pose/kick.webp" alt="옆차기 입체 인형" width="600" height="800" loading="lazy"><img src="assets/pose/kick_skel.png" alt="옆차기 뼈대" width="600" height="800" loading="lazy"><div><p>여성 실측 비율로 만든 인형과 관절점 뼈대로 주요 자세 {len(POSES)}개를 봅니다. 앵글을 정하면 그 장면의 문장이 자세·구도·화풍과 느낌·세부로 나뉘어 나옵니다.</p><p><a class="btn" href="poses.html">포즈 구조도 열기 →</a> <a class="btn" href="cast.html">뼈대와 겹쳐 보기 →</a> <a class="btn" href="gallery.html">그림 모아 보기 →</a></p><p class="muted">모아 보기에는 1부 그림 86장을 자세부터 화풍까지 열 가지로 나눠 읽은 상세 화면이 있습니다.</p></div></div></div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>
 <p class="hint">마을 주민 X1·X2·X3가 읽힘·원리·자연스러움을 10점씩 매긴 이야기 속 점수입니다.</p>
