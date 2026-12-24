@@ -16,7 +16,7 @@ async def main():
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         for w in (1280, 390):
             g = await b.new_page(viewport=dict(width=w, height=900)); await g.route("**/fonts.g*/**", lambda r: r.abort()); er = []; g.on("pageerror", lambda e: er.append(str(e)))
-            for f in ["gallery.html", "part2/gallery.html"] + sorted(os.path.relpath(x, R) for x in glob.glob(R + "/img/*.html") + glob.glob(R + "/part2/img/*.html")) + ["cast.html", "part2/cast.html", "part2/index.html"]:
+            for f in ["gallery.html", "part2/gallery.html"] + sorted(os.path.relpath(x, R) for x in glob.glob(R + "/img/*.html") + glob.glob(R + "/part2/img/*.html")) + ["cast.html", "part2/cast.html", "part2/poses.html", "part2/index.html"]:
                 await g.goto("http://localhost:8765/" + f, wait_until="domcontentloaded"); o = await g.evaluate("document.documentElement.scrollWidth-innerWidth")
                 if o > 0 or er: bad += 1; print(w, f, o, er[:2]); er.clear()
                 if f in ("gallery.html", "img/b3_1_b.html", "img/f5_fixed.html", "img/boss_12.html", "img/match_05.html", "cast.html", "part2/cast.html"):
