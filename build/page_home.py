@@ -55,10 +55,10 @@ def korean():
     from make_requests import PARTS
     from make_requests2 import CHS
     o = ""
-    for k in sorted(K.TESTED, key=lambda k: B.img_wh("ko_" + k)[0] > B.img_wh("ko_" + k)[1]):
+    for k in K.HOME:
         P = next(p for p in PARTS + CHS if any(x["key"] == k for x in p["steps"])); n = "ko_" + k; w, h = B.img_wh(n)
         o += f'<a class="kcard{" wide" if w > h else ""}" href="ko_en.html#{k}"><img src="assets/img/{n}.webp" alt="한글 프롬프트로 만든 그림 — {E(K.D[k]["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span><small>{"1부" if k[0] == "b" else "2부"} {P["no"]}장 {E(P["short"])}</small><q>{E(K.KO[k][0])}</q><em>영어판과 견주기 →</em></span></a>'
-    return f'<section id="korean"><div class="wrap"><h2>한글 프롬프트로 그린 그림</h2><p>영어를 몰라도 됩니다. 아래 그림 여덟 장은 <b>한글로 적은 문장</b>과 캐릭터 참고 그림을 그림 AI에 건네 만들었습니다. 그림 옆에는 장면을 적은 줄만 옮겨 두었습니다.</p><div class="kgrid">{o}</div><div class="go"><a href="ko_en.html">한글 프롬프트 전체 문장과 영어판 견주기 →</a></div></div></section>'
+    return f'<section id="korean"><div class="wrap"><h2>한글 프롬프트로 그린 그림</h2><p>영어를 몰라도 됩니다. 실습 45개의 장면을 <b>한글로 적은 문장</b>과 캐릭터 참고 그림을 그림 AI에 건네 모두 만들어 보았습니다. 여기에는 그중 여덟 장을 골랐습니다. 그림 옆에는 장면을 적은 줄만 옮겨 두었습니다.</p><div class="kgrid">{o}</div><div class="go"><a href="ko_en.html">45장 모두 보고 영어판과 견주기 →</a></div></div></section>'
 def tcard(href, th, alt, title, d):
     return f'<a class="thumbcard" href="{href}"><picture><source srcset="assets/thumb/{th}_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/{th}.webp" alt="{E(alt)}" width="720" height="405" loading="lazy"></picture><span><b>{E(title)} →</b>{E(d)}</span></a>'
 A1 = "그림이 바뀔 때마다 뼈대가 겹치고 자세, 카메라, 구도 등 열 항목에 차례로 불이 들어오는 움직이는 그림"
