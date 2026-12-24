@@ -444,25 +444,30 @@ def cast_layer(c, w, n, lazy=True):
     s0, dx, dy = FIT.get(k, (1, 0, 0)); st = f' style="transform:translate({dx / 10.24:.2f}%,{dy / 15.36:.2f}%) scale({s0})"' if k in FIT else ""
     alt = f"{n} — {POSES[c['pose']][0]}, {c['shot']}" if ok else f"{n} — {POSES[c['pose']][0]}, {c['shot']}"
     return f'<div class="ov"><img class="ph" src="assets/cast/{src}.webp" alt="{E(alt)}" width="800" height="1200"{" loading=lazy" if lazy else ""}><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536"{" loading=lazy" if lazy else ""}{st}></div>'
+def cast_four(c):
+    """하루·시아·모아·작화선생: 겹치지 않은 그림과 뼈대를 겹친 그림"""
+    n0 = POSES[c["pose"]][0]
+    f = lambda sk: "".join(f'<figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_{w}.webp" alt="{E(n)} — {E(n0)}, {E(c["shot"])}{", 뼈대를 겹친 그림" if sk else ""}" width="800" height="1200" loading="lazy">' + (f'<img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy">' if sk else "") + f"</div><figcaption>{E(n)}</figcaption></figure>" for w, n in WHO)
+    return f'<h4>겹치지 않은 그림 — 옷, 머리, 표정</h4><div class="five">{f(0)}</div><h4>뼈대를 겹친 그림</h4><div class="five">{f(1)}</div>'
 def build_cast():
     t = f"{SERIES} — 뼈대와 카메라로 겹쳐 보기"
-    s = head(t, "같은 뼈대, 같은 카메라로 타이즈를 입은 X1·X2·X3를 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
+    s = head(t, "같은 뼈대, 같은 카메라로 하루·시아·모아·작화선생과 X1·X2·X3를 그리고 그 위에 뼈대를 겹쳐 봅니다. 장면 12개, 카메라 각도와 거리 포함.", "og_index.jpg", "cast.html")
     s += nav([("#scenes", "장면 12개"), ("#how", "읽는 법"), ("poses.html", "포즈 구조도")])
     toc = "".join(f'<a href="#{c["id"]}">{i}. {E(POSES[c["pose"]][0])}</a>' for i, c in enumerate(CAST, 1)); body = ""
     for i, c in enumerate(CAST, 1):
         a, b, d = cam_words(c); q = CINFO[c["id"]]["info"]
         body += f'''<article class="castsc" id="{c["id"]}"><h3>{i}. {E(POSES[c["pose"]][0])} <small class="muted">{E(c["shot"])}</small></h3>
 <div class="scinfo"><div>{cam_svg(c)}</div><div><p>{E(c["why"])}</p><ul><li><b>옆 회전</b> {a}</li><li><b>위아래</b> {b}</li><li><b>거리</b> {d}</li><li><b>중심선</b> {"공중" if q["air"] else "디딘 곳 안" if q["ins"] else "디딘 곳 밖"}</li></ul></div></div>
-<div class="five"><figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_body.webp" alt="{E(POSES[c["pose"]][0])} 인형, {E(c["shot"])}" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>인형</figcaption></figure>{"".join(f"<figure>{cast_layer(c, w, n)}<figcaption>{n}</figcaption></figure>" for w, n in XWHO)}</div>
+{cast_four(c)}<h4>인형과 X1·X2·X3</h4><div class="five"><figure><div class="ov"><img class="ph" src="assets/cast/{c["id"]}_body.webp" alt="{E(POSES[c["pose"]][0])} 인형, {E(c["shot"])}" width="800" height="1200" loading="lazy"><img class="sk" src="assets/cast/{c["id"]}.svg" alt="" width="1024" height="1536" loading="lazy"></div><figcaption>인형</figcaption></figure>{"".join(f"<figure>{cast_layer(c, w, n)}<figcaption>{n}</figcaption></figure>" for w, n in XWHO)}</div>
 <details><summary>이 장면의 요청문과 참고 그림</summary><div class="promptbox"><pre>{E(PROMPTS[c["id"] + "_haru"]["prompt"])}</pre><button type="button" class="btn cpy">복사하기</button></div><p style="font-size:14px">첫째 참고 그림: <a href="assets/refs/{c["id"]}.png" download>인형과 바닥 격자</a> · 뼈대: <a href="assets/cast/{c["id"]}.svg" download>SVG</a> · 다른 사람은 Character 줄과 캐릭터 참고 그림만 바꿉니다.</p></details></article>'''
-    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>겹쳐 보기 — 같은 뼈대, 같은 카메라, X1·X2·X3</h1>
-<p class="lead">자세(뼈대)와 카메라(옆 회전·위아래·거리)를 먼저 정하고, 그 안에 타이즈를 입은 X1·X2·X3를 세웠습니다. 그림 위에 뼈대를 겹쳐 보면 자세가 지켜졌는지 바로 보입니다.</p>
+    s += f"""<header class="hero"><div class="wrap"><span class="kicker">18 포즈·격투 편 · 자료실</span><h1>겹쳐 보기 — 같은 뼈대, 같은 카메라, 일곱 사람</h1>
+<p class="lead">자세(뼈대)와 카메라(옆 회전·위아래·거리)를 먼저 정하고, 그 안에 도복을 입은 네 사람과 타이즈를 입은 X1·X2·X3를 세웠습니다. 네 사람은 겹치지 않은 그림과 뼈대를 겹친 그림을 함께 보여 줍니다. 앞의 것에서는 옷과 머리, 표정을 보고, 뒤의 것에서는 자세를 봅니다.</p>
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="scenes"><div class="wrap"><h2>장면 12개</h2><div class="casttoc">{toc}</div>
 <div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 뼈대</label><label>뼈대 진하기 <input type="range" id="ov-op" min="15" max="100" value="85"></label></div>
 {body}</div></section>
-<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>X1~X3의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 솔기 선이 몸의 방향을 어떻게 따라가는지 봅니다.</li></ol></div>
-<div class="limit"><b>주의할 점</b> — X1~X3는 컴퓨터가 뼈대 위에 바로 그린 입체 인물입니다. 장면마다 붙은 요청문으로 하루·시아·모아·작화선생을 그리게 할 수 있고, 그때 자세가 조금씩 바뀔 수 있으니 뼈대와 견주어 보세요.</div>
+<section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li>인형에서 자세와 카메라를 먼저 봅니다.</li><li>네 사람과 X1~X3의 어깨, 골반, 무릎, 발목이 뼈대의 점과 만나는지 봅니다.</li><li>뼈대를 껐다 켜며 솔기 선이 몸의 방향을 어떻게 따라가는지 봅니다.</li></ol></div>
+<div class="limit"><b>주의할 점</b> — X1~X3는 컴퓨터가 뼈대 위에 바로 그린 입체 인물이고, 네 사람은 인형을 참고 그림으로 주고 AI로 그렸습니다. 네 사람에게 겹친 뼈대는 인형의 뼈대라서 손끝이나 무릎이 조금씩 벗어난 곳이 있습니다. 10번 장면처럼 많이 가려진 자세는 특히 그렇습니다.</div>
 <div class="next"><a href="poses.html">← 포즈 구조도</a><a href="index.html">목차 →</a></div></div></section>
 <script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
 """

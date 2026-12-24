@@ -19,6 +19,7 @@
 - 본문 `build/p2_a.py`(1~4장) · `p2_b.py`(5~8장) · `p2_c.py`(5장 4단계, 9장, 촬영 뒤, 단계별 용사물 장면) · 자료 `meta18_p2.py` · 실험 `js_part2.js` · 빌드 `build2.py`(`build.py` 다음에 실행)
 - 그림 상세 화면 `part2/img/*.html` 91쪽과 모아 보기 `part2/gallery.html`: 한 장을 열 가지로 나눠 읽고 A·B를 다섯 항목으로 견줍니다. 측정 `analyze_part2.py` → `analysis_part2.json`, 보고 적은 값 `cards_part2.py`, 쪽 만들기 `details.py`
 - 1부도 같습니다. 상세 화면 `img/*.html` 86쪽과 모아 보기 `gallery.html`(실패 그림과 고친 그림도 견줌): 측정 `analyze_part2.py <모델> assets/img 1` → `analysis_part1.json`, 보고 적은 값 `cards_part1.py`, 쪽 만들기 `details1.py`(build2.py가 함께 부름), 점검 `check_details.py`
+- 겹쳐 보기: 1부 `cast.html`(도복, 12장면 × 네 사람 + X1~X3)과 2부 `part2/cast.html`(트레이닝복, 구도 12장면). 겹치지 않은 그림과 겹친 그림을 함께 둡니다. 2부 장면 `cast2.py`·자세 `js_poses2.js` → `make_cast2.py`(인형·X1~X3·겹친 선 SVG) → `requests_cast2.py`(요청문 48장) → `page_cast2.py`. 받은 그림은 `part2/cast/d01_haru.webp` 꼴로 넣고 다시 빌드합니다
 - 그림 요청 `make_requests2.py` → `docs/gpt_jobs/jobs_part2.jsonl` · 검산과 미션 판정 `check_part2.py`
 - 스킨십·포옹·키스 장면의 상대역은 [AI 손님 방명록](https://github.com/adminmrobo/ahn_boat_reviewer_lab)의 남성 손님 넷이 대역으로 맡습니다: 탕(하루) · 니시우치 미키(시아) · 박상현(모아) · 조준서(작화선생)
 - 실험 속 인물은 `make_sprites.py`·`make_camframes.py`로 미리 그려 `part2/sp`, `part2/cam`에 둡니다.
