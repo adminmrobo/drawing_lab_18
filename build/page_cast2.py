@@ -34,7 +34,7 @@ def build(write, nav, foot):
 <div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 겹친 선</label><label>선 진하기 <input type="range" id="ov-op" min="15" max="100" value="90"></label></div>
 {body}</div></section>
 <section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li><b>색 막대와 점</b>은 뼈대입니다. 자세가 지켜졌는지 봅니다.</li><li><b>분홍 점선</b>은 구도 선입니다. 몸의 큰 방향과 얼굴의 자리가 선과 어떻게 만나는지 봅니다.</li><li><b>파란 선</b>은 눈높이선, 곧 카메라의 높이입니다. 많이 내려다보면 화면 위로 벗어나 보이지 않습니다.</li><li><b>구석의 작은 그림</b>은 카메라 자리입니다. 왼쪽은 위에서 본 방향, 오른쪽은 옆에서 본 높이입니다.</li></ol></div>
-<div class="limit"><b>주의할 점</b> — 겹친 선은 인형을 세울 때 정한 자리입니다. AI가 그린 사람은 여기서 조금씩 벗어날 수 있습니다. 얼마나 벗어났는지 보는 것도 이 페이지의 쓰임입니다.</div>
+<div class="limit"><b>주의할 점</b> — 겹친 선은 인형을 세울 때 정한 자리입니다. AI가 그린 사람은 여기서 조금씩 벗어날 수 있습니다. 얼마나 벗어났는지 보는 것도 이 페이지의 쓰임입니다. 하루의 2·3·6·10·11·12번 그림에는 요청하지 않은 작은 노란 배지가 옷에 생겼고, 배지 모양도 그림마다 다릅니다. 같은 참고 그림을 주어도 작은 장식은 이렇게 흔들립니다.</div>
 <div class="next"><a href="index.html">← 2부 목차</a><a href="practice.html">실전 연습장 →</a></div></div></section>
 <script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();document.querySelectorAll('.cpy').forEach(function(x){{x.addEventListener('click',function(){{if(navigator.clipboard)navigator.clipboard.writeText(x.previousElementSibling.textContent).then(function(){{x.textContent='복사됨';}});}});}});}})();</script>
 """
