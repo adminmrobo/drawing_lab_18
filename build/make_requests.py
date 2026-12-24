@@ -99,13 +99,16 @@ redo("match_05", "pose_shadow_duel", "a large glowing white backlit screen fills
 # 겹쳐 보기: 같은 뼈대·같은 카메라로 네 사람
 from cast import CAST, WHO, FACE
 from poses import POSES as _PO
+MOVE = {"c01": "hair hangs naturally, belt ends resting", "c02": "hair and belt ends lift upward and spread with the jump", "c03": "hair swings away from the lean, sleeves follow half a beat late", "c04": "hair and belt ends swing opposite to the kicking leg", "c05": "hair blows straight back from the punch, belt ends fly behind", "c06": "hair settles on the shoulders, cloth folds gather at the bent knees", "c07": "hair and belt ends stream straight behind the run", "c08": "hair falls down the back and sways a little to one side", "c09": "hair and belt ends float up slightly as if in rising air", "c10": "hair falls forward past the shoulders and nearly touches the floor", "c11": "hair and sleeves are pushed back from the open palm", "c12": "hair and belt ends swirl gently around the turn"}
 def cast_job(c, w, n):
     p = (f"Illustration, vertical 2:3.\nReference image 1 is a pose and camera guide: a plain mannequin on a floor grid. Redraw the character in EXACTLY this pose, seen from EXACTLY this camera. Keep the same position, the same size and the same margins in the frame: the head, both hands, elbows, knees and feet must land on the same spots as in image 1. Keep the same foreshortening.\n"
-         f"Camera: {c['en']}.\nPose: {_PO[c['pose']][5]}.\nExpression: {FACE[c['id']]}.\n"
-         f"Do not draw the mannequin, its blue bodysuit, its joint lines, or the grid lines. Long hair and loose clothes may flow, but must not hide the joints: keep the sleeves and trousers close enough to the body that elbows, knees and ankles are easy to find.\n"
-         f"Art style: high-quality anime illustration, clean confident lineart, two-tone cel shading.\nThe other reference images show who she is: match her face, hair, colors, accessories and tournament outfit.\n{who_lines([w])}\n"
-         f"Plain white background, a plain pale blue mat floor drawn in the same perspective as the grid in image 1, a soft contact shadow.\n{base([w])}")
-    add(f"{c['id']}_{w}", "cast.html", f"겹쳐 보기 {c['id'][1:]}", f"{n} — {_PO[c['pose']][0]}, {c['shot']}", p, [f"refs/{c['id']}.png", f"out:ref_{w}_fight", "refs/" + ("teacher_sheet.png" if w == "teacher" else f"{w}_anime_base.png")], "2/3")
+         f"Reference image 2 shows the same pose in the rendering style to copy: a clean 3D toon render with smooth rounded volumes, soft two-step cel shading, a thin dark outline, a soft contact shadow and thin pale blue floor grid lines on white. Copy ONLY its rendering style, lighting and floor grid. Do not copy its dark bodysuit, its face, its hair or its bow.\n"
+         f"Camera: {c['en']}.\nPose: {_PO[c['pose']][5]}.\nExpression: {FACE[c['id']]}; an appealing, clearly readable anime face with detailed eyes and eyebrows whenever the face is visible from this camera.\n"
+         f"Hair and cloth: {MOVE[c['id']]}; show the hairstyle, accessories, jacket collar, belt knot and fabric folds clearly.\n"
+         f"Do not draw the mannequin, joint lines, a skeleton or any guide marks on the body. Long hair and loose clothes may flow, but must not hide the joints: keep the sleeves and trousers close enough to the body that elbows, knees and ankles are easy to find.\n"
+         f"The other reference images show who she is: match her face, hair, colors, accessories and tournament outfit.\n{who_lines([w])}\n"
+         f"Plain white background, the same pale blue floor grid in the same perspective as image 1.\n{base([w])}")
+    add(f"{c['id']}_{w}", "cast.html", f"겹쳐 보기 {c['id'][1:]}", f"{n} — {_PO[c['pose']][0]}, {c['shot']}", p, [f"refs/{c['id']}.png", f"refs/{c['id']}_style.png", f"refs/{w}_fight.png", "refs/" + ("teacher_sheet.png" if w == "teacher" else f"{w}_anime_base.png")], "2/3")
 for _c in CAST:
     for _w, _n in WHO: cast_job(_c, _w, _n)
 if __name__ == "__main__":
