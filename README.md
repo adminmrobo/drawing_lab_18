@@ -12,7 +12,8 @@
 
 - 요약표와 수업 안내 `summary.html`(`build/page_summary.py`): 각 장의 정리 표 모음, 15주 수업과 두 시간 특강 예시
 - 휴대폰 실험 화면 `build/js_fit.js`: 그림 옆 글자 단을 아래로 내리고 조절 막대에 지금 값을 적습니다
-- 페르소나 검사 기록 `docs/persona_review.md`
+- 페르소나 검사 기록 `docs/persona_review.md` · 실제 독자용 인쇄 시험지 `reader_test.html`
+- 실습 45개의 우리말 프롬프트 `build/ko_prompts.py`. 영어판과 견줄 표본 8장 요청문은 `docs/gpt_jobs/jobs_ko_sample.jsonl`
 
 ## 1부 포즈·격투
 | 관 | 장 |

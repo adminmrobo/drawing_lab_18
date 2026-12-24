@@ -271,8 +271,9 @@ GUIDE = """<details class="code howto"><summary>영어 프롬프트가 낯설다
 <tr><td><b>Scene: …</b></td><td><b>이 장에서 배운 자세나 구도가 들어 있는 줄</b></td><td><b>A와 B를 견줄 때 여기를 먼저 봅니다</b></td></tr>
 <tr><td>… background</td><td>배경</td><td>장면에 맞게 바꿉니다</td></tr>
 <tr><td>All … are adults …</td><td>어른의 얼굴과 몸 비율, 그림의 수위</td><td>나이만 내 캐릭터에 맞춥니다</td></tr>
-<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 프롬프트를 우리말로 적어도 되지만, 이 페이지의 그림은 영어로 만들었습니다.</p></details>"""
+<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 상자마다 '우리말판 보기'를 두었습니다. 이 페이지의 그림은 영어 문장으로 만들었으니, 우리말판의 결과는 조금 다를 수 있습니다.</p></details>"""
 def make_section(P):
+    import ko_prompts as KP
     ts = [s for s in P["steps"] if s["B"]]
     if not ts:
         return ""
@@ -286,8 +287,8 @@ def make_section(P):
         att = " · ".join(KNAME[w] + " 기준 그림" for w in s["A"][1] if w in KNAME)
         ck = "".join(f"<li>{E(c)}</li>" for c in chk)
         out += f"""<div class="failcard" id="make{i}"><h3>실습 {i} · {E(s['title'])}</h3><p>연결된 원리: <a href="#{s['id']}">{s['id'][1:]}단계로 가기</a></p>
-<div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: {E(att)}</p><pre>{E(A['prompt'])}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(s['key'], A['alt'], ar, "A 결과")}</div></div>
-<div class="pair"><div class="promptbox"><b>{E(bt)}</b><p class="hint">첨부: A 결과 그림 + {E(att)}</p><pre>{E("Same image as the attached first picture. Change only: " + ben + ". Keep the same character, outfit and framing.")}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(bk, balt, ar, "B 결과")}</div></div>
+<div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: {E(att)}</p><pre>{E(A['prompt'])}</pre><button type="button" class="btn copy">복사하기</button>{KP.box(s['key'], 'a')}</div><div>{art(s['key'], A['alt'], ar, "A 결과")}</div></div>
+<div class="pair"><div class="promptbox"><b>{E(bt)}</b><p class="hint">첨부: A 결과 그림 + {E(att)}</p><pre>{E("Same image as the attached first picture. Change only: " + ben + ". Keep the same character, outfit and framing.")}</pre><button type="button" class="btn copy">복사하기</button>{KP.box(s['key'], 'b')}</div><div>{art(bk, balt, ar, "B 결과")}</div></div>
 <h4>결과에서 확인할 것</h4><ol>{ck}</ol>{resbox(RESULT.get(s['key']) or "실제 결과: 아직 그림을 받지 않았습니다. A와 B가 들어오면 무엇이 달라졌는지, 또는 달라지지 않았는지 그대로 적습니다.")}</div>"""
     return out + "</div></section>"
 

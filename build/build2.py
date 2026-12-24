@@ -68,6 +68,7 @@ def after(P):
     from dsl import D
     return '<section class="room" id="after"><div class="wrap"><div class="roomno">2부 9장 · 촬영 뒤</div><h2>촬영이 끝난 뒤 — 역시 프로배우</h2><p class="muted">카메라가 꺼지면 배우도 사람입니다. 직후의 부끄러움은 그림으로 남기기 좋은 순간이기도 합니다.</p>' + "".join(f'<h3 id="{k}">{E(t)}</h3>{art(k, alt, "16/9", alt, pre)}{T(D(l))}' for k, alt, _, _, t, l in AFTER) + '<div class="box"><h4>그림으로 옮길 때</h4><p>부끄러움은 볼의 붉은색 하나로는 약합니다. 6장에서 배운 대로 <b>돌린 등, 가린 손, 빨개진 귀, 마주치지 않는 눈</b> 가운데 두세 가지를 고릅니다.</p><div class="promptbox"><b>눈에 보이는 말</b><pre>turned away, face hidden behind both hands, ears bright red, he looks at the ceiling and scratches the back of his head</pre><button type="button" class="btn copy">복사하기</button></div></div></div></section>'
 def make(P):
+    import ko_prompts as KP
     ts = [s for s in P["steps"] if s["B"]]
     dl = " · ".join(f'<a href="{pre}assets/refs/{f}" download>{f.replace(".png", "")}</a>' for f in ["x123_suit.png"] + REFS_DL)
     o = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">2부 {P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
@@ -77,8 +78,8 @@ def make(P):
         att = " · ".join(KO[w] + " 기준 그림" for w in ex(s["A"][1]) if w in KO)
         new = ben == "NEW"; bp = PR[k + "_b"]["prompt"] if new else f"Same image as the attached first picture. Change only: {ben}. Keep everything else the same."
         o += f"""<div class="failcard" id="make{i}"><h3>실습 {i} · {E(s['title'])}</h3><p>연결된 원리: <a href="#{s['id']}">{s['i']}단계로 가기</a></p>
-<div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: {E(att)}</p><pre>{E(A['prompt'])}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(k, A['alt'], A['ar'], "A 결과", pre)}</div></div>
-<div class="pair"><div class="promptbox"><b>{E(bt)}</b><p class="hint">{"첨부 없음 · 새 대화에서" if new else "첨부: A 결과 그림 + " + E(att)}</p><pre>{E(bp)}</pre><button type="button" class="btn copy">복사하기</button></div><div>{art(k + "_b", balt, A['ar'], "B 결과", pre)}</div></div>
+<div class="pair"><div class="promptbox"><b>A — 이 페이지 그림을 만드는 프롬프트</b><p class="hint">첨부: {E(att)}</p><pre>{E(A['prompt'])}</pre><button type="button" class="btn copy">복사하기</button>{KP.box(k, 'a')}</div><div>{art(k, A['alt'], A['ar'], "A 결과", pre)}</div></div>
+<div class="pair"><div class="promptbox"><b>{E(bt)}</b><p class="hint">{"첨부 없음 · 새 대화에서" if new else "첨부: A 결과 그림 + " + E(att)}</p><pre>{E(bp)}</pre><button type="button" class="btn copy">복사하기</button>{KP.box(k, 'b')}</div><div>{art(k + "_b", balt, A['ar'], "B 결과", pre)}</div></div>
 <h4>결과에서 확인할 것</h4><ol>{"".join(f"<li>{E(c)}</li>" for c in chk)}</ol>{B.resbox(B.RESULT.get(k) or "실제 결과: 아직 그림을 받지 않았습니다. A와 B가 들어오면 무엇이 달라졌는지, 또는 달라지지 않았는지 그대로 적습니다.")}</div>"""
     return o + "</div></section>"
 def meet(P):

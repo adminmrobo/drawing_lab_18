@@ -37,7 +37,9 @@ def cast_page(SC, CHS, write, nav, foot):
         cls = "five" + (" ld" if o["W"] > o["H"] else "") + (" one" if len(o["ppl"]) == 1 else ""); f = lambda sk: "".join(f'<figure>{pic(o, src, j["alt"] + (", 구도 선과 뼈대를 겹친 그림" if sk else ""), svg if sk else None)}<figcaption>{E(n)}</figcaption></figure>' for n, src, j in o["ppl"])
         return f'<h4>겹치지 않은 그림 — 옷, 머리, 표정</h4><div class="{cls}">{f(0)}</div><h4>겹친 그림 — 뼈대, 구도 선, 눈높이선, 카메라</h4><div class="{cls}">{f(1)}</div>'
     for o in SC:
-        if o["ch"] != ch: ch = o["ch"]; body += f'<h2 id="c{ch}" class="cchap">{ch}장 {E(o["chs"])}</h2>'
+        if o["ch"] != ch:
+            body += "</details>" if ch else ""; ch = o["ch"]; mine = [x for x in SC if x["ch"] == ch]
+            body += f'<details class="cfold" id="c{ch}"{" open" if ch == 1 else ""}><summary class="cchap"><h2>{ch}장 {E(o["chs"])}</h2><span>{len(mine)}단계 · {E(" · ".join(x["name"] for x in mine))}</span></summary>'
         a, b = words(o["v"]); v = o["v"]; D = v["dist"]; svg = f'comp/{o["id"]}.svg'; done += all(EXI(f + ".webp") for _, f, _ in o["ppl"]); ex = ""
         if o["id"] in EXTRA:
             c = C2[EXTRA[o["id"]]]; x = dict(W=1536 if c["ar"] == "3/2" else 1024, H=1024 if c["ar"] == "3/2" else 1536, ppl=[(n, f"cast/{c['id']}_{w}", Q.JOBS[f"{c['id']}_{w}"]) for w, n in WHO])
@@ -53,11 +55,12 @@ def cast_page(SC, CHS, write, nav, foot):
 <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="{AUTHOR_URL}">저자 소개</a> · {DATE} · {VER}</p></div></header>
 <section id="scenes"><div class="wrap"><div class="casttoc">{toc}</div>
 <div class="ovctl"><label><input type="checkbox" id="ov-ph" checked> 그림</label><label><input type="checkbox" id="ov-sk" checked> 겹친 선</label><label>선 진하기 <input type="range" id="ov-op" min="15" max="100" value="90"></label></div>
-{body}</div></section>
+<p class="foldctl"><button type="button" class="btn" id="fold1">모두 펼치기</button> <button type="button" class="btn" id="fold0">모두 접기</button></p>
+{body}</details></div></section>
 <section id="how"><div class="wrap"><h2>읽는 법</h2><div class="box"><ol style="margin:0;padding-left:20px"><li><b>색 막대와 점</b>은 포즈의 뼈대입니다.</li><li><b>분홍 선</b>은 그 단계에서 배우는 구도입니다. 단계마다 모양이 다릅니다. 삼각형, 원, 대각선일 때도 있고 손끝의 틈이나 눈길 각도일 때도 있습니다.</li><li><b>파란 선</b>은 눈높이선, 곧 카메라의 높이입니다. 많이 내려다보면 화면 위로 벗어나 보이지 않습니다.</li><li><b>구석의 작은 그림</b>은 카메라 자리입니다. 왼쪽은 위에서 본 방향, 오른쪽은 옆에서 본 위아래 각도입니다.</li></ol></div>
 <div class="limit"><b>주의할 점</b> — 겹친 선과 %는 인형을 세울 때 계산한 값입니다. AI가 그린 사람은 여기서 조금씩 벗어날 수 있습니다. 하루의 몇몇 그림에는 요청하지 않은 작은 노란 배지가 옷에 생겼고, 배지 모양도 그림마다 다릅니다. 10장 연습장은 배운 것을 조립하는 곳이라 따로 장면을 두지 않았습니다.</div>
 <div class="next"><a href="index.html">← 2부 목차</a><a href="practice.html">10장 연습장 →</a></div></div></section>
-<script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();{CPY.replace("{", "{").replace("}", "}")}}})();</script>
+<script>(function(){{var b=document.body,f=function(){{b.classList.toggle('noph',!document.getElementById('ov-ph').checked);b.classList.toggle('nosk',!document.getElementById('ov-sk').checked);b.style.setProperty('--sk',document.getElementById('ov-op').value/100);}};['ov-ph','ov-sk','ov-op'].forEach(function(i){{document.getElementById(i).addEventListener('input',f);}});f();var D=[].slice.call(document.querySelectorAll('.cfold'));function go(){{var t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!t)return;var d=t.closest('.cfold');if(d&&!d.open){{d.open=true;}}if(d)setTimeout(function(){{t.scrollIntoView();}},30);}}document.getElementById('fold1').onclick=function(){{D.forEach(function(d){{d.open=true;}});}};document.getElementById('fold0').onclick=function(){{D.forEach(function(d){{d.open=false;}});}};document.querySelector('.casttoc').addEventListener('click',function(e){{var a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){{e.preventDefault();go();}}}});addEventListener('hashchange',go);go();{CPY.replace("{", "{").replace("}", "}")}}})();</script>
 """
     write("part2/cast.html", s + foot()); print("part2/cast", done, "/ 30 단계에 식구 그림")
 STYLE = [("셀 애니 — 또렷한 선, 두 단계 그림자", "clean thin lineart, crisp two-step cel shading, clear bright colors, cheerful mood"), ("먹선 — 굵은 선, 강한 대비", "bold varied ink lines, large solid black shadows, strong contrast, muted cool colors, tense mood"), ("수채 — 옅은 선, 번지는 색", "soft pencil lines, transparent watercolor washes, warm pastel colors, tender mood"), ("유화풍 — 선 없이 면으로, 노을빛", "painterly rendering with almost no lines, visible brush strokes, warm sunset light, nostalgic mood"), ("입체 셀풍 — 이 페이지의 그림", "clean 3D toon render, smooth rounded volumes, soft two-step cel shading, thin dark outline")]
