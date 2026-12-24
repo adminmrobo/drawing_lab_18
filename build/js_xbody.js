@@ -10,13 +10,13 @@ function fighter(s,o){var p=fpts(o),H=p.H,sil=o.sil,x=XW[o.who]||1,g=el('g',{opa
   var B=sil?(o.silc||BC.sil):XC.body,D=sil?B:XC.dark,bk=o.back||[],hide=o.hide||[],fd=o.fd||{},cv=(o.curve||0)*H,lw=Math.max(1.4,H*.045);
   function shape(d,w){el('path',{d:d,fill:B,stroke:D,'stroke-width':w==null?lw:w,'stroke-linejoin':'round'},g);}
   function dot(c,r){el('circle',{cx:c[0],cy:c[1],r:r,fill:B},g);}
-  function seam(pts,w){if(sil)return;pth(g,'M'+P2(pts[0][0],pts[0][1])+(pts.length>2?' Q'+P2(pts[1][0],pts[1][1])+' '+P2(pts[2][0],pts[2][1]):' L'+P2(pts[1][0],pts[1][1])),{stroke:XC.seam,w:w||Math.max(.8,H*.022),op:.75});}
+  function seam(pts,w,bent){if(sil)return;pth(g,'M'+P2(pts[0][0],pts[0][1])+(pts.length>2?(bent?' L':' Q')+P2(pts[1][0],pts[1][1])+(bent?' L':' ')+P2(pts[2][0],pts[2][1]):' L'+P2(pts[1][0],pts[1][1])),{stroke:XC.seam,w:w||Math.max(.8,H*.022),op:.75});}
   function arm(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],aw=H*.27;taper(g,L[0],L[1],aw*z[0],aw*z[1],B,sil);taper(g,L[1],L[2],aw*z[1],aw*z[2],B,sil);dot(L[1],aw*z[1]/2-.6);fist(g,L[2],H*.2*z[3],sil?B:XC.lite,D,o.open&&o.open[k]);return;}
     var hc=md(L[2],L[3],.6);fist(g,hc,H*.155,B,D,o.open&&o.open[k]);
-    shape(sleeve([L[0],md(L[0],L[1],.35),md(L[0],L[1],.75),L[1],md(L[1],L[2],.3),md(L[1],L[2],.75),L[2]],[H*.135,H*.135,H*.112,H*.1,H*.108,H*.085,H*.07]));dot(L[2],H*.066);seam([md(L[0],L[1],.15),L[1],md(L[1],L[2],.9)]);}
+    shape(sleeve([L[0],md(L[0],L[1],.35),md(L[0],L[1],.75),L[1],md(L[1],L[2],.3),md(L[1],L[2],.75),L[2]],[H*.135,H*.135,H*.112,H*.1,H*.108,H*.085,H*.07]));dot(L[2],H*.066);seam([md(L[0],L[1],.15),L[1],md(L[1],L[2],.9)],0,1);}
   function leg(k){var L=p[k];if(o.wide&&o.wide[k]){var z=o.wide[k],w=H*.36;taper(g,L[0],L[1],w*z[0],w*z[1],B,sil);taper(g,L[1],L[2],w*z[1],w*z[2],B,sil);dot(L[1],w*z[1]/2-.6);el('ellipse',{cx:L[2][0],cy:L[2][1],rx:H*.2*z[3],ry:H*.3*z[3],fill:sil?B:XC.lite,stroke:D,'stroke-width':lw},g);return;}
     footShape(g,L[2],H,fd[k]||(k==='ll'?-1:1),B,D);
-    shape(sleeve([L[0],md(L[0],L[1],.25),md(L[0],L[1],.65),L[1],md(L[1],L[2],.28),md(L[1],L[2],.65),L[2]],[H*.24,H*.255,H*.195,H*.145,H*.16,H*.115,H*.082]));dot(L[2],H*.076);seam([md(L[0],L[1],.2),L[1],md(L[1],L[2],.92)]);}
+    shape(sleeve([L[0],md(L[0],L[1],.25),md(L[0],L[1],.65),L[1],md(L[1],L[2],.28),md(L[1],L[2],.65),L[2]],[H*.24,H*.255,H*.195,H*.145,H*.16,H*.115,H*.082]));dot(L[2],H*.076);seam([md(L[0],L[1],.2),L[1],md(L[1],L[2],.92)],0,1);}
   /* 리본으로 묶은 옆머리(X1)와 바람 실험용 긴 머리카락 */
   var windy=o.hf!=null||o.hl!=null,hcol=sil?B:'#2b2f45';
   if(windy){var hl=(o.hl||1.9)*H,hf=o.hf||0,r=[p.hd[0],p.hd[1]-H*.25],e=pol(r,hl,hf),m=pol(r,hl*.5,hf*.7),q=pol([0,0],H*.3,hf*.7+90);
