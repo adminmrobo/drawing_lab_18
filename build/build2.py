@@ -88,7 +88,8 @@ KGN = [(i, t, ko, en, f"part2/{'practice.html' if n == 10 else FN(CHS[n-1])}", "
 def kg(page, pages):
     B.KG, B.KG_EDGES, B.SERIES, B.REFS, B.DATE = KGN, EDGES2, S2, REFS2, DATE
     return B.kg_block(page, pages).replace("structure_first_drawing_18", "structure_first_drawing_18_part2")
-def write(f, s): open(os.path.join(ROOT, f), "w").write(s)
+PXFIX = open(os.path.join(ROOT, "build", "px_fix.html")).read()  # 그림 픽셀 깨짐 보정(ahnboat_translations 순찰과 같은 코드)
+def write(f, s): open(os.path.join(ROOT, f), "w").write(s.replace("</head>", PXFIX + "</head>", 1))
 def chapter(P):
     i = P["no"] - 1; no = P["no"]
     prv = ("index.html", "← 2부 목차") if i == 0 else (FN(CHS[i-1]), f"← {i}장 {CHS[i-1]['short']}")
