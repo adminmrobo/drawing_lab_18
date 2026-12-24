@@ -383,3 +383,4 @@ nav.top .i18n-pick select{max-width:34vw}
 .kofig{margin:12px 0 0;max-width:420px}.kofig img{width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}
 .p34 .ov{aspect-ratio:3/4}
 .poserow h5{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.kolink{margin:18px 0 0}.kolink a{display:block;border:2px solid var(--teal);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink,#16212b);background:#f3fbfa}.kolink b{color:var(--teal);margin-right:8px}

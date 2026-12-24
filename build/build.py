@@ -23,7 +23,7 @@ SERIES = "구조 먼저 그리기 연구실 18 · 포즈·격투 편"
 E = html.escape
 PG = {P["no"]: P["file"] for P in PARTS}; PG[13] = "practice/index.html"
 KG = [(i, t, ko, en, PG[n], "#s%d" % st if isinstance(st, int) else "#" + st, d) for i, t, ko, en, n, st, d in _K]
-FOOT_LINKS = [("index.html", "첫 화면"), ("part1.html", "1부 목차"), ("summary.html", "요약표와 수업 안내")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
+FOOT_LINKS = [("index.html", "첫 화면"), ("part1.html", "1부 목차"), ("ko_en.html", "한글 프롬프트"), ("summary.html", "요약표와 수업 안내")] + [(P["file"], f"{P['no']}장") for P in PARTS] + [("practice/index.html", "13장 실전 연습장"), ("part2/index.html", "2부 구도와 프롬프트"), ("gallery.html", "그림 모아 보기")]
 
 def footer(pre=""):
     links = " · ".join(f'<a href="{pre}{h}">{E(t)}</a>' for h, t in FOOT_LINKS) + f' · <a href="{REPO}">저장소</a>'
@@ -278,7 +278,7 @@ GUIDE = """<details class="code howto"><summary>영어 프롬프트가 낯설다
 <tr><td><b>Scene: …</b></td><td><b>이 장에서 배운 자세나 구도가 들어 있는 줄</b></td><td><b>A와 B를 견줄 때 여기를 먼저 봅니다</b></td></tr>
 <tr><td>… background</td><td>배경</td><td>장면에 맞게 바꿉니다</td></tr>
 <tr><td>All … are adults …</td><td>어른의 얼굴과 몸 비율, 그림의 수위</td><td>나이만 내 캐릭터에 맞춥니다</td></tr>
-<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 상자마다 '우리말판 보기'를 두었습니다. 이 페이지의 그림은 영어 문장으로 만들었습니다. 여덟 장면은 우리말로도 만들어 보았고, 배우는 원리는 똑같이 나왔습니다.</p></details>"""
+<tr><td>Not resembling …</td><td>실제 인물이나 유명 캐릭터와 닮지 않게, 글자 없이</td><td>그대로 둡니다</td></tr></tbody></table></div><p class="hint">B는 'Change only:' 뒤에 적힌 한 가지만 바꾸라는 뜻입니다. 상자마다 '한글 프롬프트 보기'를 두었습니다. 이 페이지의 그림은 영어 문장으로 만들었습니다. 여덟 장면은 한글로도 만들어 보았고, 배우는 원리는 똑같이 나왔습니다(<a href="KOEN">결과 보기</a>).</p></details>"""
 def make_section(P):
     import ko_prompts as KP
     ts = [s for s in P["steps"] if s["B"]]
@@ -288,7 +288,7 @@ def make_section(P):
     out = f"""<section class="room" id="make"><div class="wrap"><div class="roomno">{P['no']}장 · 직접 만들기</div><h2>프롬프트로 직접 만들어 보기</h2>
 <div class="box"><p>이 장에서 배운 원리를 그림 생성 AI로 확인합니다. <b>A</b>는 위 단계의 그림을 만드는 프롬프트 그대로이고, <b>B</b>는 원리 하나만 빼거나 바꾼 비교용입니다.</p>
 <ol style="margin:6px 0 0;padding-left:20px"><li>새 대화에 참고 그림을 올리고 A를 넣습니다. 대회 의상은 문장에 적혀 있습니다.</li><li>A 그림을 첨부해 B를 만듭니다. 차이가 약하면 새 대화에서 B의 바뀐 문장을 장면 줄에 넣어 처음부터 만듭니다.</li><li>두 그림을 나란히 놓고 확인할 것을 봅니다. 결과는 매번 다릅니다.</li></ol>
-<p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>""" + GUIDE
+<p class="hint" style="margin-top:8px">참고 그림 내려받기: {refs}</p></div>""" + GUIDE.replace("KOEN", "ko_en.html")
     for i, s in enumerate(ts, 1):
         bt, balt, ben, chk = s["B"]; A = PROMPTS[s["key"]]; ar = A["ar"]; bk = s["key"] + "_b"
         att = " · ".join(KNAME[w] + " 기준 그림" for w in s["A"][1] if w in KNAME)
@@ -363,7 +363,7 @@ def build_index():
 <section><div class="wrap">{three("뻣뻣한 포즈를 살아 있는 포즈로 바꾸는 열한 가지 원리를 대련과 몬스터 전투로 익히고, 그대로 AI 프롬프트로 옮깁니다.", "얼굴과 옷이 아무리 좋아도 포즈가 굳어 있으면 그림이 멈춥니다. 어디를 고쳐야 하는지 모르면 계속 다시 그리게 됩니다.", "캐릭터 전신, 액션 장면, 만화의 큰 장면, 게임 기술 컷, AI 그림의 검수에 씁니다.", ABBR)}
 <p class="muted" style="margin-top:12px">차례로 읽으면 두 시간 반쯤 걸립니다(한 장에 10분 안팎, 연습장 20분). 앞 편을 안 읽어도 따라올 수 있습니다. 손·발·비율은 <a href="{BODY_SITE}">14 몸 부품 편</a>, 옷 주름은 <a href="{CLOTH_SITE}">01 옷장 편</a>, 표정은 <a href="{FACE_SITE}">17 감정 지도 편</a>에서 더 자세히 다룹니다.</p></div></section>
 <section id="books"><div class="wrap"><h2>두 부로 나눠 읽기</h2><div class="cards"><a class="card" href="#parts">{face("haru", "e24")}<span class="n">1부 · 열두 장과 연습장</span><h3>포즈·격투</h3><p>몸을 배웁니다. 기울기, 관절, 무게, 감정, 액션을 대련과 몬스터 전투로 익힙니다. 지금 이 페이지입니다.</p></a><a class="card" href="part2/index.html">{face("x1", "e01")}<span class="n">2부 · 아홉 장과 연습장</span><h3>구도와 프롬프트</h3><p>화면을 배웁니다. 카메라, 자리, 겹침, 담는 범위를 실험하고 자세·구도·화풍·세부 네 덩어리의 문장으로 옮깁니다.</p></a></div></div></section>
-<section id="tools"><div class="wrap"><h2>1부 자료실 — 보고, 돌리고, 겹쳐 보기</h2><div class="thumbs"><a class="thumbcard" href="gallery.html"><picture><source srcset="assets/thumb/p1_gallery_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_gallery.webp" alt="그림이 바뀔 때마다 뼈대가 겹치고 자세, 카메라, 구도 등 열 항목에 차례로 불이 들어오는 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>그림 모아 보기 →</b>그림 86장을 자세부터 화풍까지 열 가지로 나눠 읽은 상세 화면입니다. 실패한 그림과 고친 그림도 견줍니다.</span></a><a class="thumbcard" href="poses.html"><picture><source srcset="assets/thumb/p1_poses_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_poses.webp" alt="발차기, 뛰어오르기, 요술봉 들기 자세가 차례로 나오고 카메라가 돌면서 뼈대가 함께 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>포즈 구조도 →</b>주요 자세 {len(POSES)}개를 인형과 X1·X2·X3로 세워 돌려 보고, 네 덩어리 문장으로 옮깁니다.</span></a><a class="thumbcard" href="cast.html"><picture><source srcset="assets/thumb/p1_cast_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_cast.webp" alt="도복을 입은 두 사람의 그림 위로 세로선이 지나가며 뼈대가 겹쳐지는 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>겹쳐 보기 →</b>장면 12개에서 도복을 입은 식구들이 같은 자세로 서고, 그 위에 뼈대를 겹쳐 봅니다.</span></a></div></div></section>
+<section id="tools"><div class="wrap"><h2>1부 자료실 — 보고, 돌리고, 겹쳐 보기</h2><div class="thumbs"><a class="thumbcard" href="gallery.html"><picture><source srcset="assets/thumb/p1_gallery_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_gallery.webp" alt="그림이 바뀔 때마다 뼈대가 겹치고 자세, 카메라, 구도 등 열 항목에 차례로 불이 들어오는 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>그림 모아 보기 →</b>그림 86장을 자세부터 화풍까지 열 가지로 나눠 읽은 상세 화면입니다. 실패한 그림과 고친 그림도 견줍니다.</span></a><a class="thumbcard" href="poses.html"><picture><source srcset="assets/thumb/p1_poses_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_poses.webp" alt="발차기, 뛰어오르기, 요술봉 들기 자세가 차례로 나오고 카메라가 돌면서 뼈대가 함께 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>포즈 구조도 →</b>주요 자세 {len(POSES)}개를 인형과 X1·X2·X3로 세워 돌려 보고, 네 덩어리 문장으로 옮깁니다.</span></a><a class="thumbcard" href="cast.html"><picture><source srcset="assets/thumb/p1_cast_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/p1_cast.webp" alt="도복을 입은 두 사람의 그림 위로 세로선이 지나가며 뼈대가 겹쳐지는 움직이는 그림" width="720" height="405" loading="lazy"></picture><span><b>겹쳐 보기 →</b>장면 12개에서 도복을 입은 식구들이 같은 자세로 서고, 그 위에 뼈대를 겹쳐 봅니다.</span></a></div><p class="kolink"><a href="ko_en.html"><b>한글 프롬프트로 그린 그림 →</b> 한글로 적은 문장으로 만든 그림 여덟 장을 영어판과 견줍니다.</a></p></div></section>
 <section id="parts"><div class="wrap"><h2>1부 편 목록 — 네 관, 열두 장, 그리고 연습장</h2><div class="cards">{cards}</div></div></section>
 <section id="bracket"><div class="wrap"><h2>대진표와 몬스터</h2>
 <details class="code"><summary>결과 펼치기 (경기를 먼저 보고 싶다면 접어 두세요)</summary><div class="tbl"><table><thead><tr><th>경기</th><th>점수</th><th>결과</th><th>보러 가기</th></tr></thead><tbody>{br}</tbody></table></div></details>

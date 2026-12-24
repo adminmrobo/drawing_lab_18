@@ -32,6 +32,8 @@ a.poster:hover,a.poster:focus-visible{transform:translateY(-5px);box-shadow:0 4p
 .ph .go{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}.ph .go a{flex:1 1 200px;text-align:center;text-decoration:none;font-weight:700;padding:13px 16px;border-radius:10px;border:2px solid var(--navy);color:var(--navy);background:#fff}.ph .go a:first-child{background:var(--navy);color:#fff}
 .ph ul{padding-left:20px;margin:0}.ph li{margin:6px 0}
 .two,.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.six .ptx b{font-size:25px}.six .ptx i{font-size:14.5px}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}.kcard{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:12px;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .2s}.kcard:hover,.kcard:focus-visible{box-shadow:0 8px 22px rgba(16,24,40,.14)}.kcard img{width:100%;height:auto;border-radius:8px;border:1px solid var(--rule)}.kcard.wide{grid-template-columns:minmax(0,1fr);align-content:start}.kcard span{display:flex;flex-direction:column;gap:7px}.kcard small{color:var(--orange);font-weight:700;font-size:14px}.kcard q{font-size:15px;line-height:1.65;word-break:keep-all}.kcard em{font-style:normal;font-weight:700;color:var(--teal);font-size:14.5px}#korean .go{display:flex;margin-top:20px}#korean .go a{text-decoration:none;font-weight:700;padding:13px 20px;border-radius:10px;background:var(--navy);color:#fff}
+@media (max-width:860px){.kgrid{grid-template-columns:minmax(0,1fr)}.kcard{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
 .trail h3{margin:26px 0 12px}.trail h3:first-of-type{margin-top:8px}
 .credits{text-align:center;word-break:keep-all}.credits dl{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px;max-width:720px;margin:0 auto}.credits dt{text-align:right;color:var(--muted)}.credits dd{text-align:left;margin:0;font-weight:700}.credits p{max-width:720px;margin:18px auto 0;font-size:15px}
 .kgbox>summary{cursor:pointer;font-weight:700;padding:14px 0}
@@ -48,13 +50,22 @@ def main_poster():
     w, h = B.img_wh("cover_index")
     return (f'<div class="sheet"><p class="tl">{TAG}</p><p class="big">{TITLE}</p><img src="assets/img/cover_index.webp" alt="{E(PROMPTS["cover_index"]["alt"])}" width="{w}" height="{h}" fetchpriority="high" decoding="async">'
             f'<img src="assets/img/p2_cover_index.webp" alt="{E(ALT.get("p2_cover_index") or PR["p2_cover_index"]["alt"])}" width="{B.img_wh("p2_cover_index")[0]}" height="{B.img_wh("p2_cover_index")[1]}" decoding="async"><p class="names">{NAMES}<br>그리고 몬스터 주판봇 · 초파리</p><p class="bill">대역 모델 X1 · X2 · X3<br>대역 배우 탕 · 니시우치 미키 · 박상현 · 조준서<br>글 안상선 · (주)M-Robo<br>연구실 특별편 · 그리기와 렌더링 열여덟 번째 편</p></div>')
+def korean():
+    import ko_prompts as K
+    from make_requests import PARTS
+    from make_requests2 import CHS
+    o = ""
+    for k in sorted(K.TESTED, key=lambda k: B.img_wh("ko_" + k)[0] > B.img_wh("ko_" + k)[1]):
+        P = next(p for p in PARTS + CHS if any(x["key"] == k for x in p["steps"])); n = "ko_" + k; w, h = B.img_wh(n)
+        o += f'<a class="kcard{" wide" if w > h else ""}" href="ko_en.html#{k}"><img src="assets/img/{n}.webp" alt="한글 프롬프트로 만든 그림 — {E(K.D[k]["alt"])}" width="{w}" height="{h}" loading="lazy" decoding="async"><span><small>{"1부" if k[0] == "b" else "2부"} {P["no"]}장 {E(P["short"])}</small><q>{E(K.KO[k][0])}</q><em>영어판과 견주기 →</em></span></a>'
+    return f'<section id="korean"><div class="wrap"><h2>한글 프롬프트로 그린 그림</h2><p>영어를 몰라도 됩니다. 아래 그림 여덟 장은 <b>한글로 적은 문장</b>과 캐릭터 참고 그림을 그림 AI에 건네 만들었습니다. 그림 옆에는 장면을 적은 줄만 옮겨 두었습니다.</p><div class="kgrid">{o}</div><div class="go"><a href="ko_en.html">한글 프롬프트 전체 문장과 영어판 견주기 →</a></div></div></section>'
 def tcard(href, th, alt, title, d):
     return f'<a class="thumbcard" href="{href}"><picture><source srcset="assets/thumb/{th}_still.webp" media="(prefers-reduced-motion: reduce)"><img src="assets/thumb/{th}.webp" alt="{E(alt)}" width="720" height="405" loading="lazy"></picture><span><b>{E(title)} →</b>{E(d)}</span></a>'
 A1 = "그림이 바뀔 때마다 뼈대가 겹치고 자세, 카메라, 구도 등 열 항목에 차례로 불이 들어오는 움직이는 그림"
 def build(write, KGN):
     t = "네 개의 문 — 구조 먼저 그리기 연구실 18"
     s = head(t, "연구소 식구와 몬스터가 출연하는 그리기 해설 두 편. 1부에서 포즈와 격투로 몸을, 2부에서 카메라와 구도로 화면을 배우고 그림 AI에 건네는 문장으로 옮깁니다.", "og_home.jpg", "").replace("</head>", CSS + "</head>", 1)
-    s += '<nav class="top"><div class="row"><a class="logo" href="index.html">네 개의 문 <i>· 그리기 연구실 18</i></a><div class="links">' + "".join(f'<a href="{h}">{x}</a>' for h, x in [("part1.html", "1부 목차"), ("part2/index.html", "2부 목차"), ("#films", "두 편과 특집"), ("#players", "1부 출연"), ("#players2", "2부 출연"), ("#trailer", "예고편"), ("#credits", "엔딩 크레딧")]) + "</div></div></nav>\n"
+    s += '<nav class="top"><div class="row"><a class="logo" href="index.html">네 개의 문 <i>· 그리기 연구실 18</i></a><div class="links">' + "".join(f'<a href="{h}">{x}</a>' for h, x in [("part1.html", "1부 목차"), ("part2/index.html", "2부 목차"), ("#films", "두 편과 특집"), ("#players", "1부 출연"), ("#players2", "2부 출연"), ("#korean", "한글 프롬프트"), ("#trailer", "예고편"), ("#credits", "엔딩 크레딧")]) + "</div></div></nav>\n"
     s += f"""<header class="ph"><div class="wrap"><div class="g">{main_poster()}
 <div><span class="kicker">구조 먼저 그리기 연구실 18 · {TITLE}</span><h1>두 편으로 배우는<br>포즈와 구도</h1>
 <p class="lead">연구실 지하 격투장에 문이 네 개 있습니다. 몬스터 주판봇과 초파리가 그 문을 지킵니다. 식구들은 대련하며 자세의 원리를 익히고, 그 원리로 문을 하나씩 엽니다. 대회가 끝나자 이번에는 화보집 주문이 들어옵니다.</p>
@@ -80,6 +91,7 @@ def build(write, KGN):
 {poster("poster_teacher_junseo", "part2/09_close_up.html#s3", "마법사와 사냥꾼", "작화선생 · 준서", "해가 지면 윤곽만 남는다", "2부 9장 3단계 키스의 세 순간")}
 {poster("poster_x123", "part2/01_camera.html", "대역 모델", "X1 · X2 · X3", "카메라가 움직이면 이야기가 바뀐다", "2부 1장 카메라")}
 {poster("poster_crew", "part2/index.html#cast", "촬영팀", "박사 · 주판봇 · 초파리", "감독, 촬영, 편집", "2부 등장인물")}</div></div></section>
+{korean()}
 <section id="trailer" class="trail"><div class="wrap"><h2>예고편 — 자료실 여섯 곳</h2><h3>1부 · 몸</h3><div class="thumbs">
 {tcard("poses.html", "p1_poses", "발차기와 뛰어오르기 같은 자세를 인형과 뼈대가 이어서 보여 주는 움직이는 그림", "포즈 구조도", "자세 28개를 돌려 보고 문장으로 옮깁니다.")}{tcard("cast.html", "p1_cast", "식구들의 그림 위로 세로선이 지나가며 뼈대가 겹쳐지는 움직이는 그림", "겹쳐 보기", "식구들의 그림에 뼈대를 겹쳐 봅니다.")}{tcard("gallery.html", "p1_gallery", A1, "그림 모아 보기", "그림 86장을 열 가지로 나눠 읽습니다.")}</div>
 <h3>2부 · 화면</h3><div class="thumbs">
